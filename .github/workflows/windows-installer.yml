@@ -1,31 +1,18 @@
 name: Community Windows installer
 run-name: Build the SJMR Accounting Community Windows installer
 
-# Builds the Community edition setup on Linux, then installs and starts it on Windows.
-# A pushed "v" tag (for example v2026.12.20) also publishes the setup on the repository's Releases page.
-# It uses no secrets: the PostgreSQL package is built from the official public download
-# (its address and SHA-256 are pinned in desktop/native-binaries.mjs), and the release uses the
-# workflow's own GitHub token.
-# Run it by hand with "Publish the website" ticked to publish the website/ folder to GitHub Pages instead of building the installer.
-# One-time setup: Settings > Pages > Build and deployment > Source: GitHub Actions.
+# Builds the Community edition setup on Linux, then installs and starts it on Windows. Run it by hand: Actions > this workflow > Run workflow.
+# It publishes nothing and uses no secrets: the PostgreSQL package is built from the official public download
+# (its address and SHA-256 are pinned in desktop/native-binaries.mjs). The official setup file is on https://sjmrsoft.com/community
 
 on:
   workflow_dispatch:
-    inputs:
-      publish_website:
-        description: "Publish the website (GitHub Pages) instead of building the installer"
-        type: boolean
-        default: false
-  push:
-    tags:
-      - "v*"
 
 permissions:
   contents: read
 
 jobs:
   build:
-    if: ${{ !inputs.publish_website }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -52,14 +39,6 @@ jobs:
 
       - name: Check the packed runtime
         run: node scripts/pack-windows.mjs --check-runtime
-
-      - name: Release builds need the install count address
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-        run: |
-          if grep -q '^export const COUNT_URL = "";' desktop/install-count.mjs; then
-            echo "Set COUNT_URL in desktop/install-count.mjs to the Worker's /v1/ping address before tagging a release."
-            exit 1
-          fi
 
       - name: Build Windows installer
         env:
@@ -160,63 +139,3 @@ jobs:
             Stop-Process -Name sjmracc -Force -ErrorAction SilentlyContinue
             Stop-Process -Name node -Force -ErrorAction SilentlyContinue
           }
-
-  release:
-    # Only for a pushed "v" tag, after the Windows install test passed.
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    needs: [build, smoke]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    permissions:
-      contents: write
-    steps:
-      - name: Download installer
-        uses: actions/download-artifact@v8.0.2
-        with:
-          pattern: SJMR-Community-Setup-*
-          path: release
-          merge-multiple: true
-
-      - name: Publish the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
-        run: |
-          cd release
-          sha256sum --check *.exe.sha256.txt
-          cat > notes.md <<'NOTES'
-          SJMR Accounting Community for Windows 10 and 11 (64-bit).
-
-          1. Download the SJMR-Accounting-Community-Setup .exe below.
-          2. Optional: compare its SHA-256 with the .sha256.txt file.
-          3. Run it. To update, run the newer setup into the same folder; your books are kept.
-
-          Optional statistics are off by default. With consent the app sends a random ID, version and edition at startup and about weekly.
-          Enable in setup or Settings. See PRIVACY.md for details.
-          NOTES
-          gh release create "$TAG" --verify-tag --repo "$GITHUB_REPOSITORY" --title "SJMR Accounting Community $TAG" --notes-file notes.md \
-            SJMR-Accounting-Community-Setup-*.exe SJMR-Accounting-Community-Setup-*.exe.sha256.txt
-
-  publish-website:
-    # Manual only. Publishes website/ (a static page, no secrets) to GitHub Pages: https://sonyrpm.github.io/SJMR-Accounting-CE/
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_website }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: website
-      - id: deploy
-        uses: actions/deploy-pages@v5
