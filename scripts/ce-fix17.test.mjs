@@ -56,7 +56,12 @@ test("pull requests are checked with read-only rights, no secrets, and not on a 
 
 test("the documents say what the program does: office LAN, unsigned setup, one name", () => {
   assert.doesNotMatch(read("ARCHITECTURE.md"), /no client PCs|both listen only on this PC|for one Windows PC/);
-  for (const p of ["README.md", "desktop/README.txt", "desktop/START-HERE.txt", "website/index.html"]) assert.match(read(p), /More info → Run anyway/, p);
+  for (const p of ["README.md", "desktop/README.txt", "desktop/START-HERE.txt"]) assert.match(read(p), /More info → Run anyway/, p);
+  // one official place for the setup file; no workflow publishes anything
+  for (const p of ["README.md", "SECURITY.md", "desktop/README.txt", "desktop/START-HERE.txt"]) { assert.match(read(p), /sjmrsoft\.com\/community/, p); assert.doesNotMatch(read(p), /Releases page|\/releases/, p); }
+  const workflow = read(".github/workflows/windows-installer.yml");
+  assert.match(workflow, /\non:\n {2}workflow_dispatch:\n\npermissions:\n {2}contents: read\n/);
+  assert.doesNotMatch(workflow, /\n {2}push:|contents: write|pages: write|gh release/);
   assert.doesNotMatch(read("desktop/START-HERE.txt"), /Password:\s+admin|Client \(Office PC\) — connect/);
   assert.match(read("SECURITY.md"), /plain http/);
   assert.ok(read("README.md").includes(`Node.js ${read(".node-version").trim()}`));

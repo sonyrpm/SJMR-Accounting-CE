@@ -3,9 +3,9 @@ SJMR ACCOUNTING COMMUNITY EDITION — START HERE (Windows 10 / 11)
 
 No internet is needed after setup. Your books stay on this PC.
 
-1. Double-click the setup file  SJMR-Accounting-Setup-<date>.exe
+1. Double-click the setup file  SJMR-Accounting-Community-Setup-<date>.exe
    If "Windows protected your PC" appears: compare the SHA-256 of the
-   file with the one on the Releases page, then More info → Run anyway.
+   file with the one on sjmrsoft.com/community, then More info → Run anyway.
 2. Choose the install folder. For an update choose the SAME folder as
    last time, so your books stay connected.
 3. On the last page read the user manual if you like, then open SJMR.

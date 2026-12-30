@@ -7,9 +7,9 @@ Invoices, stock, journals, payroll, users and invoice designs stay on this compu
 
 Install
 -------
-1. Download the setup file (SJMR-Accounting-Setup-<date>.exe) and its
-   .sha256.txt file from the project's Releases page and compare the
-   SHA-256.
+1. Download the setup file from  https://sjmrsoft.com/community
+   (SJMR-Accounting-Community-Setup-<date>.exe) and compare its SHA-256
+   with the one on that page.
 2. Double-click the setup file.
    Windows may show "Windows protected your PC", because the file is
    not signed with a paid certificate. Compare the SHA-256 first, then
@@ -113,5 +113,5 @@ It does not use Google, the cloud, or another computer.
 Source and licence
 ------------------
 GPL-3.0-only. See LICENSE, NOTO-OFL.txt and PRIVACY.md.
-Find the matching source under the release tag or About commit at
+Find the matching source under the commit shown in About at
 https://github.com/sonyrpm/SJMR-Accounting-CE

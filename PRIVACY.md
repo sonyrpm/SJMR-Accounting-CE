@@ -22,4 +22,4 @@ The registration is kept until you delete it. Change it or delete it in the same
 
 ## Distribution
 
-Website download requests are counted in aggregate. GitHub hosts the files and supplies aggregate asset download counts under its own [privacy policy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). See the [SJMR website privacy policy](https://sjmrsoft.com/privacy) for website use. Contact info@sjmrsoft.com for privacy questions. Do not send books or passwords.
+The setup file is on our own download address, get.sjmrsoft.com. We count how many times it is downloaded, not who downloads it. See the [SJMR website privacy policy](https://sjmrsoft.com/privacy) for website use. Contact info@sjmrsoft.com for privacy questions. Do not send books or passwords.

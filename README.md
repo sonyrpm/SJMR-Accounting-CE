@@ -6,13 +6,13 @@ Create invoices, receive payments, track stock and reconcile accounts offline. K
 
 ![Community edition dashboard with sample sales, balances and recent invoices](docs/images/dashboard.png)
 
-## Windows builds
+## Download
 
-In GitHub Actions, choose **Community Windows installer → Run workflow → main**. Wait for both the build and the Windows installation check to pass. Download the **SJMR-Community-Setup** artifact from the run summary. Extract the installer and its SHA-256 file together. A manual run keeps them in Actions for 14 days and publishes no release.
+**[Download for Windows at sjmrsoft.com/community](https://sjmrsoft.com/community)**. Windows 10 or 11, 64-bit. Free, no account and no activation.
 
-To publish the project page in `website/` to GitHub Pages, set **Settings → Pages → Source** to **GitHub Actions** once, then choose **Run workflow**, tick **Publish the website** and run it. That run builds no installer.
+The page shows the version, date, size and SHA-256 of the setup file, and links to the exact source code it was built from. If it says "Coming soon", no version is published yet.
 
-Pushing a version tag such as `v2026.12.21` publishes a GitHub release after both checks pass. The website detects public releases with a matching `SJMR-Accounting-Community-Setup-*.exe` and `.exe.sha256.txt` pair during its hourly sync. A private release stays private.
+The setup file is not signed with a paid certificate, so Windows may show **Windows protected your PC** (SmartScreen). Run `Get-FileHash -Algorithm SHA256 .\NAME.exe` in PowerShell with the real file name and compare the whole result with the page. When it matches, choose **More info → Run anyway**. If it does not match, delete the file.
 
 ## What is included
 
@@ -24,14 +24,6 @@ Pushing a version tag such as `v2026.12.21` publishes a GitHub release after bot
 | Regional support | UAE VAT, India GST, or your own tax for any other country: rates, levies, withholding tax and a tax return with your own boxes |
 
 See the [full edition comparison](FREE-EDITION.md) for restrictions. One main PC holds the books; up to 5 other office PCs or phones (the Android app included) use them over the office LAN, and a main PC keeps up to 5 companies. For access from outside the office, install Tailscale yourself on the main PC and the client devices. A built-in VPN, WhatsApp, cloud backup and bill scanning are outside its scope.
-
-## Download
-
-[GitHub Releases](https://github.com/sonyrpm/SJMR-Accounting-CE/releases) is the official source for Windows 10 and 11 (64-bit) installers. If no release appears, there is no public installer yet.
-
-Download the dated setup file and its matching `.sha256.txt` file. In PowerShell, run `Get-FileHash -Algorithm SHA256 .\NAME.exe` with the actual filename. Compare the entire hash before running setup. Find the matching source using the commit shown in About.
-
-The setup file is not signed with a paid certificate, so Windows may show **Windows protected your PC** (SmartScreen). When the hash matches, choose **More info → Run anyway**. If it does not match, delete the file.
 
 ## Windows install and update
 
@@ -91,6 +83,8 @@ npm run pack:windows
 ```
 
 `npm run pack:windows` writes one dated installer, `SJMR-Accounting-Setup-YYYY-MM-DD_HH-mm.exe`, with the PostgreSQL package built from the official PostgreSQL download. Do not commit the installer or company books.
+
+Without a Linux PC: in GitHub Actions of your fork, choose **Community Windows installer → Run workflow → main**. It builds the setup, installs and starts it on Windows, and keeps it in the run summary for 14 days (artifact **SJMR-Community-Setup**). It publishes nothing.
 
 ## Copyright and licence
 
