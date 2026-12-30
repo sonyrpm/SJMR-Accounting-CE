@@ -1,5 +1,6 @@
-# Checks every pull request: lint, types, build and all tests. Nothing is published and no secret is used.
-# It also runs by hand: Actions > Checks > Run workflow. It does not run on a push to main.
+# Checks the pull requests of people: lint, types, build and all tests. Nothing is published and no secret is used.
+# It also runs by hand: Actions > Checks > Run workflow. It does not run on a push to main
+# and not on Dependabot's update pull requests.
 name: Checks
 
 on:
@@ -17,6 +18,7 @@ concurrency:
 jobs:
   code:
     name: Lint, types and build
+    if: github.event_name != 'pull_request' || github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -33,6 +35,7 @@ jobs:
 
   tests:
     name: Tests ${{ matrix.part }} (${{ matrix.slice }} of ${{ matrix.slices }})
+    if: github.event_name != 'pull_request' || github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:

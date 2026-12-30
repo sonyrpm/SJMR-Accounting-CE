@@ -1,11 +1,32 @@
+# Once a month, all small updates arrive together in ONE pull request per kind (packages, GitHub actions).
+# Big version jumps are left out: they are tested and made by hand. Security updates are not limited by this file.
+# These pull requests do not start the Checks workflow. Start it by hand when needed: Actions > Checks > Run workflow.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
+      interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      packages:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # The books database engine: its disk-safety part is checked by hand for every version.
+      - dependency-name: "@electric-sql/pglite"
+      # Fixed versions on purpose: Word files and the program build are checked by hand.
+      - dependency-name: "docx"
+      - dependency-name: "nitro"
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      actions:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
