@@ -1,0 +1,66 @@
+<section class="chapter" id="c5">
+<h1><span class="num">5</span> Customers and vendors</h1>
+<p class="lead">Customers are the people you sell to; vendors are the people you buy from. Both live under <b>Parties</b> in the side menu. Only the <b>name</b> is needed to save, so you can add the rest later.</p>
+
+<h2>5.1 Add a customer</h2>
+<ol class="steps">
+<li>Open <b>Parties → Customers</b> and press <b>New</b>.</li>
+<li>Type the <b>Name</b>. The <b>Code</b> fills in by itself (for example CS001).</li>
+<li>Fill in what you know and press <b>Save</b>.</li>
+</ol>
+<p>You can also add a customer while writing an invoice: type the name in the customer box and choose <b>Add customer</b>.</p>
+<table class="f">
+<tr><th>Field</th><th>Notes</th><th>Status</th></tr>
+<tr><td>Name</td><td>The customer's name.</td><td><span class="req">REQUIRED</span></td></tr>
+<tr><td>Code</td><td>Automatic: “C”, the first letter of the name and a 3-digit number. In <b>Settings → Documents &amp; print → Numbers &amp; prefixes</b> you can switch to manual codes.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Arabic name, Phone, Email, City, Address</td><td>Printed on documents and statements.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Tax number (TRN in the VAT, GSTIN in GST)</td><td>In GST the GSTIN is checked and must match the State. In the VAT it is saved as typed.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Place of Supply (State in GST)</td><td>Used for tax. See your country's part. On vendors this box exists only for GST.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Additional details</td><td>Legal identity, tax and extra address details. For GST, fill them in before you make an e-invoice file.</td><td><span class="opt">OPTIONAL</span></td></tr>
+</table>
+<div class="tip">There is no opening-balance box on the customer form: customer balances come from invoices, receipts and notes. Old balances can come in with an Excel file (5.6). The credit limit is explained in 7.7, a customer who pays no tax in 3.7.</div>
+
+<h2>5.2 What you can do from the list</h2>
+<p>The list shows Code, Name, Phone, Balance and Actions. Use the search box to find a customer by name, code or phone. The three-dot menu on each row has:</p>
+<ul>
+<li><b>Receipt</b> – start a receipt for this customer.</li>
+<li><b>Edit</b> – change the details.</li>
+<li><b>Customer Statement</b> – all invoices, receipts and notes with a running balance. On the same day, documents appear in the order they were saved. A cash, bank or card sale shows a second line “Paid at sale” so the balance is right.</li>
+<li><b>Invoice History</b> and <b>Receipt History</b>.</li>
+<li><b>Delete</b> – asks the Hi-Sec PIN. Do not delete a customer who has history; leave the record in place.</li>
+</ul>
+
+<h2>5.3 Add a vendor</h2>
+<p>The same steps under <b>Parties → Vendors</b>. The code starts with “V”. The fields are Name (<span class="req">REQUIRED</span>), Phone, Contact mobile, Email, City, Address, Tax number and the optional Additional details. For GST-enabled books there is also a State box. The row menu has <b>Edit</b>, <b>Vendor Statement</b>, <b>Purchase History</b>, <b>Payment History</b> and <b>Delete</b>.</p>
+
+<h2>5.4 Change many customers or vendors at once</h2>
+<p>On <b>Parties → Customers</b> or <b>Vendors</b> you can change a field for many parties in one go. You need the <b>Edit</b> tick of the list and the <b>Bulk edit</b> tick (chapter 4).</p>
+<ol class="steps">
+<li>Tick the rows, or tick the box in the table heading to select every row that matches the search. <b>Quick select…</b> picks all, active, inactive, parties without a tax number, parties without a place of supply, or the parties of one place.</li>
+<li>In the bar that appears press <b>Bulk edit…</b>. Tick the fields to change: <b>Place of supply</b>, <b>City</b> and <b>Status</b> (active or inactive). The tax number, name, code and balance are never changed here.</li>
+<li>Choose <b>Same value for all selected</b>, or <b>Enter each one separately</b> (a table with one row per party; blank cells stay as they are; <b>Copy to all</b> and <b>Copy first row</b> fill the other rows).</li>
+<li>Press <b>Review changes →</b>. The review lists what will change, what already has the value, and what is refused (the reason is shown, and you can download the refused rows). A party that changed since the preview is refused.</li>
+<li>Confirm. Changing the status asks the Hi-Sec PIN. A GST company's place of supply must match the state of the party's GSTIN.</li>
+</ol>
+<p>The result bar offers <b>Undo this bulk edit</b>, and <b>Bulk edit history</b> lists earlier edits with who made them and when. Undo restores only the rows that still hold what the bulk edit wrote.</p>
+
+<h2>5.5 How a name is picked on a document</h2>
+<p>When you click an empty customer or vendor box:</p>
+<ul>
+<li>On a <b>new invoice or bill</b> you first see parties that already have a bill, latest first.</li>
+<li>On a <b>receipt or payment</b> you see only parties with a balance (owing, or in credit).</li>
+<li>If you <b>type</b>, the search covers everyone.</li>
+<li>Every name shows its balance beside it.</li>
+</ul>
+<p><span class="opt">OPTIONAL</span> An administrator can switch this behaviour off in <b>Settings → People → Users &amp; access → Company switches</b>; each user also has a <b>Smart name lists</b> tick.</p>
+
+<h2>5.6 Import customers or vendors from Excel <span class="opt">OPTIONAL</span></h2>
+<p>For administrators. Make a backup first.</p>
+<ol class="steps">
+<li>Open <b>Parties → Customers</b> (or <b>Vendors</b>) and press <b>Import</b>. Press <b>Excel template</b> for a file with the columns, or use your own .xlsx or .csv file of up to 5,000 rows.</li>
+<li>Press <b>Choose file</b>. Choose the sheet and the heading row, then match each column of the file to an SJMR field. <b>Name</b> is needed; leave out what you do not want.</li>
+<li>Check. Nothing is saved yet. Each row is shown as new, already in the books, repeated, or to check. For a name that is almost the same as a saved one answer <b>Same</b> or <b>Different</b>.</li>
+<li>For opening balances choose their date, then import. New parties are added. A party that is already there gets only its empty contact fields and an empty tax number filled; nothing filled before is overwritten.</li>
+</ol>
+<p>Opening balances of the new parties are posted in one journal against Opening Balance Equity. <b>Earlier imports</b> lists each import. <b>Undo</b> asks the Hi-Sec PIN, takes back the journal, deletes the new parties that were not used yet and empties what the import had filled.</p>
+</section>

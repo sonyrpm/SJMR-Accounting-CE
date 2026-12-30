@@ -1,0 +1,178 @@
+<section class="part" id="part3">
+<div class="part-cover"><div class="part-label">PART 3</div><h1>GST</h1><p>For GST-enabled company books. This guide describes the implemented workflow; review registration, component tax, rates and reporting requirements for your transactions.</p></div>
+</section>
+
+<section class="chapter" id="g1">
+<h1><span class="num">G1</span> Set up GST</h1>
+<p class="lead">Do these steps once, right after you create a GST company. Read chapter 3 first for the general settings.</p>
+
+<h2>G1.1 Company details</h2>
+<p>In <b>Settings → Company → Company profile</b> fill in:</p>
+<table class="f">
+<tr><th>Field</th><th>Notes</th><th>Status</th></tr>
+<tr><td>GSTIN</td><td>15 characters. The program checks the PAN shape, the check character and the state code, removes spaces and makes letters capital. A wrong number is refused with a plain reason.</td><td><span class="opt">OPTIONAL</span> if unregistered</td></tr>
+<tr><td>State</td><td>The first choice is “Taken from the GSTIN”. If both are filled they must agree. <b>The company state decides GST on every sale</b>; a sale cannot be saved without it.</td><td><span class="req">REQUIRED</span> for GST documents</td></tr>
+<tr><td>Legal name (as registered)</td><td></td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>City, PIN code</td><td>PIN is 6 digits, not starting with 0.</td><td><span class="opt">OPTIONAL</span>; needed for e-invoices</td></tr>
+<tr><td>Address</td><td>Needed for e-invoices.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Bank details</td><td>Add a line <code>UPI: name@bank</code> to print a payment QR code on tax invoices.</td><td><span class="opt">OPTIONAL</span></td></tr>
+</table>
+<p>A new GST company is created with the chart of accounts for GST (Input CGST 2010, SGST 2011, UTGST 2012, IGST 2013; Output CGST 6014, SGST 6016, UTGST 6017, IGST 6018; GST Payable (net) 6015), the configured states as places of supply, your own state as the default place, and <b>Enable Place of Supply</b> already on.</p>
+
+<h2>G1.2 Tax rates</h2>
+<p>In <b>Settings → Company → Tax → Tax rates</b>:</p>
+<table class="f">
+<tr><th>Rate</th><th>Meaning</th></tr>
+<tr><td><b>GST@18%</b></td><td>The default.</td></tr>
+<tr><td>GST@5%, GST@40%, GST@3%, GST@0.25%</td><td>Other configured rates; check the active list for the document date.</td></tr>
+<tr><td><b>Exempt / Nil rated</b> (0%)</td><td>Exempt or nil-rated. Keep the word “Exempt” in its name.</td></tr>
+<tr><td><b>Zero rated (export / SEZ)</b> (0%)</td><td>Any other 0% rate counts as zero-rated.</td></tr>
+<tr><td>GST@12% (until 21 Sep 2025), GST@28% (until 21 Sep 2025)</td><td>Historical rates may remain for earlier documents; use the active rate appropriate to the transaction.</td></tr>
+</table>
+
+<h2>G1.3 Customers, vendors and items</h2>
+<ul>
+<li><b>Customers</b> – <b>GSTIN</b> (leave empty for an unregistered buyer), <b>State (place of supply)</b>, <b>City</b>, <b>PIN code</b>, <b>Address</b>. A valid GSTIN fills the state; the two must agree.</li>
+<li><b>Vendors</b> – <b>GSTIN</b> or <b>State</b>. A purchase cannot be saved unless the supplier's state is known (from the state box or the GSTIN).</li>
+<li><b>Items</b> – <b>HSN / SAC</b>, 4, 6 or 8 digits (<span class="opt">OPTIONAL</span>, but the e-invoice needs it and returns warn about a missing code).</li>
+</ul>
+
+<h2>G1.4 Optional GST switches</h2>
+<p>In <b>Settings → Company → Tax → GST options</b>:</p>
+<table class="f">
+<tr><th>Switch</th><th>What it does</th><th>Default</th></tr>
+<tr><td><span class="opt">OPTIONAL</span> <b>Export and SEZ sales</b></td><td>Adds a <b>Supply type</b> to invoices (G3.3).</td><td>Off</td></tr>
+<tr><td><span class="opt">OPTIONAL</span> <b>SEZ with IGST inside own state</b></td><td>Allows “SEZ supply with IGST” when the SEZ unit is in your own state. Needs the switch above.</td><td>Off</td></tr>
+<tr><td><span class="opt">OPTIONAL</span> <b>Input tax credit choice on purchase bills</b></td><td>Lets you mark a bill “Not allowed (blocked)” (G3.4).</td><td>On</td></tr>
+</table>
+
+<h2>G1.5 Invoice layouts</h2>
+<p>In <b>Invoice Design → Layout</b> a GST company sees four layouts: <b>GST Tax Invoice</b>, <b>Professional</b>, <b>Tally GST</b> and <b>Zoho GST</b>. Each layout has its own fixed columns; all of them show HSN / SAC, quantity and rate. Unregistered buyers print “Unregistered”; the company PAN is taken from the GSTIN. On the <b>Totals</b> tab the <b>GST invoice</b> card has:</p>
+<ul>
+<li><b>Tax rows in the totals</b>: <i>Expanded</i> (CGST 9% and SGST 9% on separate rows; default) or <i>Combined</i> (one row, GST 18%).</li>
+<li><b>Tax summary by HSN / SAC and rate</b>: only when the bill has more than one rate (default), always, or never.</li>
+<li><b>UPI QR</b> (on) and <b>Copy label</b>.</li>
+</ul>
+<p>These affect printing only; the books always keep CGST, SGST and IGST on their own accounts. A document whose tax details do not add up is not printed; a page “GST invoice not printed” lists why.</p>
+</section>
+
+<section class="chapter" id="g2">
+<h1><span class="num">G2</span> How GST is worked out</h1>
+<ul>
+<li><b>Sale.</b> Supplier state = your company state. Place of supply = the state chosen on the invoice (the <b>Place of Supply</b> box; it starts as the customer's state, otherwise your default).</li>
+<li><b>Purchase.</b> Supplier state = the vendor's state. Place of supply = your company state.</li>
+<li><b>Same state</b> → <b>CGST + SGST</b>, each half of the rate (UTGST instead of SGST for a union territory without a legislature).</li>
+<li><b>Different states</b> → <b>IGST</b> at the full rate.</li>
+<li>Each tax part of each line is rounded on its own, so CGST and SGST of a line are always equal.</li>
+<li>The program never guesses a state. Zero-rated, exempt and (on a sale) reverse-charge documents need no state.</li>
+</ul>
+<div class="tip">If you see “Set the company's State in Settings, Company before saving GST documents” or “Set the State of this supplier (Vendors) or enter their GSTIN before saving this purchase”, fill in the missing state and save again.</div>
+
+<h2>G2.1 Credit and debit notes</h2>
+<p>Credit and debit notes refer to the linked document and its saved tax components. For an item return, review the selected lines and remaining return quantities; for an amount-only correction, review the allocated tax. A note preserves the component details used when it was posted. Follow chapter 7 in the General manual for entry controls and review the resulting reports before filing. If the program works out different GST for a credit or debit note than the figure you typed or the screen showed, it saves its own figure from the linked document's rates and tells you so in the saved message.</p>
+
+<h2>G2.2 Zero-rated, exempt and reverse charge</h2>
+<ul>
+<li><b>Zero-rated</b> – use “Zero rated (export / SEZ)”. In GSTR-3B it goes to 3.1(b).</li>
+<li><b>Exempt / nil</b> – use “Exempt / Nil rated”. It goes to 3.1(c) and the Nil rated / exempt table of GSTR-1.</li>
+<li><b>Reverse charge on a purchase</b> – choose <b>Reverse charge</b> in the tax box and set the <b>Reverse-charge rate</b>. The tax is booked as both output and input; the vendor is paid the base. It shows in GSTR-3B 3.1(d). The <b>Input tax credit</b> choice is not offered on such a bill.</li>
+<li>A sale already marked reverse charge shows no tax; returns list it with the reverse-charge flag and rate 0 and warn you to enter the rate in the portal.</li>
+<li><b>Not built:</b> composition scheme, e-way bill, cess, reverse-charge self-invoices.</li>
+</ul>
+</section>
+
+<section class="chapter" id="g3">
+<h1><span class="num">G3</span> Special sales and purchases</h1>
+
+<h2>G3.1 Place of supply on the invoice</h2>
+<p>Choose the buyer's state in <b>Place of Supply</b> on the invoice form. A saved invoice whose tax rows do not match the state rule is flagged by the checks (see G5.2).</p>
+
+<h2>G3.2 Unregistered buyers</h2>
+<p>Leave GSTIN empty on the customer but set a <b>State</b>. Such sales go to B2C in GSTR-1 (B2CL for inter-state sales above ₹1,00,000, B2CS for the rest).</p>
+
+<h2>G3.3 Export and SEZ sales <span class="opt">OPTIONAL</span></h2>
+<p>Switch on <b>Export and SEZ sales</b> first. The invoice then has a <b>Supply type</b>:</p>
+<table class="f">
+<tr><th>Supply type</th><th>Rules</th></tr>
+<tr><td>Ordinary sale</td><td>Normal GST.</td></tr>
+<tr><td>Export under LUT (no GST)</td><td>The tax rate must be “Zero rated (export / SEZ)”; place of supply “Foreign country (export)”.</td></tr>
+<tr><td>Export with IGST</td><td>A rate above 0; place “Foreign country (export)”.</td></tr>
+<tr><td>SEZ supply under LUT (no GST)</td><td>Zero-rated; the place is the SEZ unit's state; the buyer's GSTIN is required.</td></tr>
+<tr><td>SEZ supply with IGST</td><td>A rate above 0; buyer's GSTIN required. Inside your own state it needs the second switch.</td></tr>
+</table>
+<p>Choosing a LUT type picks the zero rate for you; an IGST type picks a standard rate. The printed invoice carries the matching declaration, for example “SUPPLY MEANT FOR EXPORT UNDER LETTER OF UNDERTAKING (LUT) WITHOUT PAYMENT OF IGST”. Exports go to GSTR-1 table 6A, SEZ sales to B2B, and both to GSTR-3B 3.1(b). Shipping-bill details are not built; enter them in the portal.</p>
+
+<h2>G3.4 Blocked input credit (Section 17(5)) <span class="opt">OPTIONAL</span></h2>
+<p>On a purchase bill, the <b>Input tax credit</b> box offers <b>Allowed</b> or <b>Not allowed (blocked)</b>. For a blocked bill the GST is added to the cost of the purchase (and to the stock cost) and is never posted to the Input GST accounts; the journal still balances. In GSTR-3B the blocked tax is first counted in <b>4 ITC: all other</b> and taken off again in <b>4(D) ITC not allowed (blocked)</b>; the input credit register shows “No (blocked)”. It works only on an ordinary taxed bill: not on reverse-charge or untaxed bills.</p>
+</section>
+
+<section class="chapter" id="g4">
+<h1><span class="num">G4</span> E-invoice file</h1>
+<p>An e-invoice is a JSON file in the format of the government's Invoice Registration Portal (schema 1.1). SJMR makes the file; <b>you upload it on the portal</b>. The program sends nothing, stores no IRN and prints no QR. Whether your business must use e-invoicing depends on turnover; confirm the current rule on the GST portal.</p>
+<ol class="steps">
+<li>Open a saved tax invoice. Press <b>More actions</b> → <b>E-invoice JSON</b>.</li>
+<li>If something is missing, nothing is built and the list tells you what to fix. Otherwise the file <code>&lt;invoice-number&gt;-einvoice.json</code> is saved.</li>
+<li>Upload it on the e-invoice portal.</li>
+</ol>
+<p>The checks include: valid company GSTIN that matches the company state; the company name (the Legal name if you filled it in), address, city and PIN; the buyer's GSTIN, name, address, city, PIN and state; a place of supply that is a GST state; an invoice number of 1 to 16 letters, digits, “/” or “-”, not starting with 0, “/” or “-”; each item has a 4, 6 or 8 digit HSN / SAC, a description and a quantity above 0; the tax type agrees with the states; and the file total equals the saved total.</p>
+<div class="warn"><b>Not covered.</b> Only sales to a buyer with a GSTIN (B2B) are built. Sales to unregistered buyers, export and SEZ invoices, and exempt, zero-rated or reverse-charge documents are refused: use the portal for those. Credit notes and debit notes have no e-invoice button.</div>
+</section>
+
+<section class="chapter" id="g5">
+<h1><span class="num">G5</span> Returns and GST reports</h1>
+
+<h2>G5.1 GST Returns</h2>
+<p>Open <b>Reports → GST Returns</b> (needs the Reports right). It prepares figures and files for GSTR-1 and GSTR-3B, the HSN summary and the input tax credit list. It does not file anything.</p>
+<ol class="steps">
+<li>Make sure the company GSTIN is in Settings.</li>
+<li>Set <b>From</b> and <b>To</b> (this month by default) and press <b>Prepare</b>.</li>
+<li>Read the summary, the counts and the warnings.</li>
+<li>Download <b>GSTR-1 JSON</b>, <b>GSTR-3B JSON</b> or <b>Excel (all tables)</b>. The file names include your GSTIN and the month, for example <code>GSTR1-&lt;gstin&gt;-&lt;MMYYYY&gt;.json</code>.</li>
+<li>Check the figures and the file format against the current portal rules, then upload and file on the GST portal yourself.</li>
+</ol>
+<table class="f">
+<tr><th>Card</th><th>Contents</th></tr>
+<tr><td>GSTR-3B</td><td>3.1(a) Outward taxable supplies; 3.1(b) Zero rated (export / SEZ); 3.1(c) Nil rated / exempt; 3.1(d) Inward, reverse charge; 4 ITC: reverse charge; 4 ITC: all other; 4(B) ITC reversed; 4(D) ITC not allowed (blocked); Net ITC; Tax payable before ITC.</td></tr>
+<tr><td>GSTR-1</td><td>B2B (registered buyers); Exports (6A); B2CL; B2CS; Credit / debit notes; HSN / SAC summary; Nil rated / exempt.</td></tr>
+<tr><td>Input tax credit</td><td>Each bill with supplier, GSTIN, taxable value, IGST, CGST, SGST and whether the credit is eligible.</td></tr>
+</table>
+<p>Purchase debit notes reduce the input credit in this summary; check the 4(B) reversal rules for your case.</p>
+
+<h2>G5.2 “Documents to resolve” (blocked output)</h2>
+<p>Before any figure is produced, every document in the period is checked. If any has incomplete or inconsistent tax details, nothing is produced and a red alert reads “GST output blocked: N documents have incomplete or inconsistent tax details. No export file was created.” Below it, <b>Documents to resolve</b> lists one link per problem, with the expected and found figures. No download is offered until all are resolved.</p>
+<ol class="steps">
+<li>Open each listed document.</li>
+<li>Fix the cause. Typical causes: a missing tax detail row, only one of CGST / SGST saved, IGST mixed with CGST / SGST, a state that does not match the rule, totals that do not add up, a line whose CGST and SGST differ.</li>
+<li>Save the document again and press <b>Prepare</b> again.</li>
+</ol>
+<div class="tip">Opening the page changes nothing, and old documents are never repaired automatically. If a re-save does not clear a problem, ask your accountant or administrator. The same check also stops saving and printing of a document whose tax details do not add up.</div>
+
+<h2>G5.3 GST reports</h2>
+<p>In <b>Reports &amp; GST</b> the group <b>GST &amp; Tax</b> has eight reports, each with print, PDF and Excel:</p>
+<table class="f">
+<tr><th>Report</th><th>What it shows</th></tr>
+<tr><td>GST sales register</td><td>Every invoice, credit note and debit note with GSTIN, place of supply and CGST, SGST, IGST. Credit notes in minus.</td></tr>
+<tr><td>GST purchase register</td><td>Every bill and debit note with the tax by component and whether the credit can be claimed (Yes, Reverse charge, No (blocked)).</td></tr>
+<tr><td>GST rate-wise summary</td><td>Outward supplies by rate, credit notes taken off.</td></tr>
+<tr><td>HSN / SAC summary</td><td>Quantity, taxable value and tax by code, as in GSTR-1.</td></tr>
+<tr><td>GSTR-1 summary</td><td>Documents, taxable value and tax by GSTR-1 section.</td></tr>
+<tr><td>GSTR-3B summary</td><td>Tables 3.1 and 4 with the net input tax credit.</td></tr>
+<tr><td>GST liability</td><td>Output tax less input tax credit by CGST, SGST and IGST. Set-off between them is applied when you file.</td></tr>
+<tr><td>Input tax credit register</td><td>Input tax on each bill and debit note and the credit that can be claimed.</td></tr>
+</table>
+<p>They use the same checks as the returns; a blocked period shows the list of issues instead of figures. Reports follow the company’s selected tax scheme.</p>
+</section>
+
+<section class="chapter" id="g6">
+<h1><span class="num">G6</span> Your monthly GST routine</h1>
+<ol class="steps">
+<li>Enter sales invoices (check <b>Place of Supply</b>, and <b>Supply type</b> for exports or SEZ), credit notes linked to their invoices, purchase bills (mark <b>Input tax credit</b> “Not allowed (blocked)” where it applies, or use <b>Reverse charge</b>) and debit notes.</li>
+<li>For each B2B invoice that needs an e-invoice: <b>More actions → E-invoice JSON</b>, fix any listed problems and upload the file on the e-invoice portal.</li>
+<li>Open <b>GST Returns</b>, set the month and press <b>Prepare</b>. If you see “Documents to resolve”, fix and prepare again. Read the warnings.</li>
+<li>Download <b>GSTR-1 JSON</b>, <b>GSTR-3B JSON</b> and, if you want, <b>Excel (all tables)</b>. Upload and file on the GST portal yourself.</li>
+<li>Check <b>GSTR-3B summary</b>, <b>GST liability</b> and <b>Input tax credit register</b> in Reports.</li>
+<li>Pay the tax through your normal bank payment and record it with a payment or a General Journal entry. There is no VAT-style submission screen for GST.</li>
+</ol>
+<div class="warn"><b>No filed-period lock.</b> The program has no filing record for GST, so editing a document of an already filed month is not stopped. Take care, and note any change for your next return.</div>
+<div class="tip"><b>Not built:</b> CWV import for GST books and Tally GST export; composition scheme; e-way bill; portal upload; credit notes against export or SEZ invoices appear in the returns, but shipping-bill details are entered on the portal.</div>
+</section>

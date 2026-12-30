@@ -1,0 +1,47 @@
+<section class="chapter" id="c1">
+<h1><span class="num">1</span> Getting started</h1>
+<p class="lead">This chapter takes you from the first start of the program to your first sign-in. Do it once, on the PC that keeps your books.</p>
+
+<h2>1.1 No licence needed</h2>
+<p>SJMR Accounting Community needs no licence key, activation or trial. Every accounting module is on. One main PC holds the books; up to 5 office PCs or phones can use them over the office LAN. The program is open source under the GNU General Public License, version 3 only; <b>About</b> shows the edition and the version.</p>
+
+<h2>1.2 Create your first company</h2>
+<p>When no company exists yet, the <b>Welcome to SJMR</b> screen asks how you want to start.</p>
+<ul>
+<li><b>Create new company</b> – starts empty books. Three steps: <i>Company</i>, <i>Preferences</i>, <i>Review</i>.</li>
+<li><b>Restore from backup</b> – use this when you already have a backup file (<code>.sjmr.bak</code>, <code>.bak</code> or <code>.json</code>). Press <b>Review backup</b>, tick <i>I confirm this is the company backup I want to restore</i>, then press <b>Restore company</b>.</li>
+<li><b>Try a demo company</b> – a ready-made sample company with data, to learn the program before you enter your own. Press <b>See the demo companies</b> and read section 14.5.</li>
+</ul>
+<table class="f">
+<tr><th>Field</th><th>What to enter</th><th>Status</th></tr>
+<tr><td>Company name</td><td>The name of your business (up to 200 characters).</td><td><span class="req">REQUIRED</span></td></tr>
+<tr><td>Country</td><td>Choose the country and its tax setup. It determines whether the company uses the VAT or GST workflow. <b>This cannot be changed later</b>; check it before creating books.</td><td><span class="req">REQUIRED</span></td></tr>
+<tr><td>Business address, Phone, Email</td><td>Printed on your documents.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Tax number (TRN or GSTIN)</td><td>Leave blank if you are not registered. You can add it later in Settings.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>State, Registered legal name</td><td>Shown for GST-enabled books.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Company security</td><td>Create an administrator password (8 or more characters) and confirm a Hi-Sec PIN (4 to 10 digits). To replace a forgotten PIN, go to Users & access → Sign-in → Forgot Hi-Sec PIN? and verify your administrator password.</td><td>Required</td></tr>
+<tr><td>Financial year starts</td><td>A date. If empty, the review shows “Set later”.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Currency symbol on invoices</td><td>Defaults to your country's currency mark.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Decimal places on invoices</td><td>0 to 3. Only changes how amounts print.</td><td><span class="opt">OPTIONAL</span></td></tr>
+</table>
+<p>On the review step press <b>Create company</b>. Your books start empty.</p>
+<div class="warn"><b>Careful.</b> The country and its tax rules are fixed once the company is created. If you chose the wrong country, create a new company with the right one.</div>
+
+<h2>1.3 Sign in</h2>
+<p>Type your <b>Username</b> and <b>Password</b> (both <span class="req">REQUIRED</span>) and press <b>Sign in</b>.</p>
+<ul>
+<li>Sign in as <code>admin</code> with your chosen password.</li>
+<li>After five wrong tries the sign-in is paused for 10 minutes.</li>
+</ul>
+
+<h2>1.4 The Hi-Sec PIN</h2>
+<p>Some actions are protected by a second code, the <b>Hi-Sec PIN</b> (4 to 10 digits). A box titled <i>Hi-Sec PIN required</i> asks for it before:</p>
+<ul>
+<li>deleting a record,</li>
+<li>restoring a backup (it replaces all current books),</li>
+<li>saving a document into a VAT period that is already filed (VAT).</li>
+<li>Export to Excel (for an administrator).</li>
+</ul>
+<p>A user also needs the tick <b>Delete Access (Hi-Sec)</b> on the Users screen; without it even the right PIN is refused. Administrators have this tick by default; other roles do not.</p>
+<p>Create an administrator password (8 or more characters) and confirm a Hi-Sec PIN (4 to 10 digits). To replace a forgotten PIN, go to Users & access → Sign-in → Forgot Hi-Sec PIN? and verify your administrator password.</p>
+</section>

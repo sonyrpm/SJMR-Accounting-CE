@@ -1,0 +1,37 @@
+# Builds the Community Edition PDF manuals from docs/user-manual and uploads them for review.
+# Run it by hand: Actions > Manuals (PDF) > Run workflow. It uses no secrets and changes nothing in the repository.
+name: Manuals (PDF)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pdf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: Tools for the PDF checks
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils python3-pypdf
+      - name: Install packages
+        run: npm ci
+      - name: Install Chromium for the PDF renderer
+        run: npx playwright install --with-deps chromium
+      - name: Build the manuals
+        run: node docs/user-manual/build-manuals.mjs .
+      - name: Upload the PDFs
+        uses: actions/upload-artifact@v7
+        with:
+          name: SJMR-Free-Manuals-${{ github.sha }}
+          path: docs/PDF Manuals/*.pdf
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,45 @@
+<section class="chapter" id="c9">
+<h1><span class="num">9</span> Bank, cash and loan accounts</h1>
+<p class="lead">Your bank, cash and loan accounts and their ledgers. They are the same accounts as in the Chart of Accounts, shown in a simpler way. Open <b>Banking → Bank Accounts</b>, <b>Cash</b> or <b>Loan Accounts</b>.</p>
+
+<h2>9.1 See an account and its ledger</h2>
+<p>The list on the left shows each account with its name, code and balance. The box <b>Show inactive accounts</b> adds the ones you stopped using. Select an account to see its ledger on the right: the <b>Opening balance</b>, each line (Date, Ref, Narration, Dr, Cr and Balance), and the <b>Closing balance</b>.</p>
+<ul>
+<li><b>From</b> and <b>To</b> limit the dates. An empty From means the whole history; To is today. If From is later than To you see “From must be on or before To.”</li>
+<li><b>Print</b> and <b>PDF</b> print the ledger (for PDF choose “Save as PDF” in the print window).</li>
+<li><b>Open in Chart of Accounts</b> jumps to the same account there.</li>
+</ul>
+
+<h2>9.2 Add an account</h2>
+<ol class="steps">
+<li>Press <b>Add</b> (you need the Chart of Accounts add right).</li>
+<li>Type the <b>Name</b> (<span class="req">REQUIRED</span>). The <b>Code</b> is filled with the next free code for that kind of account. A code you type yourself must be inside the free range, otherwise the program says it is outside the range.</li>
+<li>For a bank account you may add <b>Bank name</b>, <b>Account number</b>, <b>IBAN</b> and <b>SWIFT</b> (all <span class="opt">OPTIONAL</span>; the numbers are shown masked).</li>
+<li>For a loan, the box <i>This loan is money owed to us (asset)</i> is off by default. Leave it off for a loan you must repay.</li>
+<li>Press <b>Save</b>.</li>
+</ol>
+<div class="tip">These forms have no opening-balance box. To start with a balance in a bank or cash account, ask your accountant to post it with a General Journal entry (chapter 10). The code and type of an account are locked once it has postings.</div>
+<p>There is no Delete button on these screens. An unused account can be deleted in the Chart of Accounts.</p>
+
+<h2>9.3 Write &amp; Print cheques</h2>
+<p>Open <b>Banking → Write &amp; Print</b>. It prints on your own cheque leaves and records nothing: no payment, journal or PDC is made by printing. Add the bank account in Accounting first (you need the Cheque Printing right). The screen has two tabs: <b>Write cheque</b> and <b>Template printer</b>.</p>
+<ol class="steps">
+<li>Choose the bank account and its bank layout. The <b>Cheque preview</b> stays in view while you scroll.</li>
+<li>Fill the <b>Cheque</b> group (number, date), the <b>Payee</b> (typed name, or a customer or supplier; for Arabic cheques the Arabic spelling can be suggested, check it before printing) and the <b>Amount and words</b> (wording style, currency, English or Arabic).</li>
+<li>Use <b>Crossing and bearer</b> for “A/C PAYEE ONLY”, “NOT NEGOTIABLE”, <b>CROSS ONLY (two lines, no text)</b> and striking the word “bearer”. The crossing lines can be locked together so they keep their angle when moved.</li>
+<li>Choose the printer and paper feed, then print (Ctrl+P). <b>Test print</b> prints the cheque outline on plain paper first. <b>Windows Print dialog</b> lets you choose the printer in Windows.</li>
+</ol>
+<p><b>Layout settings are locked each time the screen opens</b> (move the writing, calibration, text before and after, printer and paper, alignment photo, bank layouts). Press <b>Unlock layout</b> to change them, then <b>Save all layout settings</b> (one save for the layout and the account) or <b>Discard and lock</b>. You can move the writing with the arrow buttons (0.5 mm; Shift 0.1 mm) or by dragging on the preview. The crossing choices you save become the starting choice for that bank account. From a payment or a PDC list, <b>Print Cheque</b> opens this screen already filled in.</p>
+<p>The <b>Template printer</b> tab prints a picture, for example a pre-designed cheque or certificate, at its exact size on the paper: choose the picture, paper size, copies, margins and offsets, press <b>Print preview</b> to see the page, then <b>Print</b> or save a PDF. The picture is never resized.</p>
+<h2>9.4 Bank reconciliation <span class="opt">OPTIONAL</span></h2>
+<p>Turn on <b>Use bank reconciliation</b> in <b>Settings → Sales &amp; stock → Sales &amp; purchases → Bank reconciliation</b>, then open <b>Banking → Bank Reconciliation</b>. The user needs the right <b>Reconcile bank accounts</b>.</p>
+<ol class="steps">
+<li>Choose the bank account. The first time, type the day you start after and the bank balance of that day.</li>
+<li>Type <b>Statement up to</b> and the <b>Closing balance</b> printed on the statement.</li>
+<li>Press <b>Import statement</b> and choose the Excel (.xlsx) or CSV file from your bank. Check the columns once; the program remembers them for this account. A PDF or an old .xls file cannot be read.</li>
+<li>Lines with the same amount and cheque number, or the same amount and a near date, are ticked by themselves. For the others press <b>Choose</b>, or <b>Add</b> a missing expense, income, transfer, receipt or payment.</li>
+<li>Press <b>Finish</b> when <b>Left to explain</b> is 0. You can print the reconciliation statement, or save it as PDF or Excel.</li>
+</ol>
+<div class="warn">Ticking and finishing post nothing. Only <b>Add</b> makes an entry, with the same rules as the normal screens. An expense with input tax is added as a purchase bill, because the tax return counts documents.</div>
+<p>Changing or deleting an entry of a finished month asks the Hi-Sec PIN. Only the last finished month can be opened again, with the PIN and a reason.</p>
+</section>

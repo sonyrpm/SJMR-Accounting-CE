@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>SJMR Accounting — Office PC</title>
+    <style>
+      html, body { margin: 0; height: 100%; font-family: "Segoe UI", system-ui, sans-serif; background: #0b1f33; color: #f4fffe; }
+      body { display: grid; place-items: center; }
+      .card { width: min(440px, calc(100% - 32px)); background: #f6f1e7; color: #1b2430; border-radius: 16px; padding: 28px 24px; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+      h1 { margin: 0 0 6px; font-size: 22px; }
+      p { margin: 0 0 18px; color: #5b6570; font-size: 14px; line-height: 1.45; }
+      label { display: block; font-size: 12px; font-weight: 600; margin: 12px 0 4px; }
+      input { width: 100%; box-sizing: border-box; height: 44px; border: 1px solid #d7cfc0; border-radius: 8px; padding: 0 12px; font-size: 15px; }
+      button { margin-top: 12px; width: 100%; height: 46px; border: 0; border-radius: 8px; background: #0b1f33; color: #f4fffe; font-weight: 600; cursor: pointer; }
+      button.secondary { margin-top: 8px; background: transparent; color: #0b1f33; border: 1px solid #0b1f33; }
+      .err { color: #b42318; font-size: 13px; min-height: 18px; margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Connect to the main PC</h1>
+      <p>Enter the main PC’s LAN address once (shown on the main PC under Network › LAN). This Office PC does not keep its own books.</p>
+      <label for="host">Main PC IP or name</label>
+      <input id="host" placeholder="192.168.1.10" autocomplete="off" />
+      <label for="port">Port</label>
+      <input id="port" placeholder="18765 (shown on the main PC)" inputmode="numeric" />
+      <div class="err" id="err"></div>
+      <button type="button" id="test" class="secondary">Test connection</button>
+      <button type="button" id="go">Save and connect</button>
+      <hr style="margin:20px 0;border:0;border-top:1px solid #d7cfc0" />
+      <h2 style="font-size:16px;margin:0 0 6px">Working from outside the office?</h2>
+      <p>SJMR Accounting Community connects over the office network (LAN). For access over the internet (WAN), install the free Tailscale app on the main PC and on this PC (or phone) and sign in to the same Tailscale account. Then enter the main PC's Tailscale address (100.x.x.x) above instead of its office IP.</p>
+      <div id="own-books" hidden>
+        <hr style="margin:20px 0;border:0;border-top:1px solid #d7cfc0" />
+        <h2 style="font-size:16px;margin:0 0 6px">This PC has its own books</h2>
+        <p>This PC was the main PC before it was switched to client mode. Its books are still here, as they were. Switching back makes this PC the main PC again. Entries made on the other main PC are not in these books.</p>
+        <button type="button" id="back-main">Run this PC as the main PC again</button>
+        <div class="err" id="own-err"></div>
+      </div>
+    </div>
+    <script>
+      const err = document.getElementById("err");
+      function address() {
+        const host = document.getElementById("host").value.trim().replace(/^https?:\/\//, "").split("/")[0];
+        const port = document.getElementById("port").value.trim();
+        if (!host) return { error: "Enter the main PC IP address." };
+        if (!/^\d+$/.test(port) || Number(port) < 1 || Number(port) > 65535) return { error: "Enter the port number from the main PC. Do not guess." };
+        const bare = host.replace(/:\d+$/, "");
+        return { url: "http://" + bare + ":" + port };
+      }
+      async function testConnection() {
+        err.textContent = "";
+        const picked = address();
+        if (picked.error) { err.textContent = picked.error; return null; }
+        if (!window.sjmrOffice || typeof window.sjmrOffice.testServer !== "function") {
+          err.textContent = "Connection test is not available in this window.";
+          return null;
+        }
+        const result = await window.sjmrOffice.testServer(picked.url);
+        if (!result || result.ok !== true) {
+          err.textContent = (result && result.error) || "That address did not answer as SJMR Accounting.";
+          return null;
+        }
+        err.textContent = "Connected to SJMR Accounting.";
+        return result.url || picked.url;
+      }
+      (async () => {
+        try {
+          const mode = window.sjmrOffice && window.sjmrOffice.mode;
+          if (!mode) return;
+          const st = await mode.status();
+          if (st && st.canSwitchToServer) document.getElementById("own-books").hidden = false;
+        } catch (e) { /* the block simply stays hidden */ }
+      })();
+      document.getElementById("back-main").onclick = async (event) => {
+        const button = event.currentTarget;
+        const own = document.getElementById("own-err");
+        own.textContent = "";
+        button.disabled = true;
+        try {
+          const result = await window.sjmrOffice.mode.switchTo({ to: "server" });
+          if (!result || result.ok !== true) own.textContent = (result && result.error) || "Could not switch. Nothing was changed.";
+          else own.textContent = "Restarting as the main PC…";
+        } catch (e) { own.textContent = e && e.message ? e.message : "Could not switch."; }
+        finally { if (own.textContent.indexOf("Restarting") !== 0) button.disabled = false; }
+      };
+      document.getElementById("test").onclick = async () => {
+        try { await testConnection(); }
+        catch (e) { err.textContent = e && e.message ? e.message : "Could not test that address."; }
+      };
+      document.getElementById("go").onclick = async () => {
+        err.textContent = "";
+        const picked = address();
+        if (picked.error) { err.textContent = picked.error; return; }
+        try {
+          await window.sjmrOffice.saveServer(picked.url);
+        } catch (e) {
+          err.textContent = e && e.message ? e.message : "Could not save. The address was not stored.";
+        }
+      };
+    </script>
+  </body>
+</html>

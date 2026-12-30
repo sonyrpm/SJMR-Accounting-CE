@@ -1,0 +1,21 @@
+-- Existing fields normally created after sign-in must be ready before restoring a company backup.
+alter table settings add column if not exists books_ready_version integer not null default 0;
+alter table accounts add column if not exists report_group text;
+alter table accounts add column if not exists asset_ref text;
+alter table accounts add column if not exists fa_qty double precision;
+alter table accounts add column if not exists fa_rate double precision;
+alter table accounts add column if not exists fa_asof date;
+alter table accounts add column if not exists account_kind text;
+alter table accounts add column if not exists bank_name text;
+alter table accounts add column if not exists bank_no text;
+alter table accounts add column if not exists bank_iban text;
+alter table accounts add column if not exists bank_swift text;
+alter table suppliers add column if not exists city text;
+alter table suppliers add column if not exists mobile text;
+alter table suppliers add column if not exists place_of_supply_id text;
+alter table invoices add column if not exists po_no text;
+alter table settings add column if not exists stock_method_at timestamptz;
+alter table settings add column if not exists stock_method_by text;
+alter table stock_movements add column if not exists source_type text;
+alter table stock_movements add column if not exists source_id text;
+alter table stock_movements add column if not exists cost_amount double precision;

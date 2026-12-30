@@ -1,0 +1,109 @@
+<section class="chapter" id="c10">
+<h1><span class="num">10</span> Accounting</h1>
+<p class="lead">The Chart of Accounts, manual journals, Expense Entry, fixed assets, jobs and year-end closing. Documents such as invoices post their own entries; use these screens for other accounting work.</p>
+
+<div class="tip"><b>One rule to remember.</b> The program never erases posted accounting. When you edit or delete something that was posted, it adds a <b>reversing entry</b> and, for an edit, a new corrected entry. The old and new versions stay visible in the Auditor's Audit Trail. Debit must always equal credit.</div>
+
+<h2>10.1 Chart of Accounts</h2>
+<p><b>Accounting → Chart of Accounts</b> is the master list of ledger accounts, shown as a tree of report groups. Use <b>Search accounts by code or name</b>, <b>Expand all</b> or <b>Collapse all</b>. The row menu has <b>Edit</b>, <b>Account Ledger</b> and <b>Delete</b>.</p>
+<ol class="steps">
+<li>Press <b>Account</b>.</li>
+<li>Enter the <b>Code</b> and <b>Name</b> (both <span class="req">REQUIRED</span>). Choose the <b>Type</b>: Asset, Liability, Equity, Revenue or Expense.</li>
+<li>Choose the <b>Group</b> (the report head). A line below shows where the account will appear in the balance sheet or profit and loss.</li>
+<li>Press <b>Save</b>.</li>
+</ol>
+<ul>
+<li><b>Default cheque template</b> (<span class="opt">OPTIONAL</span>) appears for bank-type accounts.</li>
+<li>Once an account has postings, its code and type are locked; the name and group can still change.</li>
+<li>An account with postings cannot be deleted. Deleting an unused account asks the Hi-Sec PIN.</li>
+<li>A code that was ever used in a journal cannot be used for a new account.</li>
+</ul>
+
+<h2>10.2 General Journal</h2>
+<p><b>Accounting → General Journal</b> lists every journal, automatic and manual. Filter by <b>Search</b>, <b>From</b>/<b>To</b> and <b>Type</b> (All, Manual JV, Automatic). Click a row to see its lines. Small tags show <i>locked</i>, <i>audit reversal</i> and <i>replaced</i>.</p>
+<h3>Post a manual journal</h3>
+<ol class="steps">
+<li>Press <b>Manual JV</b>.</li>
+<li>Set the <b>Journal date</b> (today by default). <b>Reference No. · optional</b> and <b>Narration</b> can be left empty. The next number is a preview; the final JV number is assigned when you post.</li>
+<li>On each compact row choose a <b>Ledger</b> by code or name, then enter a <b>Debit</b> or a <b>Credit</b>. Entering one clears the other on that row. <b>Line narration</b> is <span class="opt">OPTIONAL</span>.</li>
+<li>Use <b>Add line</b> for more ledgers in the same voucher. Ten lines and longer journals are supported; scroll the ledger area to see more. The form keeps at least two rows. A row's three-dot menu has <b>Line details</b> and <b>Remove line</b>.</li>
+<li>Check total <b>Debit</b>, total <b>Credit</b> and the difference in the footer. <b>Balanced · difference 0.00</b> means both sides match. Posting needs a positive, balanced total.</li>
+<li>Press <b>Post journal</b> and confirm.</li>
+</ol>
+<ul>
+<li>The selected ledger's balance appears below the rows. Use <b>Tab</b> to move between fields.</li>
+<li>Accounts receivable (2000) and payable (5000) show a <b>Name *</b> column. Select the customer or supplier on each such line.</li>
+<li>For a new cheque held in account 1005 (debit) or 6003 (credit), open <b>Cheque *</b> or <b>Line details</b> and enter <b>Cheque Number</b> and <b>Cheque Date</b>. Posting creates the pending PDC.</li>
+<li>When jobs are enabled, use <b>Show job column</b> or choose the job in <b>Line details</b>. Hiding the column keeps the chosen jobs.</li>
+<li>On a computer, drag the form's bottom corner to resize it, or use the title-bar maximize/restore button. A separate document window uses its normal window controls.</li>
+<li>Manual journals and Expense Entry share the same <code>JV-0001</code> sequence. Automatic journals from invoices, receipts and other documents keep their existing numbering. Deleted JV numbers are never reused.</li>
+</ul>
+<h3>Edit or delete a journal</h3>
+<ul>
+<li><b>Edit</b> on a manual journal posts a reversal of the old one and a new corrected journal with the same JV number. If nothing changed, nothing new is posted.</li>
+<li>A journal made by an invoice, bill or receipt opens that document's own screen instead. Fix the document, not the journal.</li>
+<li><b>Delete</b> asks the Hi-Sec PIN and posts a reversal; the history stays.</li>
+<li>Locked tax journals (such as a VAT submission) cannot be deleted from here.</li>
+<li>Anything dated in a closed financial year is refused until the year is reopened.</li>
+</ul>
+
+<h2>10.3 Expense Entry</h2>
+<p><b>Accounting → Expense Entry</b> records several everyday expenses, paid from one or more cash or bank accounts, in <b>one journal voucher</b>. Use it for costs such as refreshments, transport and office supplies. Your role needs <b>General Journal</b> add permission to save.</p>
+<div class="warn"><b>For a supplier tax invoice or recoverable tax, use Purchase Bills.</b> Expense Entry posts the entered expenses and payments; it creates no VAT/GST claim and has no receipt-file attachment upload.</div>
+<h3>Enter and pay expenses</h3>
+<ol class="steps">
+<li>Set the <b>Date</b>. The receipt/payment <b>Reference</b> is <span class="opt">OPTIONAL</span>. The voucher number is assigned on save.</li>
+<li>Click an <b>Expense group</b> to load its regular items, or press <b>Add expense</b> to enter a line yourself. Group items load <b>unchecked</b>. Tick the items you want to include, or use <b>Check all</b> / <b>Check none</b>. Only checked lines are posted.</li>
+<li>Choose each <b>Expense ledger</b> and enter a positive <b>Amount</b>. Description is <span class="opt">OPTIONAL</span>. Use <b>Receipt</b> on a row for <b>Paid to</b>, <b>Receipt number</b> and a job, when jobs are enabled. Remove an unwanted row with its bin button.</li>
+<li>Under <b>Paid from</b>, choose the cash/bank account. With one account, its amount automatically matches the expense total.</li>
+<li>For more than one paying account, press <b>Split payment</b>. Enter the first account's amount; the last account covers <b>Remaining · automatic</b>. Each paying account must be different and have a positive amount.</li>
+<li>Check <b>Total expenses</b> and <b>Payment matched</b>. Add a voucher note if needed. Press <b>Review &amp; save</b>, check the expense and payment breakdown, then <b>Save expense</b>. Nothing posts until this final save.</li>
+<li>After “Expense saved” and its JV number, choose <b>Open saved voucher</b> to view, print, edit or delete through General Journal with your normal permissions, or <b>New expense</b> for the next entry.</li>
+</ol>
+<div class="tip"><b>Example.</b> Refreshments 60 + transport 40 + office supplies 100 = 200 expenses. Pay 150 from cash and the remaining 50 from bank. Saving makes one JV: debit the three expense ledgers for 200 in total, credit cash 150 and bank 50.</div>
+<h3>Calculate inside the expense amount</h3>
+<p>The expense amount box widens as you type. It calculates <b>from left to right</b>, like a basic desk calculator, using <code>+</code>, <code>-</code>, <code>x</code> or <code>*</code>, and <code>/</code>. This calculator is on expense amount rows; the split-payment amounts are ordinary number fields.</p>
+<table class="f">
+<tr><th>Action</th><th>Result</th></tr>
+<tr><td>Type <code>10+20+30</code>, then Enter</td><td>Shows <b>60</b>; stays in this amount field.</td></tr>
+<tr><td>Continue with <code>+40</code>, then Enter</td><td>Shows <b>100</b>.</td></tr>
+<tr><td>Type <code>10+20+30x10</code>, then Enter</td><td>Shows <b>600</b>: (10 + 20 + 30) x 10.</td></tr>
+<tr><td>Press Enter again after the result</td><td>Moves down to the next expense amount, if there is one. It does not save the voucher.</td></tr>
+</table>
+<p>Complete or correct an invalid expression before saving. Included expenses must have positive amounts. Unchecking a row leaves its amount in the form but removes it from the voucher total.</p>
+<h3>Reuse expense group templates</h3>
+<ol class="steps">
+<li>Open <b>Manage groups → New group</b>, enter the <b>Group name</b> and choose its expense ledgers. Add descriptions if useful.</li>
+<li><span class="opt">OPTIONAL</span> Tick <b>Remember fixed amounts</b> and enter regular amounts. With it off, the group loads amounts as zero so you can enter this transaction's figures.</li>
+<li>Press <b>Save group</b>. Alternatively, tick some entry rows and press <b>Save lines as group</b>.</li>
+<li>On a new expense, click the group's button. Each group can be added once to that draft; loading it keeps amounts already entered on other rows. Its new items still start unchecked.</li>
+</ol>
+<p>Groups belong to the current company. <b>Edit</b> needs General Journal edit permission; deleting a group uses the protected delete/PIN flow and leaves posted vouchers in place. An entry supports up to 100 expense rows.</p>
+<h3>Remember the paying account</h3>
+<p>Choose a cash/bank account and tick <b>Use as default</b>. After it saves, the next new expense automatically selects it. This preference belongs to <b>your user in this company</b>; it does not set another user's or another company's account. Untick it to clear the preference. If no valid default is saved, the first available account is offered; check it before saving.</p>
+<p>The computer form can be resized and maximized. Review totals and buttons remain in the footer while you scroll.</p>
+
+<h2>10.4 Fixed assets</h2>
+<p><b>Accounting → Fixed Assets</b> lists asset accounts with their cost and accumulated depreciation, and the ledger of the selected asset.</p>
+<ol class="steps">
+<li>Press <b>Add</b> and type the <b>Fixed asset name</b> (<span class="req">REQUIRED</span>).</li>
+<li>Choose a <b>Parent fixed-asset account</b>. The next ledger code is made under it.</li>
+<li><span class="opt">OPTIONAL</span> Enter <b>Opening quantity</b>, <b>At price/unit</b> and the <b>As of date</b>, and a <b>Residual value</b>. Saving an opening value posts one journal: debit the asset, credit Opening Balance Equity.</li>
+</ol>
+<p>Depreciation is entered by hand: select the asset, press <b>Depreciate</b>, choose the <b>Date</b> and the amount (<b>Depreciate by</b>). The program shows cost, accumulated depreciation, net book value and the new net book value, then debits depreciation expense and credits accumulated depreciation. There is no automatic schedule.</p>
+
+<h2>10.5 Year-End Closing <span class="opt">OPTIONAL</span></h2>
+<p>An optional tool that closes a financial year: it posts one journal moving the year's income and expenses to a retained-earnings equity account, then locks everything dated in that year. Full history is kept. A verified backup is taken first.</p>
+<ol class="steps">
+<li><b>Set up once</b> (administrator): choose the year start month and day, the first accounting date, and the <b>Accumulated profit / loss equity account</b>. Tick <i>Confirm this company's calendar and first date</i> and <i>Enable Closing tools</i>, then <b>Save settings</b>. No journal is posted.</li>
+<li>Pick the year in the table and press <b>Prepare / Refresh</b>. It is read-only and shows readiness, the closing journal preview and supporting schedules.</li>
+<li>Fix everything shown as <b>BLOCKED</b>. Read the warnings (draft documents, negative stock, draft payroll). Tick that you reviewed them.</li>
+<li>Press <b>Close selected year</b>, confirm <b>Back up &amp; close</b> and enter the Hi-Sec PIN.</li>
+</ol>
+<ul>
+<li>The year must have ended, earlier years must be closed first, and the Trial Balance must balance.</li>
+<li><b>Reopen</b>: select the closed year, type the required reason, press <b>Reopen selected year</b>, confirm <b>Back up &amp; reopen</b> and enter the PIN. Later years are reopened first. The closing journal stays; a linked opposite journal reverses it.</li>
+<li>The <b>Immutable close history</b> lists every close and reopen with user, time, backup and reason.</li>
+</ul>
+<div class="warn"><b>Review before closing:</b> bank reconciliation, stock against the ledger, tax returns, depreciation and accruals. The program posts no automatic adjustments.</div>
+</section>

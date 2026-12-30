@@ -1,0 +1,56 @@
+<section class="chapter" id="c8">
+<h1><span class="num">8</span> Buying</h1>
+<p class="lead">The usual order is: Purchase Order → Purchase Bill → Payment. A debit note takes goods back. Everything is under the <b>Purchases</b> group.</p>
+
+<table class="f">
+<tr><th>Document</th><th>Changes the books?</th><th>Use it for</th></tr>
+<tr><td>Purchase Order</td><td>No</td><td>An order to a vendor.</td></tr>
+<tr><td>Purchase Bill</td><td>Yes: stock or expense, input tax, payable</td><td>The vendor's invoice.</td></tr>
+<tr><td>Debit Note</td><td>Yes</td><td>A purchase return or price reduction.</td></tr>
+<tr><td>Payment</td><td>Yes</td><td>Money paid to a vendor.</td></tr>
+</table>
+
+<h2>8.1 Purchase orders</h2>
+<ol class="steps">
+<li><b>Purchases → Purchase Orders → New PO</b>.</li>
+<li>Pick the <b>Vendor</b> (<span class="req">REQUIRED</span>), add at least one line, press <b>Save</b>.</li>
+<li>Then <b>Print</b> or <b>PDF</b>.</li>
+</ol>
+<p>The <b>Number</b> box is <span class="opt">OPTIONAL</span> (automatic if empty). There is no Convert button: when you enter the bill, use <b>Select Purchase Order</b> on the bill form to fill its lines. The order is then closed.</p>
+
+<h2>8.2 Enter a purchase bill</h2>
+<ol class="steps">
+<li>Go to <b>Purchases → Purchase Bills</b> and create a new bill.</li>
+<li>Pick the <b>Vendor</b> and type the <b>Supplier invoice number</b>. If the same number was used before for this vendor you get a “Save anyway?” warning. The top of the form shows only the vendor, the supplier invoice number and the date; Select Purchase Order, Charge to, the tax choice and the reverse-charge rate are in the closed <b>More details</b> section.</li>
+<li>Add lines (Item, Qty, Unit, Rate; a line's <b>Details</b> link holds the Extra description and Job). With nothing typed, the item list first shows what this vendor billed you before.</li>
+<li>Choose <b>Pay</b>: <i>Credit (AP)</i> (default), <i>Cash</i>, <i>Bank transfer</i> or <i>Cheque (PDC)</i>. Cash and bank ask for the account and save the bill as PAID. With <i>Cheque (PDC)</i> the form asks for the cheque number, cheque date, PDC account and payment number; the bill is saved as credit and the real vendor payment by post-dated cheque is made in the same save (a bounce reopens the bill). The saved bill then has a <b>Print cheque</b> button.</li>
+<li>Choose <b>Charge to</b> (in More details): <i>Inventory</i> (default), <i>Expense / COGS</i> or <i>Fixed asset</i>. Check the tax, then <b>Save</b>.</li>
+</ol>
+<table class="f">
+<tr><th>Field</th><th>Notes</th><th>Status</th></tr>
+<tr><td>Vendor</td><td></td><td><span class="req">REQUIRED</span></td></tr>
+<tr><td>Supplier invoice number</td><td>The number printed on the vendor's invoice.</td><td><span class="req">REQUIRED</span></td></tr>
+<tr><td>At least one line</td><td></td><td><span class="req">REQUIRED</span></td></tr>
+<tr><td>Date</td><td>Today by default.</td><td>Default</td></tr>
+<tr><td>Select Purchase Order</td><td>Fills lines from an open order.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Tax</td><td>Pick a rate. <b>Reverse charge</b> is also offered; it shows a <b>Reverse-charge rate</b> box.</td><td>Default rate</td></tr>
+<tr><td>Notes</td><td></td><td><span class="opt">OPTIONAL</span></td></tr>
+</table>
+<ul>
+<li>The bill list shows Supplier invoice, Date, Vendor, Total, Status, Actions. The row menu has <b>Payment</b> (unless paid), <b>Vendor Statement</b>, <b>Purchase History</b>, <b>Payment History</b> and <b>Delete</b>. Bills have no Print or PDF button.</li>
+<li>The switch <b>Classic invoice, quotation and bill form</b> under Settings → My settings → Display (this computer only) brings back the older form with every field visible. Purchase orders have the same design and an <b>Incl. VAT</b> tick on each line; bills have no such tick because input tax needs the supplier's exact figures.</li>
+<li>By default (Settings → Sales &amp; stock → Sales &amp; purchases) a saved bill's vendor and payment method are locked once it has a payment or debit note.</li>
+<li><b>Delete</b> is refused while payments or debit notes are linked. Otherwise it reverses the entries and the stock.</li>
+</ul>
+
+<h2>8.3 Pay a vendor</h2>
+<ol class="steps">
+<li>Press <b>Payment</b> on a bill, or <b>Purchases → Payments → New payment</b>.</li>
+<li>Pick the <b>Vendor</b>; in <b>Apply to bills</b> tick the bills being paid.</li>
+<li>Check <b>Amount paid</b>, <b>Method</b> (CASH, BANK_TRANSFER or PDC) and <b>Cash account</b>, then press <b>Pay</b>.</li>
+</ol>
+<p><b>Description</b> (<span class="opt">OPTIONAL</span>) and the cheque number/date (for cheques) are also on the form. A payment with no ticked bill is kept as an advance. For a cheque payment the row menu has <b>Print Cheque</b>. <b>We keep tax back from this vendor</b> is shown only when it is set up (3.7).</p>
+
+<h2>8.4 Debit notes</h2>
+<p>On <b>Purchases → Debit Notes</b> fill the card and press <b>Issue debit note</b>. It works like a credit note: choose the <b>Vendor</b> and the <b>Amount (incl. VAT)</b> (both <span class="req">REQUIRED</span>), optionally the <b>Bill</b> being returned (return quantities appear) and a <b>Reason</b>. The vendor balance and the bill balance go down and returned stock leaves your inventory. The notes against a bill cannot exceed the bill total.</p>
+</section>

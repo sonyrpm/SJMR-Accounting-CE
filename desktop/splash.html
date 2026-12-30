@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SJMR Accounting</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #10233f; color: #f4f7fb; font-family: "Segoe UI", sans-serif; }
+    .wrap { padding: 28px 32px 24px; }
+    .name { font-size: 22px; font-weight: 650; letter-spacing: 0.2px; }
+    .name span { color: #7dcec2; font-weight: 500; }
+    .status { margin-top: 8px; min-height: 20px; color: #c5d2e0; font-size: 13px; }
+    .row { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+    .track { flex: 1; height: 8px; border-radius: 99px; background: #1c3d5c; overflow: hidden; }
+    .fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, #1f9d8a, #3dceb8); transition: width .35s ease; }
+    .pct { width: 3.2rem; text-align: right; font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 650; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="name">SJMR <span>Accounting</span></div>
+    <div class="status" id="status">Starting</div>
+    <div class="row">
+      <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+      <div class="pct" id="pct">0%</div>
+    </div>
+  </div>
+  <script>
+    window.sjmrSplash = (percent, label) => {
+      const p = Math.max(0, Math.min(100, Number(percent) || 0));
+      document.getElementById("fill").style.width = p + "%";
+      document.getElementById("pct").textContent = Math.round(p) + "%";
+      if (label) document.getElementById("status").textContent = String(label);
+    };
+  </script>
+</body>
+</html>

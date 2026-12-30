@@ -1,0 +1,85 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { evaluateExpr, formatCalcNumber, calcEnterAction } from "./calc-expr.ts";
+import { HEADER_BASE_WIDTH, columnWidths, headerLabel, setColumnWidth, widthsForVisible } from "./invoice-header.ts";
+
+test("calculator rejects code and keeps normal arithmetic", () => {
+  const add = evaluateExpr("10+10+20");
+  const basic = evaluateExpr("10+10+20/2");
+  const standard = evaluateExpr("10+10+20/2", "standard");
+  const order = evaluateExpr("5+3*2", "standard");
+  const float = evaluateExpr("0.1+0.2");
+  const bad = evaluateExpr("10++20");
+  const zero = evaluateExpr("10/0");
+  const script = evaluateExpr("<script>alert(1)</script>");
+  assert.equal(add.ok ? add.text : "", "40");
+  assert.equal(basic.ok ? basic.text : "", "20");
+  assert.equal(standard.ok ? standard.text : "", "30");
+  assert.equal(order.ok ? order.text : "", "11");
+  assert.equal(float.ok ? float.text : "", "0.3");
+  assert.equal(bad.ok, false);
+  assert.equal(zero.ok, false);
+  if (!zero.ok) assert.equal(zero.error, "Cannot divide by zero");
+  assert.equal(script.ok, false);
+  assert.equal(formatCalcNumber(40), "40");
+  assert.equal(formatCalcNumber(12.5), "12.5");
+  assert.equal(calcEnterAction("10+10", 1), "eval");
+  assert.equal(calcEnterAction("40", 1), "clear");
+  assert.equal(calcEnterAction("10+10+20/2", 2), "clear");
+});
+
+test("global invoice header keeps labels and 100 percent widths", () => {
+  assert.equal(headerLabel("desc", { desc: { en: "", ar: "بيان" } }).en, "Description");
+  assert.equal(headerLabel("amount", {}).en, "NET");
+  assert.equal(headerLabel("totalAmount", { totalAmount: { en: "Grand", ar: "" } }).en, "Grand");
+  assert.equal(headerLabel("totalAmount", { totalAmount: { en: "", ar: "" } }).ar, "الإجمالي");
+  const visible = ["sn", "desc", "qty", "unitPrice", "amount", "vat", "totalAmount"] as const;
+  const stored = { sn: 6, desc: 43, qty: 10, unitPrice: 12, amount: 12.2, vat: 8.8, totalAmount: 8 };
+  const vat = setColumnWidth([...visible], stored, "vat", 12);
+  assert.equal(vat.vat, 12);
+  assert.equal(vat.desc, 39.8);
+  assert.equal(vat.qty, 10);
+  assert.equal(vat.unitPrice, 12);
+  assert.equal(vat.amount, 12.2);
+  assert.equal(vat.sn, 6);
+  assert.equal(vat.totalAmount, 8);
+  const sum = Object.values(vat).reduce((total, n) => total + Number(n), 0);
+  assert.ok(Math.abs(sum - 100) < 0.05);
+  const qty = setColumnWidth([...visible], vat, "qty", 14);
+  assert.equal(qty.qty, 14);
+  assert.equal(qty.vat, 12);
+  assert.equal(qty.unitPrice, 12);
+  assert.equal(qty.amount, 12.2);
+  assert.equal(qty.desc, 35.8);
+  const hidden = widthsForVisible(["desc", "qty", "unitPrice", "amount", "vat", "totalAmount"], qty);
+  assert.equal(hidden.sn, undefined);
+  assert.equal(hidden.qty, 14);
+  assert.equal(hidden.vat, 12);
+  assert.ok(Math.abs((hidden.desc || 0) - ((qty.desc || 0) + (qty.sn || 0))) < 0.05);
+  const baseHidden = columnWidths(["sn", "desc", "amount"], {});
+  assert.ok((baseHidden.desc || 0) > (columnWidths(["sn", "desc", "qty", "amount"], {}).desc || 0));
+  assert.equal(headerLabel("sn", {}).ar, "م");
+  assert.equal(headerLabel("unit", {}).en, "Unit");
+  assert.equal(headerLabel("unit", {}).ar, "الوحدة");
+  assert.equal(headerLabel("vatPct", {}).en, "VAT %");
+  assert.equal(headerLabel("vatPct", {}).ar, "نسبة الضريبة %");
+  assert.equal(headerLabel("unitPrice", {}).en, "Rate");
+  assert.equal(headerLabel("unitPrice", {}).ar, "السعر");
+  assert.equal(headerLabel("unitPrice", { unitPrice: { en: "Unit Price", ar: "سعر الوحدة" } }).en, "Unit Price");
+  assert.equal(headerLabel("unitPrice", { unitPrice: { en: "Unit Price", ar: "سعر الوحدة" } }).ar, "سعر الوحدة");
+  assert.equal(HEADER_BASE_WIDTH.unit, 8);
+  assert.equal(HEADER_BASE_WIDTH.vatPct, 8);
+  assert.equal(HEADER_BASE_WIDTH.qty, 8);
+  assert.equal(HEADER_BASE_WIDTH.unitPrice, 12);
+  assert.equal(HEADER_BASE_WIDTH.vat, 10);
+  const opened = widthsForVisible(
+    ["sn", "desc", "qty", "unit", "unitPrice", "amount", "vatPct", "vat"],
+    { sn: 6, desc: 52, qty: 8, unitPrice: 12, amount: 12, vat: 10 },
+  );
+  assert.equal(opened.unit, 8);
+  assert.equal(opened.vatPct, 8);
+  assert.equal(opened.unitPrice, 12);
+  assert.equal(opened.qty, 8);
+  assert.equal(opened.vat, 10);
+  assert.equal(opened.desc, 36);
+});

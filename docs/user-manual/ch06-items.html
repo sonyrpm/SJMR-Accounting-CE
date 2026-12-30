@@ -1,0 +1,72 @@
+<section class="chapter" id="c6">
+<h1><span class="num">6</span> Items and stock</h1>
+<p class="lead">Items are the things you sell and buy: stock goods, services and non-stock goods. Open <b>Inventory → Items</b>.</p>
+
+<h2>6.1 Before the first item</h2>
+<p>Every item needs a <b>category</b> and a <b>unit</b>. Add them first in <b>Settings → Inventory</b>.</p>
+<table class="f">
+<tr><th>Add</th><th>Fields</th></tr>
+<tr><td>Category</td><td><b>Category name</b> (<span class="req">REQUIRED</span>), <b>Prefix</b> of up to 4 letters, for example <code>EL</code> (cannot be changed later), <b>Active</b>. Press <b>Add category</b>.</td></tr>
+<tr><td>Unit</td><td><b>Unit name</b>, <b>Short code</b> of 2 to 5 letters, for example <code>PCS</code>, <b>Active</b>. Press <b>Add unit</b>.</td></tr>
+</table>
+<p>A category or unit that is in use cannot be deleted; make it inactive instead.</p>
+
+<h2>6.2 Add an item</h2>
+<ol class="steps">
+<li>Press <b>+ Item</b>.</li>
+<li>Choose the <b>Category</b>, type the <b>Name</b>, choose the <b>Unit</b>. The Save button stays off until these three are filled.</li>
+<li>Set prices, opening stock and the low-stock level if you want, then press <b>Save</b>.</li>
+</ol>
+<table class="f">
+<tr><th>Field</th><th>Notes</th><th>Status</th></tr>
+<tr><td>Category</td><td>Gives the code its prefix.</td><td><span class="req">REQUIRED</span></td></tr>
+<tr><td>Name</td><td>Your own name for the item.</td><td><span class="req">REQUIRED</span></td></tr>
+<tr><td>Unit</td><td>For example PCS, KG, BOX.</td><td><span class="req">REQUIRED</span></td></tr>
+<tr><td>Code</td><td>Automatic: prefix and four digits, for example EL-0001. Fixed after saving.</td><td>Automatic</td></tr>
+<tr><td>Sales name</td><td>The text customers see on documents (up to 75 characters).</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Cost price, Sell price</td><td>Suggested prices. Default 0.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Item type</td><td><b>Inventory</b> (counted stock; the default), <b>Service</b> (no stock) or <b>Non-Stock</b> (bought and expensed; pick an expense account).</td><td>Default Inventory</td></tr>
+<tr><td>Opening stock</td><td>Quantity you hold today. It posts one stock receipt and one journal (debit Inventory, credit Opening Balance Equity).</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Min stock alert</td><td>The reorder level. A small “low” flag shows when stock reaches it.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Secondary unit</td><td>For example 1 CTN = 12 PCS, with default sales and purchase units.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>HSN / SAC code</td><td>GST only. 4, 6 or 8 digits.</td><td><span class="opt">OPTIONAL</span></td></tr>
+</table>
+<div class="warn"><b>After the first stock movement</b> the quantity, cost, unit and item type are fixed. You can still change the name, the sell price and a secondary unit. An item that was ever used on an invoice, bill or stock movement cannot be deleted.</div>
+
+<h2>6.3 The stock list</h2>
+<p>Columns: Code (click it for the item's stock ledger), Item Name, Category, Type, Rate, Cost, Quantity. The row menu has <b>Edit</b>, <b>Stock Ledger</b>, <b>Adjust</b> and <b>Delete</b>. <b>Adjust stock</b> at the top opens the Adjustments screen.</p>
+
+<h2>6.4 Stock settings (Settings → Inventory)</h2>
+<ul>
+<li><b>Stock valuation method</b>: FIFO (the start value of a new company) or Weighted Average. Changing it needs a preview and affects future stock only.</li>
+<li><b>Warning only</b> (on): warn when a sale takes stock below zero, but allow it.</li>
+<li>If you sell before the stock arrives, the cost is shown as provisional and is corrected automatically when the purchase bill is saved.</li>
+<li><b>Price memory and history</b> (on): suggests the last price used for that customer.</li>
+</ul>
+
+<p><b>Smart item lists</b> (Settings → Inventory, on by default): when you click an empty item box on an invoice, quotation, proforma, bill or order, the list first shows the items that customer was invoiced (or that vendor billed you) before, latest first, with a note line. Typing still searches every item.</p>
+
+<h2>6.5 Change many items at once</h2>
+<p>On <b>Inventory → Items</b> you need the Inventory <b>Edit</b> tick and the <b>Bulk edit</b> tick (chapter 4). Use the <b>Status</b> filter (Active only, Inactive only) and the search to narrow the list, tick rows or the heading box, or press <b>Select by group ▾</b> and tick whole groups (categories).</p>
+<ol class="steps">
+<li>Press <b>Bulk edit…</b>. Tick the fields to change: <b>Category</b> (an active one; the item code does not change), <b>Selling price</b> (<b>Set to</b>, <b>Increase %</b>, <b>Decrease %</b> or <b>Add amount</b>; a price below zero is refused), <b>Minimum stock</b>, <b>Status</b> and, for a GST company, the <b>HSN / SAC</b> code. Unit, cost price, code, type and stock quantity are never changed here.</li>
+<li>Choose <b>Same value for all selected</b> or <b>Enter each item separately</b> (with <b>Copy to all</b> and <b>Copy first row</b>).</li>
+<li>Press <b>Review changes →</b>: see what will change, what already has the values and what is refused. An item that changed since the preview is refused. At most 2,000 items at a time.</li>
+<li>Confirm. A new selling price or a status change asks the Hi-Sec PIN.</li>
+</ol>
+<p>Afterwards press <b>Undo this bulk edit</b> if needed; <b>Bulk edit history</b> lists every edit. Undo restores only the rows that still hold what the bulk edit wrote.</p>
+
+<h2>6.6 Inventory Adjustments</h2>
+<p><b>Inventory → Adjustments</b> changes stock quantity and/or value, and posts the ledger entry together with it. It does not make a sale. There are three tabs: <b>Stock</b> (the list), <b>Adjustment</b> (the form) and <b>History</b>.</p>
+<ol class="steps">
+<li>On the Stock tab press <b>Adjust</b> beside an item, or <b>New adjustment</b>.</li>
+<li>Choose the <b>Type</b>: Quantity, Total value, or both.</li>
+<li>Choose the <b>Purpose</b>, for example “Physical shortage, damage or loss”, “Verified physical surplus”, “Company operating consumption”, “Customer promotional / free supply”, “Warranty replacement” or “Value write-down”.</li>
+<li>Choose how the quantity is entered: <b>Issue / use</b>, <b>Increase</b> or <b>Physical count</b>.</li>
+<li>Check the <b>Adjustment account</b>, add a <b>Reason</b> (<span class="opt">OPTIONAL</span>), press <b>Preview posting</b>, then <b>Save</b>.</li>
+</ol>
+<div class="tip">A count uses the stock at the moment you save and stops if stock changed meanwhile. In History only the latest adjustment can be deleted, and it asks for the Hi-Sec PIN.</div>
+
+<h2>6.7 Barcode labels <span class="opt">OPTIONAL</span></h2>
+<p><b>Inventory → Barcode Generator</b> prints labels only; it never changes stock or the books. Search the item, enter <b>No of Labels</b>, optionally add a header and up to four lines, press <b>Add for Barcode</b>, repeat for more items, then <b>Print labels</b>. Under <b>Settings</b> on that page choose a regular or label printer and the label size (65, 48, 24 or 12 labels per sheet).</p>
+</section>

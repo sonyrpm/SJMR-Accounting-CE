@@ -1,0 +1,117 @@
+SJMR Accounting Community Edition — Windows 10 / 11
+Offline PC installer
+==========================================================
+
+This program runs on THIS PC with no internet after install.
+Invoices, stock, journals, payroll, users and invoice designs stay on this computer.
+
+Install
+-------
+1. Download the setup file (SJMR-Accounting-Setup-<date>.exe) and its
+   .sha256.txt file from the project's Releases page and compare the
+   SHA-256.
+2. Double-click the setup file.
+   Windows may show "Windows protected your PC", because the file is
+   not signed with a paid certificate. Compare the SHA-256 first, then
+   choose  More info → Run anyway.
+3. Choose the install folder (or keep the suggested folder).
+4. Finish. Desktop, Start menu and taskbar shortcuts are created
+   with the SJ hex icon.
+5. Set your administrator password and Hi-Sec PIN during setup.
+   Sign in as admin with your chosen password.
+   Forgot the PIN? In Users & access > Sign-in, select Forgot Hi-Sec PIN?
+   Verify your administrator password to replace it.
+
+The books database lives in the install folder:
+    <install folder>\books\pgdata
+
+Optional install statistics
+-----------------------
+With your consent, about once a week the program sends a random install number, the
+program version and the word "free", so installs can be
+counted. No name, company, user or books data is sent.
+Off by default. To enable, tick it on the last setup page or use Settings >
+PC & backup > This installation.
+
+Updating
+--------
+Run the newer setup file and choose the SAME folder.
+Existing books are kept. The installer never deletes books\pgdata.
+
+If you pick a different folder than last time, the installer warns
+you. A different folder starts empty books. The old invoices stay
+in the previous folder and will not open.
+
+Closing the program
+-------------------
+Close SJMR Accounting with the window X or File → Exit.
+That saves the invoices and journals, then stops the books.
+
+Do not end SJMR Accounting or "Node.js" from Task Manager.
+That skips the save and can leave invoices and balances empty
+the next time you open the program. Customers and the chart of
+accounts may still be there.
+
+Only one SJMR Accounting can hold the books on this PC.
+Opening it again brings back the same window. A second copy
+(an unzipped folder or a second install)
+is refused so two engines cannot write invoices at once.
+
+Uninstall
+---------
+Windows Settings → Apps → SJMR Accounting → Uninstall
+(or Apps & Features on Windows 10)
+
+The program and shortcuts are removed. The books\pgdata folder is
+NEVER deleted. Reinstall to the same folder to continue with the
+same invoices.
+
+If the window says the books could not start
+----------------------------------------------
+Close any SJMR Accounting window already open and use that one.
+If none is open, look at books-startup.log in the install folder.
+That log is only the startup error. It is not the company books.
+Your books folder, security file and settings are not deleted.
+Run the setup file again into the SAME folder to replace
+the program files. Do not choose a different folder.
+
+Export a books file from Settings first if you want a backup copy.
+
+Start without the shortcut
+--------------------------
+In the install folder, double-click  Start.bat
+
+Backup
+------
+In the app: Settings > PC & backup > Backup > Backup now.
+Any SJMR copy can open a backup file. Set your own backup password on
+the same page before you keep backups outside this PC.
+
+Included
+--------
+- UAE VAT, India GST or general tax invoices, proformas, credit notes, debit notes
+- Cash / credit / bank posting, COGS and average or FIFO stock cost
+- Employees, timesheets, advances, payroll, salary payments
+- Invoice designer (layouts, Arabic labels, dirham mark, bank details)
+- Reports: sales & purchase by invoice, tax returns, customer & supplier
+  statements — print, PDF and Excel
+- Choose your own password and Hi-Sec PIN at setup
+
+Requirements
+------------
+Windows 10 or 11 (64-bit)
+
+SJMR Accounting Community runs in its own desktop window. One main PC holds the books;
+up to 5 other office PCs or phones can use them over the office LAN (Settings >
+Network & internet > LAN).
+The office LAN connection is not encrypted (plain http). Turn it on only in a
+network you trust.
+
+The books database lives in this program’s folder on this PC.
+It does not use Google, the cloud, or another computer.
+
+Source and licence
+------------------
+GPL-3.0-only. See LICENSE, NOTO-OFL.txt and PRIVACY.md.
+Find the matching source under the release tag or About commit at
+https://github.com/sonyrpm/SJMR-Accounting-CE

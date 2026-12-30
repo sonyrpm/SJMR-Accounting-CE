@@ -1,0 +1,120 @@
+<section class="part" id="part2">
+<div class="part-cover"><div class="part-label">PART 2</div><h1>VAT</h1><p>For VAT-enabled company books. This guide describes the implemented workflow; review configured rates, places and reporting requirements for your transactions.</p></div>
+</section>
+
+<section class="chapter" id="u1">
+<h1><span class="num">U1</span> Set up VAT</h1>
+<p class="lead">Do these steps once, right after you create a VAT company. Read chapter 3 first for the general settings.</p>
+
+<h2>U1.1 Company details</h2>
+<p>In <b>Settings → Company → Company profile</b>:</p>
+<ul>
+<li><b>VAT TRN</b> – your Tax Registration Number, typed as text. The program does not check its format. Leave it empty if you are not registered (<span class="opt">OPTIONAL</span>).</li>
+<li><b>Address</b> – when you <i>create</i> the company, if the address you enter names exactly one emirate, that emirate becomes the default place of supply. Editing the address later does not change it; set the default yourself (U1.3).</li>
+<li>Also fill in logo, bank details and <b>Arabic company name</b> if you want them printed.</li>
+</ul>
+<p>The chosen company setup supplies the starting currency, decimal places and default rate. Review these settings before saving a tax document.</p>
+
+<h2>U1.2 Tax rates</h2>
+<p>In <b>Settings → Company → Tax → Tax rates</b> the configured rate list can include:</p>
+<table class="f">
+<tr><th>Rate</th><th>Percent</th><th>Meaning</th></tr>
+<tr><td><b>VAT@5%</b></td><td>5</td><td>Standard-rated. The default for new documents.</td></tr>
+<tr><td><b>VAT 0%</b></td><td>0</td><td>Zero-rated.</td></tr>
+<tr><td><b>Exempt</b></td><td>0</td><td>Exempt.</td></tr>
+</table>
+<div class="warn"><b>Keep the word “Exempt”.</b> The program decides whether a 0% rate is <i>exempt</i> or <i>zero-rated</i> only by the name: a 0% rate whose name contains “exempt” is exempt, every other 0% rate is zero-rated. If you add a new exempt rate, put the word Exempt in its name.</div>
+<p>Press the <b>+</b> button (Add tax rate) to add more. The dialog has <b>Tax Name</b>, <b>Rate</b>, <b>Type</b> (Percentage or Other), <b>Default for new documents</b> and <b>Active</b>; then press <b>SAVE</b>. You cannot un-tick the current default: the program says “Choose another rate as the default first”. Once any tax rate exists, the <b>VAT %</b> box on the same page is read-only and only serves as a fallback.</p>
+
+<h2>U1.3 Place of supply (emirate)</h2>
+<p>In this VAT workflow the place of supply is used only to report each sale in the right emirate box of the VAT 201 return. It does <b>not</b> change how VAT is calculated.</p>
+<ol class="steps">
+<li>In <b>Settings → Company → Tax</b>, open the <b>Place of Supply</b> panel. The seven emirates are listed.</li>
+<li>Choose a <b>Default Place of Supply</b> (use <b>Set as default</b> on a row). The program refuses to save an invoice until a default exists, and shows a box with <b>Open Place of Supply Settings</b>.</li>
+<li><span class="opt">OPTIONAL</span> Tick <b>Enable Place of Supply</b> to show the place list on the invoice form. Even with it off, each invoice is stamped with the customer's place (or your default) behind the scenes, so the VAT 201 emirate boxes still work. Printing the place on the invoice is chosen separately in Invoice Design.</li>
+<li>On each customer, set <b>Place of Supply</b> if it differs from your default. A new invoice takes the customer's place, otherwise your default.</li>
+</ol>
+<p>A place already used on documents cannot be deleted; make it inactive instead. A standard-rated sale with no recognised emirate goes to the “Unclassified / Review Required” card of the VAT 201 report.</p>
+
+<h2>U1.4 Print the TRN on invoices</h2>
+<p>Fill <b>VAT TRN</b> in Settings. In <b>Invoice Design → Header</b> the tick <b>VAT TRN</b> is already on; leave it on. The invoice then prints “TRN: …” (the Arabic caption “الرقم الضريبي” on Arabic invoices) and, for a customer with a number, the customer's TRN. Nothing prints if the TRN is empty. The default title is “TAX INVOICE” (Arabic “فاتورة ضريبية”); change it with <b>Invoice title (EN)</b> / <b>(AR)</b> in Settings.</p>
+
+<h2>U1.5 Optional extras</h2>
+<ul>
+<li><span class="opt">OPTIONAL</span> <b>Reverse-charge debit notes reverse the VAT pair</b> (Settings → Company → Tax → VAT options, off by default). Tick it only if you use reverse charge together with debit notes (U2.3).</li>
+<li>The dashboard of a new VAT company shows two VAT cards, <b>Current Quart. VAT</b> and <b>Previous Quart. VAT</b>, to administrators and accountants. Periods are calendar quarters, due 28 days after the period end. In <b>Settings → My settings → Dashboard → VAT quarters</b> you can change them. <span class="opt">OPTIONAL</span> Tick <b>Remind me to submit unfiled VAT periods</b> (off by default; it starts 7 days before the due date).</li>
+<li>Give anyone who must override a filed period the <b>Delete Access (Hi-Sec)</b> tick, and make sure the Hi-Sec PIN is set (chapter 1).</li>
+</ul>
+</section>
+
+<section class="chapter" id="u2">
+<h1><span class="num">U2</span> VAT on your documents</h1>
+
+<h2>U2.1 Choosing the VAT category</h2>
+<p>The tax box on an invoice or purchase bill is a drop-down of your tax rates. A line can have its own rate; the <b>Incl. VAT</b> tick on a line means the price already contains VAT (the program divides by 1 plus the rate, for example 1.05 at 5%). Mixed-rate documents are fine.</p>
+<table class="f">
+<tr><th>Category</th><th>How to get it</th><th>Effect</th></tr>
+<tr><td>Standard-rated</td><td>Pick a rate above 0, for example VAT@5%</td><td>VAT is added.</td></tr>
+<tr><td>Zero-rated</td><td>Pick VAT 0% (or any 0% rate without “Exempt” in its name)</td><td>No VAT; reported as zero-rated.</td></tr>
+<tr><td>Exempt</td><td>Pick Exempt</td><td>No VAT; reported as exempt.</td></tr>
+<tr><td>Reverse charge</td><td>On a <b>purchase bill</b> choose <b>Reverse charge</b></td><td>See U2.2.</td></tr>
+</table>
+<div class="tip">The program has no separate “out of scope” category.</div>
+
+<h2>U2.2 Reverse charge on a purchase bill</h2>
+<p>Choose <b>Reverse charge</b> in the tax box. A <b>Reverse-charge rate</b> box appears (the active positive rates; default 5%). The vendor is owed only the base amount; the VAT is booked as both output and input VAT, and the totals show a “Reverse charge” line. A new sales invoice cannot start as reverse charge.</p>
+
+<h2>U2.3 Credit and debit notes</h2>
+<p>You type the amount including VAT; the program works out the VAT portion itself.</p>
+<ul>
+<li>With a linked invoice or bill, it uses that document's rate and category; with returned lines, the stored VAT of the returned lines; with nothing linked, the default rate.</li>
+<li>A difference of up to 1 fils (a little more when lines are returned) is quietly corrected to the program's figure. A larger difference is refused with “Nothing was saved”.</li>
+<li>A note against a zero-rated, exempt or reverse-charge document carries no VAT.</li>
+<li><b>Optional switch.</b> With <i>Reverse-charge debit notes reverse the VAT pair</i> on, a debit note on a reverse-charge bill takes back a share of both the input VAT and the output VAT, and the VAT 201 follows. The supplier balance is not changed by the VAT. With it off, the bill's reverse-charge VAT stays as it was.</li>
+</ul>
+</section>
+
+<section class="chapter" id="u3">
+<h1><span class="num">U3</span> VAT reports and the return</h1>
+<p class="lead">In <b>Reports → Reports &amp; VAT</b> the group <b>VAT &amp; Tax</b> has two reports. The program prepares the figures; it never files the return or moves money.</p>
+
+<h2>U3.1 The two reports</h2>
+<table class="f">
+<tr><th>Report</th><th>What it shows</th></tr>
+<tr><td><b>VAT 201 detailed</b></td><td>Output and input VAT lines for the period: summary boxes in a simplified layout (not the FTA numbering), then lists of tax invoices, credit notes, purchase invoices and debit notes, and “Net VAT payable to FTA”.</td></tr>
+<tr><td><b>VAT 201</b></td><td>The return layout: boxes 1a to 1g (standard-rated sales per emirate: Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah, Fujairah), box 3 reverse-charge supplies, box 4 zero-rated, box 5 exempt, totals, expenses and the payable or reclaimable result. Print, PDF and Excel are available.</td></tr>
+</table>
+<p>Box 2 (tourist refunds), box 6 (imports) and box 7 (adjustments on imports) are not calculated; the report marks them “Not available / requires review”. The report is labelled “Draft / Review Required” and says it is not an FTA filing.</p>
+<h3>The “Unclassified / Review Required” card</h3>
+<p>Documents the report could not place are excluded from the boxes and appear in this card with the reason, such as “No saved reporting emirate”, “Output tax category is not classified” or “Input tax category is not classified”. Open each one, fix it and run the report again until the card is empty.</p>
+
+<h2>U3.2 Each VAT period</h2>
+<ol class="steps">
+<li>Enter and save all sales invoices, credit notes, purchase bills (use <b>Reverse charge</b> where it applies) and debit notes of the period.</li>
+<li>Open <b>VAT 201</b>, choose <b>From</b> and <b>To</b>, press <b>Run</b>. Fix everything in the “Unclassified / Review Required” card.</li>
+<li>Compare with <b>VAT 201 detailed</b> if you want invoice-level lines. Print, PDF or Excel as needed.</li>
+<li>File the return on the FTA's EmaraTax site yourself.</li>
+<li>Record it: press <b>VAT submission</b> (U3.3).</li>
+<li>When you pay the FTA, press <b>VAT payment</b> (U3.4).</li>
+</ol>
+
+<h2>U3.3 Record the submission</h2>
+<p>On the VAT 201 report press <b>VAT submission</b>. This posts a closing journal for the period; it does not file anything. The period must have ended, and you need the Reports edit right.</p>
+<table class="f">
+<tr><th>Field</th><th>Notes</th><th>Status</th></tr>
+<tr><td>Return from / Return to</td><td>The period.</td><td><span class="req">REQUIRED</span></td></tr>
+<tr><td>Submission / journal date</td><td>Not after today.</td><td><span class="req">REQUIRED</span></td></tr>
+<tr><td>FTA payable account</td><td>Where the net amount goes.</td><td><span class="req">REQUIRED</span></td></tr>
+<tr><td>EmaraTax submission reference</td><td>Up to 160 characters.</td><td><span class="req">REQUIRED</span></td></tr>
+<tr><td>Filed amount (optional reconciliation detail)</td><td>“Verified filed VAT net (AED)”, prefilled with the report figure.</td><td><span class="opt">OPTIONAL</span></td></tr>
+</table>
+<p>The dialog shows sales output VAT, recoverable input VAT, the net payable (or credit) and a <b>Journal preview</b>: debit Output VAT, credit Input VAT, and the difference to “Federal Tax Authority - Payable”. A nil result records a nil return with no journal. Press <b>Post journal</b>. A period that overlaps one already posted is blocked. Warnings (for example “VAT201 has documents needing review”) do not block but should be read.</p>
+
+<h2>U3.4 Record the payment</h2>
+<p>Press <b>VAT payment</b>: choose the FTA payable account, optionally the submitted return (default “Direct FTA payment — no return link needed”), the <b>Payment / journal date</b> (<span class="req">REQUIRED</span>, not after today), the <b>Payment amount</b>, the <b>Pay from cash / bank account</b> (<span class="req">REQUIRED</span>), and the <b>EmaraTax payment / bank transfer reference</b> (<span class="req">REQUIRED</span>). Press <b>Pay · post journal</b>. With a submitted return selected, the amount cannot exceed <b>Available to pay</b>. For a direct payment above the FTA ledger balance you must tick the confirmation that it is an advance payment. A section <b>Optional: historical links, fines and rounding</b> (<span class="opt">OPTIONAL</span>) lets you link old settlement journals and post fines or rounding.</p>
+<p>Administrators can correct or reverse these journals from the General Journal.</p>
+
+<h2>U3.5 The filed-period lock</h2>
+<p>After a period has a recorded VAT submission, changing a document dated inside it would make its figures differ from the filed return. So saving or editing an invoice, credit note, purchase bill or debit note in that period is stopped with a warning that names the period and the EmaraTax reference. To continue, a user with <b>Delete Access (Hi-Sec)</b> types the <b>Hi-Sec PIN</b>; the save is then written to the audit trail as “FILED_PERIOD_SAVE”. Cancel gives “Not saved. The return for this period was already filed.” Receipts, vendor payments and manual journals dated inside the period are stopped in the same way and need the same Hi-Sec PIN.</p>
+<div class="warn">Continue only if you will correct the return with the FTA. The program does not amend a filed return for you.</div>
+</section>

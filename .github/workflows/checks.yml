@@ -1,0 +1,57 @@
+# Checks every pull request: lint, types, build and all tests. Nothing is published and no secret is used.
+# It also runs by hand: Actions > Checks > Run workflow. It does not run on a push to main.
+name: Checks
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code:
+    name: Lint, types and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run check:test-list
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+
+  tests:
+    name: Tests ${{ matrix.part }} (${{ matrix.slice }} of ${{ matrix.slices }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { part: 1, slice: 1, slices: 1 }
+          - { part: 2, slice: 1, slices: 2 }
+          - { part: 2, slice: 2, slices: 2 }
+          - { part: 3, slice: 1, slices: 1 }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: Browser for the screen tests
+        run: npx playwright install --with-deps chromium
+      - name: Books actions of the main PC
+        run: npm run build:server-fns
+      - run: node scripts/test-part-slice.mjs ${{ matrix.part }} ${{ matrix.slice }} ${{ matrix.slices }}

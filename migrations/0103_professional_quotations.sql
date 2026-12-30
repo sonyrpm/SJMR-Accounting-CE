@@ -1,0 +1,11 @@
+alter table quotations add column if not exists layout_mode text;
+alter table quotations add column if not exists subject text;
+alter table quotations add column if not exists site_location text;
+alter table quotations add column if not exists introduction text;
+alter table quotations add column if not exists scope_notes text;
+alter table quotations add column if not exists delivery_terms text;
+alter table quotations add column if not exists warranty_terms text;
+alter table quotations add column if not exists exclusions text;
+alter table quotations add column if not exists additional_terms text;
+alter table quotations add column if not exists pdf_letterhead boolean;
+alter table quotations add column if not exists tax_summary jsonb;

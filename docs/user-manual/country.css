@@ -1,0 +1,61 @@
+/* Country PDF editions. Keep shared chapter sources reusable. */
+@page{size:A4;margin:19mm 18mm 21mm}
+@page cover{size:A4;margin:0}
+:root{--teal:#147d75;--teal-d:#114e4b;--ink:#172b34;--muted:#5e6e76;--line:#d8e2e6;--soft:#f4f7f8}
+html{font-family:'DejaVu Sans',Arial,sans-serif;font-size:9.5pt;line-height:1.55;-webkit-print-color-adjust:exact}
+body.india{--teal:#4f55a5;--teal-d:#32376f}
+.cover{background:#122b35;align-items:flex-start;justify-content:flex-start;text-align:left;padding:28mm 23mm;color:#fff}
+.cover:before{width:150mm;height:150mm;right:-60mm;top:85mm;background:var(--teal);border-radius:0;transform:rotate(35deg);opacity:.55}
+.cover:after{left:-20mm;bottom:-80mm;width:250mm;height:150mm;background:#23424d;border-radius:0;transform:rotate(-12deg)}
+.cover-brand{font-size:15pt;font-weight:700;letter-spacing:1pt;z-index:1}
+.cover-edition{margin-top:42mm;color:#c8dedc;letter-spacing:2pt;text-transform:uppercase;font-size:12pt;z-index:1}
+.cover-title{font-size:43pt;letter-spacing:-1.5pt;line-height:1.08;margin-top:6mm;font-weight:700}
+.cover-sub{font-size:24pt;font-weight:400;margin-top:5mm}
+.cover-rule{margin:13mm 0 9mm;width:28mm;background:#c9dfd9;height:1.2mm}
+.cover-summary{font-size:12pt;line-height:1.75;max-width:140mm;z-index:1;color:#e0ebed}
+.cover-meta{position:absolute;left:23mm;bottom:33mm;z-index:2;font-size:10pt;line-height:1.8}
+.cover-foot{left:23mm;right:23mm;bottom:16mm;text-align:left;border-top:1px solid #58717a;padding-top:4mm;font-size:8.5pt}
+.part{height:233mm;break-before:page;break-after:page}
+.part-cover{padding:9mm 0 9mm 10mm;border-left:2mm solid var(--teal)}
+.part-cover h1{font-size:32pt;letter-spacing:-.6pt}
+.part-cover p{font-size:12pt;line-height:1.7}
+.chapter h1{font-size:23pt;letter-spacing:-.4pt;padding-bottom:9pt;border-bottom:1.5pt solid var(--teal)}
+.chapter h1 .num{border-radius:3pt;font-size:15pt;padding:3pt 8pt}
+.chapter h2{font-size:12.5pt;margin-top:15pt;border-left:2pt solid var(--teal)}
+.chapter h3{font-size:10.5pt}
+.lead{font-size:10.7pt;line-height:1.6}
+table.f{font-size:8.7pt;line-height:1.5;margin:8pt 0 12pt;table-layout:fixed}
+table.f td,table.f th{padding:6pt 7pt;overflow-wrap:anywhere;hyphens:auto}
+table.f th{background:var(--teal-d)}
+table.f tr{break-inside:avoid}
+thead{display:table-header-group}
+table.f td:first-child{width:29%}
+table.f.two td:first-child{width:auto}
+code{font-size:8pt;overflow-wrap:anywhere}
+.tip,.warn{font-size:9pt;line-height:1.55;padding:9pt 11pt;margin:10pt 0;border-radius:0}
+.tip{background:#edf6f1}.warn{background:#fff6e7}
+.toc-wrap{break-before:page}.toc-row{font-size:9.5pt;line-height:1.8;break-inside:avoid}.toc-1{margin-top:5pt;font-weight:600}.toc-part{margin-top:13pt}
+.howto{font-size:9.5pt}.howto h2{margin-top:12pt}
+.sample{break-before:page}.sample img{display:block;max-width:100%;max-height:210mm;margin:8mm auto}
+.manual-note{font-size:8.5pt;color:var(--muted);margin-top:12pt}
+.expense-guide-page{break-before:page;break-after:page}
+.expense-guide-page figure{margin:12pt 0 16pt;break-inside:avoid}
+.expense-guide-page figcaption{font-size:8.5pt;color:var(--muted);margin-top:5pt;line-height:1.5}
+.expense-guide-page h2{margin-top:0}
+.howto{font-size:9pt;line-height:1.4}
+.howto .lead{font-size:10pt;line-height:1.45}
+.howto h2{margin-top:8pt}
+.howto table.f td{padding:4pt 6pt}
+#c16{font-size:9pt;line-height:1.45}
+#c16 h2{margin-top:10pt}
+#c16 ol.steps>li{margin-bottom:3pt}
+p{orphans:3;widows:3}
+#c1,#c2,#c10{font-size:9pt;line-height:1.45}
+#c1 p,#c2 p,#c10 p{margin-bottom:5pt}
+#c1 ol.steps>li,#c2 ol.steps>li,#c10 ol.steps>li{margin-bottom:3pt}
+#c1 h2,#c2 h2,#c10 h2{margin-top:11pt}
+#c10 h3{margin-top:8pt}
+#c1 table.f td,#c1 table.f th{padding:4pt 6pt}
+#c16{font-size:8.9pt;line-height:1.4}
+#c16 .lead{font-size:10pt;line-height:1.45}
+#c16 .tip,#c16 .warn{margin:7pt 0;padding:7pt 9pt}

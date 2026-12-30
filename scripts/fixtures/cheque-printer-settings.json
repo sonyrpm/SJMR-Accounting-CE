@@ -1,0 +1,52 @@
+{
+  "format": "sjmr-cheque-settings",
+  "version": 1,
+  "source": "SJMR Cheque Printer",
+  "layouts": {},
+  "accounts": [
+    {
+      "number": "AE070330000011112222",
+      "name": "Operating Account",
+      "currency": "AED",
+      "layoutId": "ADCB",
+      "calibrations": {
+        "ADCB": {
+          "width": 200.0,
+          "height": 99.5,
+          "font": 11.0,
+          "scale": 98.0,
+          "wrap": 44,
+          "x": 3.5,
+          "y": 1.25,
+          "spacing": 0.4,
+          "crossingShift": 2.0,
+          "printer": "Office Printer",
+          "tray": "Tray 2",
+          "orientation": "Landscape",
+          "feed": "cheque_only",
+          "offsets": {
+            "mmPayee": {
+              "left_mm": 1.5,
+              "top_mm": -0.5
+            },
+            "mmAmountText1": {
+              "left_mm": -0.5,
+              "top_mm": 0.25
+            }
+          },
+          "text": {
+            "payee_prefix": "M/s ",
+            "payee_suffix": "",
+            "long_payee": "keep",
+            "amount_prefix": "**",
+            "amount_suffix": "**",
+            "no_trailing_zeros": true,
+            "words_prefix": "**",
+            "words_suffix": "**",
+            "words_caps": true
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+<section class="chapter" id="c7">
+<h1><span class="num">7</span> Selling</h1>
+<p class="lead">The usual order is: Quotation → Proforma → Tax Invoice → Receipt. You can start at any step. Only the Tax Invoice (and the Receipt, Credit Note and POS) change your accounts and stock.</p>
+
+<table class="f">
+<tr><th>Document</th><th>Changes the books?</th><th>Use it for</th></tr>
+<tr><td>Quotation</td><td>No</td><td>A price offer. “Reference only.”</td></tr>
+<tr><td>Proforma</td><td>No</td><td>An advance bill. <b>Convert</b> opens a filled Tax Invoice form for review; only saving the invoice posts it.</td></tr>
+<tr><td>Delivery Note</td><td>No</td><td>Goods sent, quantities only, no prices.</td></tr>
+<tr><td>Tax Invoice</td><td>Yes: sales, tax, stock, cost, customer balance</td><td>The real sale.</td></tr>
+<tr><td>Credit Note</td><td>Yes</td><td>A return or price correction.</td></tr>
+<tr><td>Receipt</td><td>Yes</td><td>Money received from a customer.</td></tr>
+<tr><td>POS Mode</td><td>Yes: an invoice and a receipt</td><td>Fast counter sales.</td></tr>
+</table>
+
+<h2>7.1 Make a tax invoice</h2>
+<ol class="steps">
+<li>Go to <b>Sales → Tax Invoices</b> and press <b>New invoice</b>.</li>
+<li>Pick the <b>Customer</b> (type a name, code or phone). The top of the form shows only the <b>Customer</b>, the <b>Invoice No</b> and the <b>Date</b>; the other header fields are in the closed <b>More details</b> section (it shows how many are filled).</li>
+<li>Add lines: click the item box and pick an item (with nothing typed, the list shows what this customer bought before), then set <b>Qty</b> and <b>Rate</b>. Picking an item fills its price and unit. A line's <b>Details</b> link opens its extra description, line tax, job and income account (a dot shows when something is filled). <b>+ Add line</b> adds another line.</li>
+<li>Choose <b>Payment</b> at the bottom: <i>Credit (AR)</i>, <i>Cash</i>, <i>Bank transfer</i>, <i>Card</i> or <i>Cheque (PDC)</i>. The total stays in the bar at the top.</li>
+<li>Check the totals at the bottom. Press <b>Save</b> and answer <b>Yes</b> to “Do you want to save this invoice?”.</li>
+<li>Use <b>Print</b> or <b>PDF</b>. A PDF is also saved automatically unless you turned that off.</li>
+</ol>
+<table class="f">
+<tr><th>Field</th><th>Notes</th><th>Status</th></tr>
+<tr><td>Customer</td><td>“Please select a customer” if empty.</td><td><span class="req">REQUIRED</span></td></tr>
+<tr><td>At least one line with a description</td><td>Lines with an empty description are dropped.</td><td><span class="req">REQUIRED</span></td></tr>
+<tr><td>Invoice No</td><td>Leave empty for the next automatic number.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Date</td><td>Today by default.</td><td>Default</td></tr>
+<tr><td>DO No, PO No (in More details)</td><td>Your delivery order and the customer's purchase order numbers. More details also holds Place of Supply, the tax choice, Supply type (GST export and SEZ) and Select Proforma.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Payment</td><td>Credit (AR) by default. Cash, bank and card save the invoice as PAID at once and ask for the <b>Cash / bank</b> account.</td><td>Default</td></tr>
+<tr><td>Tax (VAT or GST)</td><td>The rate for the whole invoice. A line can choose its own rate; the <b>Incl. VAT</b> tick beside a line's Rate means the price you type already includes tax. Ticking it converts the rate shown (100 becomes 95.24 at 5%); unticking gives the price without tax back.</td><td>Default rate</td></tr>
+<tr><td>Extra, Unit, Income</td><td>An extra description per line; unit; income account.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Notes (saved, not printed)</td><td>For your own reference.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Payment terms</td><td>Printed. Shows “AS AGREED” if empty.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Add reference</td><td>Choose an open proforma; it fills the lines and marks the proforma converted.</td><td><span class="opt">OPTIONAL</span></td></tr>
+</table>
+<div class="warn"><b>Place of Supply.</b> Before the first invoice the company needs a default place of supply (Settings → Company → Tax), otherwise the save is refused and a box offers <b>Open Place of Supply Settings</b>.</div>
+<div class="tip"><b>Cheque (PDC).</b> With <i>Cheque (PDC)</i> the form asks for <b>Cheque no</b>, <b>Cheque date</b>, the <b>PDC account</b> and the receipt number (<b>Manual RV No</b> when numbering is manual). The invoice is saved as credit and, in the same save, the real receipt by post-dated cheque is made, so the cheque is in PDC Management and clearing or bouncing it works (a bounce reopens the invoice). Nothing is saved if the cheque details or the receipts add right are missing.</div>
+<div class="tip"><b>Older form layout.</b> Settings → My settings → Display → <b>Classic invoice, quotation and bill form</b> (this computer only) brings back the older form with every field visible.</div>
+<div class="tip"><b>Stock warnings.</b> If a stock item would go negative, a “Save anyway?” box lists the items.</div>
+
+<h3>The invoice list</h3>
+<p>Columns: Invoice, Date, Customer, Total, Balance, Status, Actions. Status is <b>ISSUED</b> (nothing paid), <b>PARTIALLY PAID</b> or <b>PAID</b>. The row menu has <b>Receipt</b> (if a balance is left), <b>Dl Note</b> (makes the delivery note), <b>Duplicate Invoice</b>, <b>Customer Statement</b>, <b>Invoice History</b>, <b>Receipt History</b>, <b>Print</b>, <b>PDF</b> and <b>Delete</b>.</p>
+<p>The <b>More actions</b> menu on a saved invoice also has <b>Duplicate</b> (the next save makes a new invoice) and <b>Design</b> (opens Invoice Design).</p>
+
+<h3>Print the delivery note with the invoice</h3>
+<p>In the print preview of a tax invoice a box <b>Delivery note</b> is unticked every time. Tick it to see the invoice followed by its delivery note. <b>Print</b> and <b>Save PDF</b> then make the delivery note from the invoice (once; the same one is used later, and updated if the invoice lines changed) and print both in one job. It needs the delivery-note add right and posts no stock or journal. If anything fails, nothing is printed and a message says so: untick the box to print the invoice only.</p>
+
+<h3>Changing or deleting an invoice</h3>
+<ul>
+<li>A saved invoice can be edited. The program reverses the old entries and posts new ones, so the history stays.</li>
+<li>You cannot lower the total below what was already received or credited. In <b>Settings → Sales &amp; stock → Sales &amp; purchases</b> you choose: (a) <b>Block the edit</b> (default), or (b) <b>Keep the extra as customer credit</b>.</li>
+<li>After payment the customer can no longer be changed.</li>
+<li><b>Delete</b> asks the Hi-Sec PIN. It is refused while a receipt or credit note is linked, and only the latest invoice can normally be deleted. A delete reverses the journal, returns the stock and reduces the customer balance; an audit entry is written.</li>
+</ul>
+
+<h2>7.2 Quotations and proformas</h2>
+<ol class="steps">
+<li><b>Sales → Quotations → New quotation</b>: pick the customer, add lines, <b>Save</b>. Extra boxes: <b>Valid until</b> and <b>Payment terms</b> (<span class="opt">OPTIONAL</span>).</li>
+<li>In the quotation list, row menu → <b>Convert</b> opens a new proforma form with the source details filled in. Review the customer, date, lines and terms, then <b>Save</b>.</li>
+<li>On the proforma list, row menu → <b>Convert</b> opens a new tax invoice form with the source details filled in. Review the date, payment, lines and tax before saving the invoice.</li>
+</ol>
+<p>Opening the filled form does not create the next document or mark the source converted. Cancelling leaves the source unchanged; a successful save creates the destination and records the conversion. A converted quotation or proforma cannot be deleted. Quotations and proformas never post accounting entries themselves.</p>
+
+<h2>7.3 Delivery notes</h2>
+<p>There is no New button. On the Tax Invoices list use the row action <b>Dl Note</b>. The note is called <code>DO-</code> plus the invoice number and shows quantities only. To change or remove it, edit or delete the invoice.</p>
+
+<h2>7.4 Receive money: Receipts</h2>
+<ol class="steps">
+<li>Press <b>Receipt</b> on an invoice or customer, or <b>Sales → Receipts → New receipt</b>.</li>
+<li>Pick the <b>Customer</b>. The current balance is shown.</li>
+<li>In <b>Apply to invoices</b> tick the invoices being paid; <b>Amount received</b> fills in. For a part payment, lower the amount in <b>Allocate</b>.</li>
+<li>Choose the <b>Method</b> and the <b>Cash account</b>, then <b>Save receipt</b>.</li>
+</ol>
+<table class="f">
+<tr><th>Field</th><th>Notes</th><th>Status</th></tr>
+<tr><td>Customer</td><td>Required.</td><td><span class="req">REQUIRED</span></td></tr>
+<tr><td>Amount received</td><td>Must be above 0 unless there is a settlement discount.</td><td><span class="req">REQUIRED</span></td></tr>
+<tr><td>Method</td><td>CASH (default), PDC, BANK_TRANSFER, CARD, OTHER.</td><td>Default</td></tr>
+<tr><td>Cash account</td><td>Required for Cash and PDC.</td><td><span class="req">REQUIRED</span></td></tr>
+<tr><td>Cheque no, Cheque date</td><td>Needed for a post-dated cheque (PDC).</td><td>For PDC</td></tr>
+<tr><td>Settlement discount</td><td>Posts to Sales Discount.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>The customer kept tax back</td><td>Withholding tax. Shown only when it is set up (3.7).</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Manual RV No</td><td>Shown only if receipts use manual numbering.</td><td>If manual</td></tr>
+<tr><td>Notes</td><td></td><td><span class="opt">OPTIONAL</span></td></tr>
+</table>
+<p>If you tick nothing, the money is kept as an <b>advance</b> (unallocated). If the amount is more than the customer owes, a “Customer credit” box asks whether to post the extra as credit. Deleting a receipt re-opens the invoices it paid; a cleared or bounced cheque cannot be deleted.</p>
+
+<h2>7.5 Credit notes</h2>
+<p>Go to <b>Sales → Credit Notes → New credit note</b>. Credit notes have their own form and saved number. <b>Print</b> and <b>PDF</b> become available after saving.</p>
+<ol class="steps">
+<li>Choose the <b>Customer</b> (<span class="req">REQUIRED</span>). Search by name, code, phone, email or tax number; several search words can match different fields on the same customer.</li>
+<li>Under <b>Select invoice</b>, tick the original invoice. Only one invoice can be selected at a time. Search by invoice number, date or amount; use <b>Previous</b>/<b>Next</b> for more rows. The table shows the total, amount already credited and available credit. <b>Clear invoice</b> returns to an unallocated credit.</li>
+<li>In <b>Items to return</b>, check <b>Sold</b>, <b>Already returned</b> and <b>Available</b>. Tick an item to fill its available quantity, or enter <b>Return now</b>. Use <b>Select available</b> or <b>Clear quantities</b> as needed. For 4 sold and 2 returned earlier, only 2 remain. Quantities above the available amount block saving.</li>
+<li>Check net, tax, round-off where applicable and <b>Credit total</b>. The form calculates these from the original saved invoice; do not type over an itemized total. Earlier credits also limit the available invoice value. The books service rechecks quantities and value before posting, including another user's recent returns.</li>
+<li>For an amount-only correction, enter <b>Amount (incl. tax)</b> above zero. An invoice link is <span class="opt">OPTIONAL</span> for an unallocated credit. Amount-only credits do not return goods to stock.</li>
+<li>Enter a short <b>Reason</b> (<span class="req">REQUIRED</span>), such as goods returned or a price reduction. Choose a place of supply or job where applicable.</li>
+<li>Press <b>Issue credit note</b>, confirm, then check the saved number and use <b>Print</b> or <b>PDF</b>. <b>List</b> returns to Credit Notes.</li>
+</ol>
+<p>The server checks the original invoice, previously credited quantities and amounts, and the applicable tax before saving. A return cannot exceed the available invoiced quantity or remaining creditable value. Item returns put the goods back into stock with their accounting effect; an amount-only credit changes the customer balance without a stock return.</p>
+<h3>Correct or delete a saved credit note</h3>
+<ol class="steps">
+<li>Open the note from the list. Its fields start locked. Press <b>Edit</b> and enter the Hi-Sec PIN; your user also needs credit-note edit permission.</li>
+<li>Correct the date, reason or notes. For an itemized return, change <b>Return quantity</b>; the original invoice link and calculated amount stay locked. <b>Other returns</b> and <b>Available for this note</b> exclude the note you are editing, so its own quantities can be corrected without counting them twice. For an amount-only note, the amount and invoice allocation can be adjusted.</li>
+<li>Press <b>Save</b> and confirm. The server checks authorization again. An accounting change reverses the old posting and posts the correction, keeping the credit-note number and audit history. Reason/notes-only changes do not create another accounting posting.</li>
+<li>To remove a note, use <b>Delete</b> and the protected Hi-Sec confirmation. You need delete permission. The accounting, customer credit and any stock return are reversed; the audit history remains.</li>
+</ol>
+<p>Closed-year and filed-period protections still apply. If SJMR refuses a change, follow the message rather than changing the original invoice to work around it.</p>
+<h3>Credit-note design and country formats</h3>
+<p>Credit notes use the company's invoice design and shared print settings. Check the credit-note title, number/date, customer, original invoice reference, reason, returned item rows, tax and total in the preview. Invoice layouts stay available for ordinary invoices.</p>
+<p>On the shared invoice-style layouts, the original invoice number/date and reason have their own fields below the customer. The right panel shows the credit-note number/date and original, corrected and difference values. This uses the customer space and keeps the right panel compact. Ordinary invoice designs are unchanged.</p>
+<ul>
+<li><b>VAT company:</b> the credit note follows the selected invoice layout and language options, including bilingual labels where selected. The saved return lines and VAT are shown.</li>
+<li><b>GST company:</b> it uses the selected GST invoice format, with the credit-note title and invoice reference, GSTIN/place-of-supply details and CGST/SGST or IGST breakdown as applicable.</li>
+</ul>
+<p>See chapter 13 for layout and print settings. Always preview the saved note before giving it to the customer.</p>
+
+<h2 class="start-page">7.6 POS Mode <span class="opt">OPTIONAL</span></h2>
+<p>A full-screen counter. It saves an invoice and, when money is taken, a receipt. This module may be switched off in a new company; ask your administrator.</p>
+<ol class="steps">
+<li>Scan or search an item. Each scan adds a line. Use <b>+ New Bill</b> to hold one bill and start another.</li>
+<li>Choose a customer, or use <b>Walk-in cash customer</b>.</li>
+<li>Choose <b>Payment Mode</b> (Cash, Card, Bank Transfer, Credit) and type the <b>Amount Received</b>.</li>
+<li>Press <b>Save &amp; Print Bill</b> (Ctrl+P).</li>
+</ol>
+<ul>
+<li>A walk-in sale must be paid in full.</li>
+<li>Cash above the total gives change; card and bank payments cannot exceed the total.</li>
+<li>An empty Amount Received on a customer bill leaves the invoice unpaid.</li>
+<li>Function keys: F2 quantity, F3 item discount, F4 remove item, F6 unit, F8 additional charges, F9 bill discount, F11 customer search, F12 remarks.</li>
+</ul>
+<h2>7.7 Credit limit <span class="opt">OPTIONAL</span></h2>
+<p>Type the <b>Credit limit</b> on the customer. In <b>Settings → Sales &amp; stock → Sales &amp; purchases → Credit limit</b> choose what happens when an invoice takes the customer above it:</p>
+<table>
+<tr><th>Choice</th><th>What happens</th></tr>
+<tr><td>Only show (default)</td><td>The invoice is saved. The invoice form shows the new balance and the limit.</td></tr>
+<tr><td>Warn</td><td>A question with the figures comes first. <b>Save anyway</b> saves; the audit trail keeps it.</td></tr>
+<tr><td>Stop</td><td>The invoice is not saved. Only a person with the right <b>Save above the credit limit</b> can save it, with a written reason.</td></tr>
+</table>
+<p>With Warn or Stop you can also check <b>overdue invoices</b> and count <b>cheques that are not cleared yet</b>. An invoice paid at once is never stopped. For vendors the limit is only shown.</p>
+
+<h2>7.8 Price lists, repeating invoices and reminders <span class="opt">OPTIONAL</span></h2>
+<p>Each has its own switch in <b>Settings → Sales &amp; stock → Sales &amp; purchases → Regular customers</b>. All are off at the start.</p>
+<ul>
+<li><b>Price lists</b> – <b>Inventory → Price Lists</b>. A list is a percentage above or below the normal selling price, and any item can have its own price. Choose the list on the customer. A new line of an invoice, quotation or proforma then takes that price; <b>Use its prices on all lines</b> changes the lines that are already there. POS keeps the normal prices. An item without a selling price is not changed by a percentage.</li>
+<li><b>Repeating invoices</b> – on the invoice list use the row menu <b>Repeat This Invoice</b> and choose every how many weeks, months or years. <b>Sales → Repeating Invoices</b> lists what is due: press <b>Make</b> or leave it out. The program makes no invoice by itself.</li>
+<li><b>Payment reminders</b> – <b>Sales → Payment Reminders</b> lists customers with overdue invoices. Press <b>Write message</b>, change the text if you like, press <b>Copy message</b>, paste it into WhatsApp, e-mail or SMS, then press <b>Mark as sent</b>. The row menu saves the customer's statement as a PDF and notes a telephone call. The program sends nothing by itself. Tick <b>No payment reminders</b> on a customer who should not be on the list.</li>
+</ul>
+</section>

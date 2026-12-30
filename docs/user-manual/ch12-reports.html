@@ -1,0 +1,38 @@
+<section class="chapter" id="c12">
+<h1><span class="num">12</span> Reports and the Auditor</h1>
+<p class="lead">Open <b>Reports → Reports &amp; VAT</b> (or <b>Reports &amp; GST</b> for a GST company). The home page has a <b>Search reports</b> box and tiles grouped by topic.</p>
+
+<h2>12.1 Run, print and export a report</h2>
+<ol class="steps">
+<li>Click the report tile.</li>
+<li>Set the filters. Most reports have <b>From</b> and <b>To</b>. The balance sheet has <b>As at</b>. Some have <b>View</b> (Detailed or Summary) and customer or supplier pickers. <b>Use financial-year start</b> fills the From date.</li>
+<li>Press <b>Run</b>.</li>
+<li>Use <b>Print preview</b>, <b>Print</b>, <b>PDF</b> or <b>Excel</b>. For PDF the print window opens: choose “Save as PDF”.</li>
+</ol>
+<p>Click a document, account, customer or supplier inside a report to open it. Reports on the ledger, trial balance, profit and loss and balance sheet also let you choose <b>Closing entries</b> (post-close, or pre-close excluding the selected year's closing entries) and <b>Accounting basis</b>.</p>
+
+<h2>12.2 The reports</h2>
+<table class="f">
+<tr><th>Group</th><th>Reports</th></tr>
+<tr><td>Financial Statements</td><td><b>P&amp;L</b>, <b>Balance sheet</b>, <b>Comparative profit and loss</b> and <b>Comparative balance sheet</b> (two periods side by side), <b>Cash flow statement</b>, <b>Income &amp; expense</b>.</td></tr>
+<tr><td>Accounts &amp; Ledgers</td><td><b>Ledger Report</b> (one account with opening balance and lines), <b>Trial Balance</b> (total debit must equal total credit), <b>General account summary</b>, <b>Day book</b>, <b>Cash and bank book</b>, <b>Bank reconciliation check</b>.</td></tr>
+<tr><td>Sales &amp; Customers</td><td><b>Sales invoices</b>, <b>Due Invoices List</b> (unpaid and part-paid, by customer), <b>Customer ageing</b> (current, 1-30, 31-60, 61-90 and over 90 days), <b>Sales analysis</b>, <b>Receipts register</b>, <b>Customer statement</b>.</td></tr>
+<tr><td>Purchases &amp; Vendors</td><td><b>Purchase invoices</b>, <b>Due Purchase Bills</b>, <b>Vendor ageing</b>, <b>Purchase analysis</b>, <b>Payments register</b>, <b>Supplier statement</b>.</td></tr>
+<tr><td>Inventory &amp; Stock</td><td>Stock Summary, Stock Valuation as of Date, Item Stock Ledger, FIFO Layer / Cost Allocation, Moving Average Cost History, Item Sales and Gross Profit, Stock Movement / Adjustments, Stock Ageing and Slow Stock, Low Stock / Reorder, Inventory-to-GL Reconciliation, Adjustment Register, Material Consumption, Free Supplies and Warranty, Valuation Adjustments.</td></tr>
+<tr><td>Employees &amp; Payroll</td><td><b>Payroll</b> with Payroll summary, Employee salary, Salary payments, Deductions and Payroll accounts. Only when Payroll is on.</td></tr>
+<tr><td>VAT &amp; Tax / GST &amp; Tax</td><td>See Part 2 (VAT) and Part 3 (GST).</td></tr>
+<tr><td>Tax (General company)</td><td><b>Tax summary and registers</b>, <b>Tax return</b>, <b>Tax kept back</b>. See 3.7.</td></tr>
+</table>
+<div class="tip"><b>Statements.</b> The customer and supplier statement can show the columns Date, Type, Narration, Document No., Debit, Credit and Balance. Choose and reorder them in the <b>Columns</b> section; the choice applies to screen, print, PDF and Excel and is saved on this PC. Narration is off by default and a zero debit or credit is left blank.</div>
+<p><b>Business Health.</b> <b>Reports → Business Health</b> (administrator and accountant) is a read-only page worked out from posted entries only. It shows a plain verdict, the figures that changed against the previous period (net sales, gross profit, gross margin %, net profit), a six-month trend, working capital (how fast money comes in compared with how fast it goes out, last 90 days), who owes you and whom you owe, the next 30 days from recorded cheques only, stock health (slowest items, last sale), a “what to look at” list with links, and a data check. Net sales and profit exclude tax. Because no due dates are stored, “overdue” means older than 30 days. <b>Print / PDF</b> prints it.</p>
+
+<h2>12.3 Auditor <span class="opt">OPTIONAL module</span></h2>
+<p><b>Reports → Auditor</b> has four buttons: <b>Full audit check</b>, <b>Reports</b>, <b>Audit Trail</b> and <b>Review tools</b>. It is off by default in a new company.</p>
+<ul>
+<li><b>Full audit check</b> – press <b>Run Full Audit Check</b> and keep the page open. It reads the whole company and lists errors and warnings without changing anything: journals that do not balance, missing accounts, unbalanced Trial Balance, duplicate postings, documents without a journal, wrong invoice or bill balances, over-allocated payments, negative stock, party balances that differ from the journals, cheque journals that do not match. <b>Export full report</b> saves an Excel workbook (there is deliberately no PDF because the report is large).</li>
+<li><b>Reports</b> – the same reports as above, with one date range.</li>
+<li><b>Audit Trail</b> – who saved what. Set <b>From</b>, <b>To</b> and <b>Search</b>, press <b>Run</b>. Actions are Created, Edited, Deleted, Reversed or “Saved — no accounting change”. <b>Audit Trail Detail Report</b> exports each journal's chain: original, reversal and current.</li>
+<li><b>Review tools</b> – a <b>Bank / cash reconciliation worksheet</b>: choose the book account, enter the statement balance, deposits in transit and cheques not yet cleared, and read the difference. It is not automatic statement matching; export before leaving. To import and match a bank statement use <b>Bank reconciliation</b> (chapter 9.4).</li>
+</ul>
+<div class="warn">These are automated book checks, not an audit opinion. Bank statements, physical stock and missing transactions need separate review.</div>
+</section>

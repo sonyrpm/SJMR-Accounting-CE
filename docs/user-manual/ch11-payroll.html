@@ -1,0 +1,41 @@
+<section class="chapter" id="c11">
+<h1><span class="num">11</span> Employees</h1>
+<p class="lead">The list of your staff. Open <b>Payroll → Employees</b>. Salary runs, timesheets, advances and salary payments have their own screens under <b>Payroll</b>.</p>
+
+<h2>11.1 Add an employee</h2>
+<ol class="steps">
+<li>Go to <b>Payroll → Employees</b> and press <b>New employee</b>.</li>
+<li>Type the <b>Name</b> (<span class="req">REQUIRED</span>). If the same name already exists the program asks you to confirm <b>Save anyway</b>.</li>
+<li>Check <b>Basic salary</b>, <b>Other allowances</b> and <b>OT rate / hour</b>. They start at 3000, 0 and 20: change them to the real figures.</li>
+<li>Check <b>Bank name</b>: it starts as “ADCB”, so replace or clear it.</li>
+<li>Press <b>Save</b>.</li>
+</ol>
+<table class="f">
+<tr><th>Field</th><th>Notes</th><th>Status</th></tr>
+<tr><td>Employee code</td><td>Automatic if blank. A duplicate code is refused.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Designation, Join date, IBAN / account</td><td></td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Status</td><td>Active (default) or inactive.</td><td>Default</td></tr>
+<tr><td>Duty from / to, Rest from / to</td><td>Start at 08:00–19:00 and 13:00–15:00.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Normal working hours</td><td>Starts at 9.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Default deduction hours</td><td>Starts at 0.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>No overtime (office staff)</td><td>Off by default. When ticked, only present or absent is recorded and overtime is not calculated; the defaults change to 8:00–18:00 and 8 hours.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Expense, Payable and Advances accounts</td><td>Pre-filled. They lock after the first posted payroll run or advance.</td><td>Default</td></tr>
+</table>
+
+<h2>11.2 The employee list</h2>
+<p>Columns: Code, Name, Designation, Basic, Salary pending, Status. Search by name, code or designation. The row menu has:</p>
+<ul>
+<li><b>Edit</b> and <b>Deactivate</b>.</li>
+<li><b>Report</b> – the salary statement. Administrators only, and it asks the Hi-Sec PIN.</li>
+<li><b>Delete</b> – asks the Hi-Sec PIN. An employee who has payroll or advance history cannot be deleted: “Cannot delete — this employee has payroll or advance history. Deactivate instead.”</li>
+</ul>
+<div class="tip">The same row menu also opens the employee's timesheet and advance history.</div>
+<h2>11.3 Leave and gratuity <span class="opt">OPTIONAL</span></h2>
+<p>Turn it on in <b>Settings → People → Leave &amp; gratuity</b> and check the rules there: years before gratuity is due, days for each year, the pay it is worked out on, the highest amount and the leave days a year. <b>Payroll → Leave &amp; Gratuity</b> then shows for each employee the leave left and the gratuity so far. Employees need a joining date.</p>
+<ul>
+<li><b>Leave</b> – enter annual, sick, other paid or unpaid leave. Salaries are still calculated in Payroll Runs.</li>
+<li><b>Month provision</b> – one journal brings the payable accounts to what the company owes on that day. You see the figures before it is posted.</li>
+<li><b>Final settlement</b> – when a person leaves: gratuity and leave pay, less open advances. It posts the payment, makes the employee inactive and prints a slip. Pay the last salary in Payroll Runs. Taking it back asks the Hi-Sec PIN.</li>
+</ul>
+<div class="warn"><b>Check the rules first.</b> The start values are common figures, not legal advice. Ask your labour adviser what applies to your company and contracts.</div>
+</section>

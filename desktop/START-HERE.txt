@@ -1,0 +1,38 @@
+SJMR ACCOUNTING COMMUNITY EDITION — START HERE (Windows 10 / 11)
+================================================================
+
+No internet is needed after setup. Your books stay on this PC.
+
+1. Double-click the setup file  SJMR-Accounting-Setup-<date>.exe
+   If "Windows protected your PC" appears: compare the SHA-256 of the
+   file with the one on the Releases page, then More info → Run anyway.
+2. Choose the install folder. For an update choose the SAME folder as
+   last time, so your books stay connected.
+3. On the last page read the user manual if you like, then open SJMR.
+4. Create your company (or try a demo company), your administrator
+   password and your Hi-Sec PIN. Sign in with the user name  admin  and
+   the password you chose.
+
+The books live in books\pgdata inside the folder you chose. An update
+into the same folder never deletes them.
+
+Close SJMR Accounting with the window X (or File → Exit). That saves
+the work, then stops the books. Do not end the program from Task
+Manager.
+
+Other office PCs and phones (up to 5)
+-------------------------------------
+1. On the main PC sign in as administrator, open Settings >
+   Network & internet > LAN, press Turn LAN on, then close and open SJMR Accounting again.
+2. That page shows the address, like  http://192.168.1.20:18765
+3. Another PC: open Edge or Chrome at that address, or install the same
+   setup, open SJMR, choose Settings > Network & internet > This PC >
+   Use this PC as an office client PC, and enter that address.
+   Phone: install the SJMR Accounting Android app and enter that address.
+4. Sign in there with your own SJMR user name and password.
+
+All of them use the ONE set of books on the main PC, so keep SJMR open
+on the main PC. The connection inside the office is plain http: turn it
+on only in a network you trust.
+
+More help: README.txt in this folder, and the user manual (? menu).

@@ -1,0 +1,264 @@
+/* India GST invoice sheets. Colours are on <th> / borders on purpose: the print rules make every other background transparent. */
+.gst-sheet { color: #111; font-family: Arial, "Noto Sans", Helvetica, sans-serif; font-size: 9pt; }
+.gst-sheet .g-frame { box-sizing: border-box; height: 280mm; display: flex; flex-direction: column; overflow: hidden; border: var(--inv-line, 1px) solid #111; }
+.gst-sheet table { border-collapse: collapse; width: 100%; }
+.gst-sheet .g-fixed { table-layout: fixed; }
+.gst-sheet th, .gst-sheet td { padding: 0.9mm 1.4mm; vertical-align: top; line-height: 1.25; }
+.gst-sheet .g-left { text-align: left; }
+.gst-sheet .g-right { text-align: right; }
+.gst-sheet .g-center { text-align: center; }
+.gst-sheet .g-bold, .gst-sheet .g-strong { font-weight: 700; }
+.gst-sheet .g-italic { font-style: italic; }
+
+/* header */
+.gst-sheet .g-head { display: grid; grid-template-columns: 26mm 1fr 26mm; align-items: center; padding: 2mm 2mm 1.5mm; min-height: 24mm; }
+.gst-sheet .g-logo { max-width: 24mm; max-height: 22mm; object-fit: contain; }
+.gst-sheet .g-head-co { text-align: center; }
+.gst-sheet .g-co-name { font-size: 15pt; font-weight: 700; line-height: 1.15; }
+.gst-sheet .g-co-line { font-size: 8.5pt; line-height: 1.3; }
+
+/* PAN / title / copy bar */
+.gst-sheet .g-bar { border-top: var(--inv-line, 1px) solid #111; border-bottom: var(--inv-line, 1px) solid #111; }
+.gst-sheet .g-bar th { border: 0; background: #e9edf0; font-size: 9pt; font-weight: 700; padding: 1.4mm 2mm; }
+.gst-sheet .g-bar-l { text-align: left; width: 34%; }
+.gst-sheet .g-bar-c { text-align: center; font-size: 11pt !important; letter-spacing: 0.3mm; }
+.gst-sheet .g-bar-r { text-align: right; width: 34%; }
+
+/* buyer / invoice boxes */
+.gst-sheet .g-parties { display: grid; grid-template-columns: 1.55fr 1fr; border-bottom: var(--inv-line, 1px) solid #111; }
+.gst-sheet .g-party { padding: 1.4mm 2mm; min-height: 27mm; }
+.gst-sheet .g-party-l { border-right: var(--inv-line, 1px) solid #111; }
+.gst-sheet .g-kv { display: grid; grid-template-columns: 27mm 3mm 1fr; line-height: 1.3; padding: 0.3mm 0; }
+.gst-sheet .g-v { overflow-wrap: anywhere; }
+
+/* item table */
+.gst-sheet .g-th th { background: #e9edf0; border-bottom: var(--inv-line, 1px) solid #111; font-size: 8.5pt; font-weight: 700; text-align: center; padding: 1.2mm 1mm; }
+.gst-sheet .g-th th { white-space: nowrap; }
+.gst-sheet .g-th th.g-left { text-align: left; padding-left: 1.6mm; }
+.gst-sheet .g-th th.g-right { text-align: right; padding-right: 1.6mm; }
+.gst-sheet .g-items { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.gst-sheet .g-vline { position: absolute; top: 0; bottom: 0; border-left: var(--inv-line, 1px) solid #111; }
+.gst-sheet .g-body td { padding: 0.9mm 1.6mm; }
+.gst-sheet .g-desc { font-weight: 600; overflow-wrap: anywhere; }
+.gst-sheet .g-extra { font-size: 0.88em; color: #333; overflow-wrap: anywhere; white-space: pre-line; }
+.gst-sheet .g-total { border-top: var(--inv-line, 1px) solid #111; border-bottom: var(--inv-line, 1px) solid #111; }
+.gst-sheet .g-total td { padding: 1.2mm 1.6mm; }
+.gst-sheet .g-words { padding: 1.4mm 2mm; border-bottom: var(--inv-line, 1px) solid #111; font-size: 8.5pt; }
+.gst-sheet .g-cont { padding: 2mm; text-align: center; border-top: var(--inv-line, 1px) solid #111; font-style: italic; }
+
+/* tax summary */
+.gst-sheet .g-summary { border-bottom: var(--inv-line, 1px) solid #111; font-size: 8pt; }
+.gst-sheet .g-summary th { background: #e9edf0; font-weight: 700; text-align: center; border: var(--inv-line, 1px) solid #555; padding: 0.7mm 1.2mm; }
+.gst-sheet .g-summary td { border: var(--inv-line, 1px) solid #888; padding: 0.6mm 1.2mm; }
+.gst-sheet .g-summary th.g-left { text-align: left; }
+.gst-sheet .g-summary th.g-right { text-align: right; }
+
+/* lower block */
+.gst-sheet .g-lower { display: grid; grid-template-columns: 1.15fr 1fr; border-bottom: var(--inv-line, 1px) solid #111; }
+.gst-sheet .g-lower-l { padding: 1.6mm 2mm; border-right: var(--inv-line, 1px) solid #111; display: flex; flex-direction: column; gap: 1.5mm; }
+.gst-sheet .g-decl { font-size: 7.8pt; line-height: 1.3; }
+.gst-sheet .g-sign { margin-top: auto; text-align: center; }
+.gst-sheet .g-sign-for { font-weight: 700; font-size: 8.5pt; text-align: right; }
+.gst-sheet .g-sign-marks { height: 18mm; display: flex; align-items: flex-end; justify-content: center; gap: 3mm; }
+.gst-sheet .g-stamp { max-height: 17mm; max-width: 28mm; object-fit: contain; }
+.gst-sheet .g-autograph { max-height: 15mm; max-width: 34mm; object-fit: contain; }
+.gst-sheet .g-sign-cap { text-align: right; font-size: 8pt; }
+.gst-sheet .g-upi { display: flex; align-items: center; gap: 2.5mm; }
+.gst-sheet .g-upi-id { font-size: 7.5pt; overflow-wrap: anywhere; }
+.gst-sheet .g-qr { flex: none; border: var(--inv-line, 1px) solid #999; }
+.gst-sheet .g-lower-r { padding: 1.2mm 0 0; display: flex; flex-direction: column; }
+.gst-sheet .g-tot-row { display: flex; justify-content: space-between; gap: 3mm; padding: 0.9mm 2mm; font-size: 9pt; }
+.gst-sheet .g-tot-grand { display: flex; justify-content: space-between; align-items: center; gap: 3mm; margin-top: auto; padding: 1.6mm 2mm; border-top: var(--inv-line, 1px) solid #111; font-weight: 700; font-size: 10.5pt; }
+.gst-sheet .g-eoe { padding: 0.6mm 2mm 1mm; text-align: right; font-size: 7.5pt; }
+.gst-sheet .g-mark-amt { display: inline-flex; align-items: center; gap: 0.8mm; white-space: nowrap; }
+.gst-sheet .g-mark { height: calc(0.85em * var(--mark-scale, 1)); width: auto; }
+.gst-sheet .g-mark-text { font-size: 1em; line-height: 1; }
+.gst-sheet .g-bottom { display: grid; grid-template-columns: 1fr 1.4fr; min-height: 17mm; border-bottom: var(--inv-line, 1px) solid #111; }
+.gst-sheet .g-cust-sign { padding: 1.4mm 2mm; border-right: var(--inv-line, 1px) solid #111; display: flex; align-items: flex-end; font-size: 8.5pt; }
+.gst-sheet .g-bank { padding: 1.4mm 2mm; font-size: 8pt; line-height: 1.35; }
+.gst-sheet .g-thanks { text-align: center; padding: 1.2mm; font-size: 8.5pt; font-weight: 600; }
+
+/* Tally GST */
+.gst-sheet .gt-title { position: relative; text-align: center; font-size: 12pt; font-weight: 700; padding: 1.6mm 2mm; border-bottom: var(--inv-line, 1px) solid #111; }
+.gst-sheet .gt-title-r { position: absolute; right: 2mm; top: 2mm; font-size: 7.5pt; font-weight: 600; }
+.gst-sheet .gt-top { display: grid; grid-template-columns: 1.1fr 1fr; border-bottom: var(--inv-line, 1px) solid #111; }
+.gst-sheet .gt-left { border-right: var(--inv-line, 1px) solid #111; font-size: 8.5pt; line-height: 1.32; }
+.gst-sheet .gt-seller { display: flex; gap: 2mm; padding: 1.6mm 2mm; border-bottom: var(--inv-line, 1px) solid #111; }
+.gst-sheet .gt-logo { width: 16mm; height: 16mm; object-fit: contain; flex: none; }
+.gst-sheet .gt-co { font-weight: 700; font-size: 10pt; }
+.gst-sheet .gt-buyer { padding: 1.6mm 2mm; min-height: 27mm; }
+.gst-sheet .gt-cap { font-weight: 700; font-size: 8pt; }
+.gst-sheet .gt-ship { padding: 1.6mm 2mm; border-bottom: var(--inv-line, 1px) solid #111; }
+.gst-sheet .gt-irn { display: flex; justify-content: space-between; align-items: center; gap: 3mm; padding: 1.2mm 2mm; border-bottom: var(--inv-line, 1px) solid #111; font-size: 8pt; line-height: 1.35; }
+.gst-sheet .gt-irn-text { min-width: 0; }
+.gst-sheet .gt-irn-no { word-break: break-all; font-size: 7.5pt; }
+.gst-sheet .gt-meta { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+.gst-sheet .gt-cell { padding: 1.2mm 2mm; border-bottom: var(--inv-line, 1px) solid #111; border-right: var(--inv-line, 1px) solid #111; font-size: 8pt; display: flex; flex-direction: column; justify-content: space-between; min-height: 11mm; }
+.gst-sheet .gt-cell:nth-child(2n) { border-right: 0; }
+.gst-sheet .gt-cell b { font-size: 9pt; }
+.gst-sheet .gt-words { padding: 1.4mm 2mm; border-bottom: var(--inv-line, 1px) solid #111; font-size: 8.5pt; }
+.gst-sheet .gt-words-eoe { display: flex; justify-content: space-between; font-size: 8pt; }
+.gst-sheet .gt-taxwords { padding: 1.4mm 2mm; border-bottom: var(--inv-line, 1px) solid #111; font-size: 8.5pt; }
+.gst-sheet .gt-bottom { display: grid; grid-template-columns: 1.1fr 1fr; border-bottom: var(--inv-line, 1px) solid #111; font-size: 8pt; line-height: 1.32; }
+.gst-sheet .gt-bottom-l { padding: 1.6mm 2mm; border-right: var(--inv-line, 1px) solid #111; display: flex; flex-direction: column; gap: 1.4mm; }
+.gst-sheet .gt-bottom-r { display: flex; flex-direction: column; }
+.gst-sheet .gt-bank { padding: 1.6mm 2mm; border-bottom: var(--inv-line, 1px) solid #111; }
+.gst-sheet .gt-sign { padding: 1.4mm 2mm; margin-top: auto; text-align: right; }
+.gst-sheet .gt-foot { text-align: center; padding: 1mm; font-size: 8pt; }
+
+@media print {
+  .gst-sheet .g-frame { height: 280mm !important; }
+}
+
+/* Zoho GST: no outer frame, soft swoosh, coloured head. Colours sit on <th> and svg on purpose. */
+.gst-sheet .gz { border: 0; position: relative; }
+.gst-sheet .gz-swoosh { position: absolute; top: 0; right: 0; width: 120mm; height: 60mm; z-index: 0; }
+.gst-sheet .gz-head, .gst-sheet .gz-info { position: relative; z-index: 1; }
+.gst-sheet .gz-head { display: grid; grid-template-columns: 1fr auto; gap: 4mm; padding: 1mm 0 2mm; min-height: 30mm; }
+.gst-sheet .gz-brand { display: flex; gap: 3mm; align-items: flex-start; }
+.gst-sheet .gz-logo { width: 22mm; height: 22mm; object-fit: contain; flex: none; }
+.gst-sheet .gz-name { font-size: 16pt; font-weight: 700; line-height: 1.15; }
+.gst-sheet .gz-name-a { color: #1d4ed8; }
+.gst-sheet .gz-name-b { color: var(--inv-accent, #0e7c7b); }
+.gst-sheet .gz-line { font-size: 8.5pt; color: #4b5563; line-height: 1.3; }
+.gst-sheet .gz-b { font-weight: 700; }
+.gst-sheet .gz-title { text-align: right; }
+.gst-sheet .gz-title-big { font-size: 22pt; font-weight: 700; letter-spacing: 0.4mm; line-height: 1.1; }
+.gst-sheet .gz-title-no { font-size: 11pt; font-weight: 700; margin-top: 1mm; }
+.gst-sheet .gz-copy { margin-top: 1.2mm; font-size: 7.5pt; font-weight: 700; color: #4b5563; }
+.gst-sheet .gz-info { display: grid; grid-template-columns: 1.2fr 1fr; gap: 6mm; padding: 2mm 0 3mm; }
+.gst-sheet .gz-lab { font-size: 7.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2mm; color: var(--inv-accent, #0e7c7b); }
+.gst-sheet .gz-cust-name { font-size: 11pt; font-weight: 700; margin: 0.6mm 0; }
+.gst-sheet .gz-grey { font-size: 8.5pt; color: #4b5563; line-height: 1.35; }
+.gst-sheet .gz-meta-row { display: flex; justify-content: space-between; gap: 4mm; padding: 1.1mm 0; font-size: 9pt; }
+.gst-sheet .gz-th th { background: var(--inv-accent, #0e7c7b); color: #fff; font-size: 8.5pt; font-weight: 700; text-transform: uppercase; padding: 2.2mm 1.6mm; text-align: center; border: 0; white-space: nowrap; }
+.gst-sheet .gz-th th.g-left { text-align: left; }
+.gst-sheet .gz-th th.g-right { text-align: right; }
+.gst-sheet .gz-body td { padding: 1.5mm 1.6mm; border-bottom: var(--inv-line, 1px) solid #d1d5db; }
+.gst-sheet .gz-items { overflow: hidden; }
+.gst-sheet .gz-cont { border-top: var(--inv-line, 1px) solid #9ca3af; }
+.gst-sheet .gz-lower { display: grid; grid-template-columns: 1.25fr 1fr; gap: 6mm; padding: 3mm 0 2mm; }
+.gst-sheet .gz-lower-l { display: flex; flex-direction: column; gap: 2mm; font-size: 8pt; line-height: 1.35; }
+.gst-sheet .gz-words { font-size: 9pt; font-weight: 700; }
+.gst-sheet .gz-box { border: var(--inv-line, 1px) solid #9ca3af; border-radius: 1.2mm; padding: 1.6mm 2.2mm; }
+.gst-sheet .gz-tot { display: flex; justify-content: space-between; padding: 1.2mm 2mm; font-size: 9.5pt; border-bottom: var(--inv-line, 1px) solid #e5e7eb; }
+.gst-sheet .gz-grand { margin-top: 2mm; }
+.gst-sheet .gz-grand th { background: var(--inv-accent, #0e7c7b); color: #fff; font-size: 11.5pt; padding: 2.4mm 2.4mm; border: 0; }
+.gst-sheet .gz-signs { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; padding: 0 0 1mm; }
+.gst-sheet .gz-bankrow { display: flex; gap: 3mm; align-items: stretch; }
+.gst-sheet .gz-bank { flex: 1 1 auto; min-width: 0; }
+.gst-sheet .gz-upi { flex: 0 0 auto; flex-direction: column; justify-content: center; text-align: center; gap: 1mm; }
+.gst-sheet .gz-sign-space { height: 12mm; display: flex; align-items: flex-end; justify-content: center; gap: 3mm; }
+.gst-sheet .gz-sign-line { border-top: var(--inv-line, 1px) solid #111; }
+.gst-sheet .gz-sign-cap { text-align: center; font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #4b5563; padding-top: 1mm; }
+
+/* Professional: light type, one accent, whitespace. Fills sit on <th> on purpose (other backgrounds print transparent). */
+.gst-sheet .gp { border: 0; }
+.gst-sheet .gp-head { display: grid; grid-template-columns: 1fr auto; gap: 5mm; padding: 0 0 3mm; border-bottom: var(--inv-line, 1px) solid var(--inv-accent, #0e7c7b); min-height: 28mm; }
+.gst-sheet .gp-brand { display: flex; gap: 3.5mm; align-items: flex-start; }
+.gst-sheet .gp-logo { width: 20mm; height: 20mm; object-fit: contain; flex: none; }
+.gst-sheet .gp-name { font-size: 15pt; font-weight: 700; line-height: 1.15; }
+.gst-sheet .gp-line { font-size: 8.5pt; color: #4b5563; line-height: 1.35; overflow-wrap: anywhere; }
+.gst-sheet .gp-id { color: #111; font-weight: 600; margin-top: 0.4mm; }
+.gst-sheet .gp-title { text-align: right; }
+.gst-sheet .gp-title-big { font-size: 17pt; font-weight: 300; letter-spacing: 0.9mm; color: var(--inv-accent, #0e7c7b); text-transform: uppercase; white-space: nowrap; }
+.gst-sheet .gp-copy { margin-top: 1.2mm; font-size: 7.5pt; font-weight: 600; color: #6b7280; }
+.gst-sheet .gp-info { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4mm; padding: 3mm 0; }
+.gst-sheet .gp-card { border: var(--inv-line, 1px) solid #d1d5db; border-radius: 1.4mm; padding: 2.2mm 3mm; min-height: 25mm; }
+.gst-sheet .gp-lab { font-size: 7pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.25mm; color: #6b7280; }
+.gst-sheet .gp-cust { font-size: 11pt; font-weight: 700; margin: 0.6mm 0 0.4mm; }
+.gst-sheet .gp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; align-content: start; }
+.gst-sheet .gp-val { font-size: 9.5pt; font-weight: 600; overflow-wrap: anywhere; }
+.gst-sheet .gp-th th { background: #f1f5f9; color: #111; font-size: 7.4pt; font-weight: 700; text-transform: uppercase; padding: 2mm 1mm; text-align: center; border: 0; border-bottom: var(--inv-line, 1px) solid var(--inv-accent, #0e7c7b); white-space: nowrap; }
+.gst-sheet .gp-th th.g-left { text-align: left; padding-left: 1.6mm; }
+.gst-sheet .gp-th th.g-right { text-align: right; padding-right: 1.6mm; }
+.gst-sheet .gp-body td { padding: 1.5mm 1.6mm; border-bottom: var(--inv-line, 1px) solid #e5e7eb; }
+.gst-sheet .gp-desc { font-weight: 600; overflow-wrap: anywhere; }
+.gst-sheet .gp-muted { color: #6b7280; }
+.gst-sheet .gp-strong { font-weight: 700; }
+.gst-sheet .gp-cont { border-top: var(--inv-line, 1px) solid #9ca3af; }
+.gst-sheet .gp-lower { display: grid; grid-template-columns: 1.25fr 1fr; gap: 6mm; padding: 3mm 0 2mm; }
+.gst-sheet .gp-lower-l { display: flex; flex-direction: column; gap: 3mm; font-size: 8pt; line-height: 1.35; }
+.gst-sheet .gp-words { font-size: 9pt; font-weight: 700; margin-top: 0.5mm; }
+.gst-sheet .gp-pay { display: flex; gap: 4mm; align-items: flex-start; }
+.gst-sheet .gp-bank { flex: 1; }
+.gst-sheet .gp-upi { text-align: center; flex: none; }
+.gst-sheet .gp-terms { margin-top: 0.5mm; color: #4b5563; }
+.gst-sheet .gp-tot { display: flex; justify-content: space-between; gap: 3mm; padding: 1.3mm 0; font-size: 9.5pt; border-bottom: var(--inv-line, 1px) solid #e5e7eb; }
+.gst-sheet .gp-grand { margin-top: 2.5mm; }
+.gst-sheet .gp-grand th { background: var(--inv-accent, #0e7c7b); color: #fff; font-size: 11.5pt; padding: 2.4mm 2.6mm; border: 0; }
+.gst-sheet .gp-signs { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; }
+.gst-sheet .gp-sign-space { height: 17mm; display: flex; align-items: flex-end; justify-content: center; gap: 3mm; }
+.gst-sheet .gp-sign-line { border-top: var(--inv-line, 1px) solid #111; }
+.gst-sheet .gp-sign-cap { text-align: center; font-size: 7.5pt; font-weight: 600; color: #4b5563; padding-top: 1mm; }
+
+/* Fix 90: "Expand item table down to the signature line" off: the last page ends where its totals end (no empty gap). */
+.gst-sheet.g-compact .g-items { flex: 0 0 auto; }
+.gst-sheet.g-compact .g-frame { height: auto !important; min-height: 0; }
+
+/* Fix 104: "Continued" bar, brought-forward row and the optional signature strip of a page before the last. */
+.gst-sheet .g-cont { display: flex; justify-content: space-between; align-items: center; gap: 4mm; margin: 0; padding: 1.6mm 3mm; border: var(--inv-line, 1px) solid #111; background: #eef0f3; font-size: 8.5pt; }
+.gst-sheet .g-cont .g-cf { font-style: normal; white-space: nowrap; }
+.gst-sheet .g-bf td { padding: 1.2mm 1.6mm; background: #f6f7f9; font-style: italic; font-size: 8.5pt; border-bottom: var(--inv-line, 1px) solid #111; }
+.gst-sheet .g-bf td span { float: left; }
+.gst-sheet .g-bf td b { float: right; font-style: normal; }
+.gst-sheet .g-csigns { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; padding: 0 4mm 2mm; height: 22mm; align-items: end; }
+.gst-sheet .g-csign-space { height: 13mm; position: relative; display: flex; justify-content: flex-end; align-items: flex-end; }
+.gst-sheet .g-csign-line { border-top: var(--inv-line, 1px) solid #111; }
+.gst-sheet .g-csign-cap { padding-top: 0.8mm; font-size: 8pt; text-align: center; }
+.gst-sheet .g-csign .g-stamp { max-height: 13mm; width: auto; }
+
+/* Fix 311/312: chosen space between the data and the column lines, left and right, in every item-table cell. Only when a gap is set. */
+.gst-sheet.gst-sheet.g-fit-gap .g-body th,
+.gst-sheet.gst-sheet.g-fit-gap .g-body td,
+.gst-sheet.gst-sheet.g-fit-gap .g-total td { padding-left: var(--fit-gap) !important; padding-right: var(--fit-gap) !important; }
+.gst-sheet .g-strip { display: flex; gap: 6mm; padding: 1.5mm 3mm 1mm; border-bottom: var(--inv-line, 1px) solid #111; }
+.gst-sheet .g-strip-box { flex: 1; }
+.gst-sheet .g-strip-line { height: 9mm; border-bottom: 0.2mm solid #555; }
+.gst-sheet .g-strip-cap { font-size: 7.5pt; text-align: center; padding-top: 0.6mm; }
+.gst-sheet .g-notes { padding: 1.2mm 2mm; border-bottom: var(--inv-line, 1px) solid #111; font-size: 8pt; white-space: pre-line; }
+.gst-sheet .gt-time { font-style: normal; font-size: 7.5pt; }
+/* Fix 359: totals / words font size chosen in Invoice Design */
+.gst-sheet.g-tot-custom .gt-words, .gst-sheet.g-tot-custom .gt-taxwords, .gst-sheet.g-tot-custom .g-words, .gst-sheet.g-tot-custom .gp-words,
+.gst-sheet.g-tot-custom .gz-words, .gst-sheet.g-tot-custom .g-tot-row, .gst-sheet.g-tot-custom .gp-tot, .gst-sheet.g-tot-custom .gz-tot,
+.gst-sheet.g-tot-custom .gt-total td { font-size: var(--g-tot-pt); }
+/* Fix 361: the e-invoice strip, shared by every GST layout (Tally keeps its own gt-irn names too) */
+.gst-sheet .g-irn { display: flex; justify-content: space-between; align-items: center; gap: 3mm; padding: 1.2mm 2mm; border-bottom: var(--inv-line, 1px) solid #111; font-size: 8pt; line-height: 1.35; }
+.gst-sheet .g-irn-text { min-width: 0; }
+.gst-sheet .g-irn-no { word-break: break-all; font-size: 7.5pt; }
+.gst-sheet.layout-gst-zoho .g-irn, .gst-sheet.layout-gst-professional .g-irn { border-bottom-color: #e5e7eb; }
+.gst-sheet .g-shipto { font-size: 8pt; line-height: 1.3; }
+.gst-sheet .gz-ship, .gst-sheet .gp-ship { margin-top: 1.5mm; padding-top: 1.2mm; border-top: 0.2mm solid #d1d5db; }
+
+/* Fix 362: compact Professional header and details; the space goes to the item table. */
+.gst-sheet .gp-head { min-height: 0; padding-bottom: 2mm; }
+.gst-sheet .gp-title { display: flex; align-items: flex-start; justify-content: flex-end; gap: 3mm; }
+.gst-sheet .gp-title-text { text-align: right; }
+.gst-sheet .gp-qr { flex: none; line-height: 0; }
+.gst-sheet .gp-irnline { display: flex; flex-wrap: wrap; gap: 1mm 6mm; padding: 1mm 0; font-size: 7.5pt; border-bottom: var(--inv-line, 1px) solid #e5e7eb; }
+.gst-sheet .gp-irnline i { font-style: normal; font-size: 6.8pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2mm; color: #6b7280; }
+.gst-sheet .gp-irn-no { font-size: 7pt; word-break: break-all; }
+.gst-sheet .gp-info { padding: 2mm 0; }
+.gst-sheet .gp-card { min-height: 0; padding: 1.8mm 2.6mm; }
+.gst-sheet .gp-info-x { padding: 2mm 0; display: grid; gap: 2mm; }
+.gst-sheet .gp-cards { display: grid; grid-template-columns: 1fr; gap: 3mm; }
+.gst-sheet .gp-cards-2 { grid-template-columns: 1fr 1fr; }
+.gst-sheet .gp-card-tight { font-size: 8.5pt; }
+.gst-sheet .gp-card-tight .gp-cust { font-size: 10pt; margin: 0.3mm 0; }
+.gst-sheet .gp-band { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.4mm 3mm; border: var(--inv-line, 1px) solid #d1d5db; border-radius: 1.4mm; padding: 1.6mm 2.6mm; }
+.gst-sheet .gp-band .gp-val { font-size: 8.5pt; }
+.gst-sheet .gp-band .gp-lab { font-size: 6.4pt; }
+
+/* Fix 366: e-way bill sheet */
+.gst-sheet .ge { font-size: 9pt; padding: 6mm 8mm; line-height: 1.45; }
+.gst-sheet .ge-title { display: flex; justify-content: space-between; font-weight: 700; font-size: 12pt; margin-bottom: 4mm; }
+.gst-sheet .ge-block { margin-bottom: 3mm; }
+.gst-sheet .ge-wrap { word-break: break-all; }
+.gst-sheet .ge-h { font-weight: 700; margin: 5mm 0 2mm; padding-bottom: 1mm; border-bottom: 0.3mm solid #111; }
+.gst-sheet .ge-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5mm 4mm; }
+.gst-sheet .ge-two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.gst-sheet .ge-sub { font-weight: 700; margin-top: 2mm; }
+.gst-sheet .ge-table { width: 100%; border-collapse: collapse; }
+.gst-sheet .ge-table th, .gst-sheet .ge-table td { border: 0.2mm solid #111; padding: 1mm 1.5mm; text-align: left; vertical-align: top; }
+.gst-sheet .ge-table .ge-r { text-align: right; }
+.gst-sheet .ge-tot { display: flex; justify-content: space-between; margin-top: 3mm; font-weight: 600; }

@@ -1,0 +1,106 @@
+<section class="chapter" id="c3">
+<h1><span class="num">3</span> Set up your company</h1>
+<p class="lead">Spend ten minutes here once, and every invoice you print afterwards looks right. Open <b>Settings</b> in the side menu. You see six groups: Company, Sales &amp; stock, Documents &amp; print, People, PC &amp; backup and My settings. Type a word in the search box to go straight to a setting. Every change <b>saves by itself</b>; the top of the page shows <i>Saved</i>, or tells you when something was refused.</p>
+<div class="tip">A small label says who a setting belongs to: <b>Whole company</b>, <b>This PC only</b> or <b>Only me</b>. Beside a changed setting you see <i>Saved</i> with <b>Undo</b> for a moment. <b>Reset section to defaults</b> at the end of a page puts its settings back (it shows them and asks first), and the Overview lists the last changes.</div>
+<div class="tip">Only people with the Settings right can change these pages. Everything marked <span class="opt">OPTIONAL</span> has a safe default: you can skip it and come back later.</div>
+
+<h2>3.1 Company profile, currency and printed texts</h2>
+<p>The first rows are on <b>Company → Company profile</b>. The titles and bank details are on <b>Documents &amp; print → Titles &amp; bank details</b>; the currency and the first month of the financial year are on <b>Company → Currency &amp; financial year</b>.</p>
+<table class="f">
+<tr><th>Setting</th><th>What it does</th><th>Status</th></tr>
+<tr><td>Company name</td><td>Printed on documents. Already filled from setup.</td><td><span class="req">REQUIRED</span></td></tr>
+<tr><td>Company short name (PDF folder)</td><td>Up to 30 characters. Names this company's folder inside <code>PDF_SJMR</code>.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Arabic company name</td><td>Printed on bilingual and Arabic layouts.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Address, Phone, Email, Website</td><td>Printed in the header.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Tax number (VAT TRN or GSTIN)</td><td>Your registration number. Needed on tax invoices and returns.</td><td><span class="opt">OPTIONAL</span> if not registered</td></tr>
+<tr><td>State, Legal name, City, PIN code</td><td>GST only. See Part 3.</td><td>GST</td></tr>
+<tr><td>Company logo, Company stamp, Authorized signature</td><td>Upload pictures. A stamp or signature keeps a transparent PNG; the logo is saved with a solid background.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Invoice title (EN) / (AR)</td><td>Replaces the default heading, such as “TAX INVOICE”.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Bank details</td><td>Printed under the totals. For GST, a line like <code>UPI: name@bank</code> prints a payment QR code.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Currency symbol on invoices, Decimal places on invoices</td><td>Print only. Your books' own decimals were fixed at creation.</td><td><span class="opt">OPTIONAL</span></td></tr>
+</table>
+
+<h2>3.2 Tax, and sales rules</h2>
+<p>The tax settings are on <b>Company → Tax</b>. The rules for sales invoices and purchase bills are on <b>Sales &amp; stock → Sales &amp; purchases</b>.</p>
+<table class="f">
+<tr><th>Setting</th><th>What it does</th><th>Default</th></tr>
+<tr><td>Enable Place of Supply</td><td>Shows the place list on the invoice. See your country's part.</td><td>Off (on automatically for GST)</td></tr>
+<tr><td>VAT % </td><td>Fallback rate. Becomes read-only once the <b>Tax Rates</b> list exists; the list is used instead.</td><td>Your country's standard rate</td></tr>
+<tr><td>Invoice edited below the amount received (Sales &amp; purchases)</td><td>(a) <b>Block the edit</b>: you cannot lower an invoice below what was already received. (b) <b>Keep the extra as customer credit</b>.</td><td>(a) Block</td></tr>
+<tr><td>Tax Rates</td><td>The list of rates every document offers. The + button adds one: <b>Tax Name</b>, <b>Rate</b>, <b>Type</b> (Percentage or Other), <b>Default for new documents</b>, <b>Active</b>.</td><td>Set by country</td></tr>
+<tr><td>Place of Supply (list)</td><td>Add, edit, deactivate places; choose a <b>Default Place of Supply</b>.</td><td>None</td></tr>
+</table>
+<p>All of these are <span class="opt">OPTIONAL</span> to change. You can choose a default tax rate and a default place of supply; the program keeps a default tax rate for you.</p>
+
+<h2>3.3 Stock &amp; items</h2>
+<table class="f">
+<tr><th>Setting</th><th>What it does</th><th>Default</th></tr>
+<tr><td>Stock valuation method</td><td><b>FIFO</b> or <b>Weighted Average</b>. To change: <i>Preview valuation change</i>, tick the review box, then <i>Apply valuation method</i>. Only future stock is affected; posted invoices are never rewritten.</td><td>FIFO for a new company</td></tr>
+<tr><td>When stock would go below zero</td><td><b>Warn</b>: a message, but the sale is allowed. <b>Block</b>: the invoice is not saved.</td><td>Warn</td></tr>
+<tr><td>Offer the last price</td><td>Offers the last price of the same customer or vendor.</td><td>On</td></tr>
+<tr><td>Allow typing an item code</td><td>Lets you type item codes yourself.</td><td>Off</td></tr>
+<tr><td>Categories</td><td>Name and a prefix of 2 to 4 letters (locked after creation) for item codes.</td><td>—</td></tr>
+<tr><td>Units</td><td>Name and a short code of 2 to 5 letters.</td><td>—</td></tr>
+<tr><td>Adjustments</td><td>A number prefix (default <code>ADJ-</code>) and default accounts per purpose.</td><td>—</td></tr>
+</table>
+<p>Every item here is <span class="opt">OPTIONAL</span>; the defaults suit most shops.</p>
+
+<h2>3.4 Numbers &amp; prefixes</h2>
+<table class="f">
+<tr><th>Setting</th><th>What it does</th></tr>
+<tr><td>Numbering system</td><td><b>Continuous</b> (default): numbers never restart. <b>Yearly</b>: numbers restart at 1 each financial year; put <code>{FY}</code> in the prefix.</td></tr>
+<tr><td>Prefixes</td><td>One box each for sales invoice, proforma, credit note, debit note, purchase bill, purchase order, receipt voucher, payment voucher, quotation, journal voucher, employee advance, payroll run and salary payment, with <b>Minimum digits</b> and a <i>Next:</i> preview.</td></tr>
+<tr><td>Start number</td><td>The first number you want for a prefix, for example <code>501</code>. Leave it empty to go on by itself. It must be higher than the last number already used with that prefix; a used number is refused. Another prefix, or the next year with <code>{FY}</code>, needs its own start number.</td></tr>
+<tr><td>Customer / Vendor numbering</td><td><b>Auto</b> (default) or <b>Manual</b>.</td></tr>
+<tr><td>Receipt / Payment voucher numbering</td><td><b>Auto numbering</b> (default) or <b>Manual numbering</b>.</td></tr>
+</table>
+<div class="tip">A changed prefix applies to new documents only. Old documents keep their numbers.</div>
+
+<h2>3.5 Accounting and storage</h2>
+<ul>
+<li><b>Sales &amp; stock → Sales &amp; purchases</b> – <b>Lock vendor and payment method after saving a bill</b> (<span class="opt">OPTIONAL</span>, on by default). While it is on, the vendor and payment method of a saved bill are locked. When it is off, they can be changed only if the bill has no payment or debit note.</li>
+<li><b>Documents &amp; print → Print &amp; PDF</b> – <span class="opt">OPTIONAL</span>. <i>PDF_SJMR parent folder</i> says where PDFs are saved (default: inside the program folder). PDFs are saved as <code>PDF_SJMR / company / Invoice, Receipt …</code>.</li>
+<li><b>PC &amp; backup → Backup</b> – <span class="opt">OPTIONAL</span>. The <i>Backup folder</i> says where the backups of this company go.</li>
+</ul>
+<p>These save by themselves too. Only a change that needs your confirmation, such as the stock value method, has its own button.</p>
+
+<h2>3.6 Display and company switches <span class="opt">OPTIONAL</span></h2>
+<ul>
+<li><b>My settings → Display</b> has three parts. <b>This computer</b>: menu text size, line height and width, and <b>Classic invoice, quotation and bill form</b> (the older form with every field visible). <b>My choice</b>: open documents in a new window, scroll bars and how long the Save button waits after a save (1 to 60 seconds); your choice follows you to every PC. <b>For everybody</b> (Settings right needed): the same for people who made no choice of their own.</li>
+<li><b>People → Users &amp; access → Company switches</b> (administrators) – <b>Smart name lists</b> (on by default). A new invoice or bill first shows parties that already have a bill; receipts and payments show parties with a balance; names show balances. A user can be switched off under People.</li>
+</ul>
+
+<h2>3.7 Your own tax in a “General” company <span class="opt">OPTIONAL</span></h2>
+<p>A company created with the country <b>General</b> sets up its own tax in <b>Settings → Company → Tax</b>: any name, any percent, or no tax at all. VAT and GST companies do not have these boxes. An example invoice beside the form follows every change. SJMR does not know the rates of your country: the first figures are samples, so type your own.</p>
+<ol class="steps">
+<li>Pick the pattern nearest to your country: <b>No tax</b>, <b>One tax</b>, <b>Tax and levies</b>, <b>Two taxes side by side</b>, <b>Sales tax, not claimed back</b> or <b>Tax on some goods</b>.</li>
+<li>Open the sections you need and change the figures (table below).</li>
+<li>Press <b>Review and activate</b>. It lists every change with the old and the new value. <b>Keep for later</b> saves your work without using it.</li>
+</ol>
+<table class="f">
+<tr><th>Section</th><th>What you set</th></tr>
+<tr><td>Basics</td><td>Whether you charge a tax, what it is called, what your tax number is called, and whether you type prices before tax or with the tax inside.</td></tr>
+<tr><td>Rates</td><td>The list of rates. The first one is used on new lines. Kinds: Normal, Reduced, Zero-rated, Exempt, Out of scope. Under <b>Details</b>: the reason printed on the invoice when a line has no tax, and the first and last day of a rate.</td></tr>
+<tr><td>More taxes and levies</td><td>Up to 6 more taxes: a percent or an amount for each unit, on every taxed line or only on the rates you tick, on the price or on the price and the taxes before it.</td></tr>
+<tr><td>Tax on what you buy</td><td>Claimed back in full, in part, decided on each bill, or not claimed back (then it is part of the cost). Also reverse charge.</td></tr>
+<tr><td>Tax kept back from a payment</td><td>Withholding tax, see below.</td></tr>
+<tr><td>Tax return</td><td>The return with your own boxes, see below.</td></tr>
+<tr><td>Advanced</td><td>Split of the tax between 2 or 3 tax offices, and the accounts.</td></tr>
+</table>
+<div class="tip"><b>Saved documents never change.</b> A new setup is used for new documents only. An invoice prints again with the tax name it was first issued with.</div>
+
+<h3>A customer who pays no tax</h3>
+<p>On the customer tick <b>This customer pays no tax</b> (your own tax name stands there) and type the certificate number and its last day. New documents of that customer start without tax and print the certificate. After the last day the usual rate is used again.</p>
+
+<h3>Tax kept back from a payment (withholding tax)</h3>
+<p>Some customers keep a part of the payment and send it to the tax office for you; you may have to do the same with your vendors. Set the name, the usual percent and who keeps it back. The invoice stays in full. On the receipt tick <b>The customer kept tax back</b>, on a vendor payment <b>We keep tax back from this vendor</b>. Example: an invoice of 1,160 (1,000 and 16% tax) with 2% kept back on the price is paid in full with 1,140 in the bank and 20 kept back. The certificate number can be typed later in <b>Reports → Tax → Tax kept back</b>.</p>
+
+<h3>Your tax return</h3>
+<ol class="steps">
+<li>In <b>Tax return</b> tick <b>SJMR prepares the return with our own boxes</b>. Choose how often you send it, the days until it is due and the first day. Press <b>Fill in the usual boxes</b>, then change the numbers and texts so that they look like the form of your tax office.</li>
+<li>When a period is over open <b>Reports → Tax → Tax return</b>. Check the boxes; SJMR compares them with your books.</li>
+<li>Type the figures into the form of your tax office yourself. <b>SJMR does not send anything.</b></li>
+<li>Press <b>I sent this return</b>. The program posts the journal and locks the period: a later change in it asks for the Hi-Sec PIN.</li>
+<li>When you pay press <b>Record the payment</b>. <b>Undo</b> takes a step back with a reason and the Hi-Sec PIN.</li>
+</ol>
+</section>

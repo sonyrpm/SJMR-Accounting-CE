@@ -1,0 +1,43 @@
+<section class="chapter" id="c4">
+<h1><span class="num">4</span> Users and permissions</h1>
+<p class="lead">Give each person their own sign-in and only the rights they need. Open <b>Settings → People → Users &amp; access</b> (“Users &amp; roles”). Only an administrator can add or edit users.</p>
+
+<h2>4.1 The four roles</h2>
+<table class="f">
+<tr><th>Role</th><th>What the person can do by default</th></tr>
+<tr><td><b>ADMIN</b></td><td>Everything, including users, settings, backup and the Hi-Sec delete right.</td></tr>
+<tr><td><b>ACCOUNTANT</b></td><td>Everything except Users and Settings, which are view only. No Hi-Sec delete right. Can use bulk edit.</td></tr>
+<tr><td><b>SALES</b></td><td>View, add and edit on invoices, delivery notes, proformas, quotations, receipts, credit notes, customers, jobs, POS and barcode labels. Reports are view only. No delete. View only on the other screens. No Users, Settings, Chart of Accounts or payroll.</td></tr>
+<tr><td><b>VIEWER</b></td><td>View only, everywhere, except the Users screen (the staff list is not shown).</td></tr>
+</table>
+<p>The role gives a starting set of ticks. You can change the ticks for one person afterwards. A user saved earlier keeps the ticks already saved; change them on this screen if you want the newer defaults.</p>
+
+<h2>4.2 Add a user</h2>
+<ol class="steps">
+<li>Go to <b>Settings → People → Users &amp; access</b>.</li>
+<li>In the card <b>Add a user</b> fill in the fields below.</li>
+<li>Choose the <b>Role</b>, adjust the ticks if you want, and press <b>Add user</b>.</li>
+</ol>
+<table class="f">
+<tr><th>Field</th><th>Notes</th><th>Status</th></tr>
+<tr><td>Name</td><td>Shown on screen. If empty, the username is used.</td><td><span class="opt">OPTIONAL</span></td></tr>
+<tr><td>Username</td><td>Lower case, must be unique, cannot be changed later.</td><td><span class="req">REQUIRED</span></td></tr>
+<tr><td>Password</td><td>At least 4 characters.</td><td><span class="req">REQUIRED</span></td></tr>
+<tr><td>Role</td><td>ADMIN, ACCOUNTANT, SALES or VIEWER. The default is VIEWER.</td><td><span class="req">REQUIRED</span></td></tr>
+</table>
+
+<h2>4.3 The permission grid</h2>
+<p>Each screen has its own row with four ticks: <b>View</b>, <b>Add</b>, <b>Edit</b>, <b>Delete</b>. Ticking Add, Edit or Delete ticks View for you. The column headings (“All view / None” and so on) are links that tick or clear a whole column; the last tick on a row, <b>All</b>, switches the whole row.</p>
+<p>Extra ticks sit above the grid:</p>
+<ul>
+<li><b>Delete Access (Hi-Sec)</b> – needed to delete anything after typing the Hi-Sec PIN. Without it even the right PIN is refused.</li>
+<li><b>Smart name lists</b> – <span class="opt">OPTIONAL</span>, ticked by default. Lets the person see the recent/owing customer and vendor lists with balances.</li>
+<li><b>Bulk edit (items, customers, vendors)</b> – ticked by default for the Accountant and always for the Administrator. The person also needs the Edit tick of that list (chapters 5 and 6).</li>
+</ul>
+
+
+<h2>4.4 Change a user or a password</h2>
+<p>Use the row menu <b>Actions for user …</b> → <b>Edit</b>. Type a <b>New password</b> (leave blank to keep the old one), change the role or ticks, and press <b>Save user</b>. If a change does not show, ask the person to sign out and sign in again.</p>
+<div class="warn"><b>Note.</b> There is no delete-user or switch-off button. To stop someone using the program, change their password so they cannot sign in.</div>
+<h2>4.5 Staff ceilings</h2><p>Standard (PGlite) permits up to 6 active staff accounts per company. PostgreSQL permits up to 50. These are software ceilings, not a concurrent-user benchmark. Deactivate an unused account before adding another when the ceiling is reached.</p>
+</section>

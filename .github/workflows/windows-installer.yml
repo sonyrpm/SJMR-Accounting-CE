@@ -1,0 +1,222 @@
+name: Community Windows installer
+run-name: Build the SJMR Accounting Community Windows installer
+
+# Builds the Community edition setup on Linux, then installs and starts it on Windows.
+# A pushed "v" tag (for example v2026.12.20) also publishes the setup on the repository's Releases page.
+# It uses no secrets: the PostgreSQL package is built from the official public download
+# (its address and SHA-256 are pinned in desktop/native-binaries.mjs), and the release uses the
+# workflow's own GitHub token.
+# Run it by hand with "Publish the website" ticked to publish the website/ folder to GitHub Pages instead of building the installer.
+# One-time setup: Settings > Pages > Build and deployment > Source: GitHub Actions.
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_website:
+        description: "Publish the website (GitHub Pages) instead of building the installer"
+        type: boolean
+        default: false
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: ${{ !inputs.publish_website }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Node from .node-version
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: NSIS and Pillow
+        run: sudo apt-get update && sudo apt-get install -y nsis python3-pil
+
+      - name: npm install
+        run: npm ci --no-audit --no-fund
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Check optional statistics and consent
+        run: node --import ./scripts/test-alias.mjs --test --test-concurrency=2 desktop/install-count.test.mjs scripts/free-edition.test.mjs desktop/new-company-password.test.mjs scripts/first-company-setup.test.mjs
+
+      - name: Check the packed runtime
+        run: node scripts/pack-windows.mjs --check-runtime
+
+      - name: Release builds need the install count address
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        run: |
+          if grep -q '^export const COUNT_URL = "";' desktop/install-count.mjs; then
+            echo "Set COUNT_URL in desktop/install-count.mjs to the Worker's /v1/ping address before tagging a release."
+            exit 1
+          fi
+
+      - name: Build Windows installer
+        env:
+          MAKENSIS: /usr/bin/makensis
+          NSISDIR: /usr/share/nsis
+          SJMR_BUILD_TZ: Asia/Dubai
+          SJMR_PACK_NATIVE: "1"
+          SJMR_PACK_NATIVE_IN_SETUP: "1"
+        run: npm run pack:windows
+
+      - name: Check installer
+        id: setup
+        run: |
+          SETUP="$(ls -t artifacts/SJMR-Accounting-Setup-*.exe | head -n1)"
+          [ -n "$SETUP" ] || { echo "The installer was not built"; exit 1; }
+          SIZE=$(( $(stat -c %s "$SETUP") / 1024 / 1024 ))
+          echo "Installer: $SETUP ($SIZE MB)"
+          [ "$SIZE" -ge 50 ] || { echo "Installer too small"; exit 1; }
+          mkdir -p out
+          FILE="SJMR-Accounting-Community-Setup-${SETUP##*Setup-}"
+          [[ "$FILE" =~ ^SJMR-Accounting-Community-Setup-[0-9_-]+\.exe$ ]]
+          cp "$SETUP" "out/$FILE"
+          (cd out && sha256sum "$FILE" > "$FILE.sha256.txt" && sha256sum --check "$FILE.sha256.txt")
+          echo "short=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v7
+        with:
+          name: SJMR-Community-Setup-${{ steps.setup.outputs.short }}
+          path: out/
+          retention-days: 14
+          compression-level: 0
+
+  smoke:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Download installer
+        uses: actions/download-artifact@v8.0.2
+        with:
+          pattern: SJMR-Community-Setup-*
+          path: installer
+          merge-multiple: true
+
+      - name: Install and start
+        timeout-minutes: 15
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $setup = Get-ChildItem -Path installer -Filter "SJMR-Accounting-Community-Setup-*.exe" -Recurse | Select-Object -First 1
+          if (-not $setup) { throw "Installer was not downloaded" }
+          $digest = (Get-Content -LiteralPath "$($setup.FullName).sha256.txt" -Raw).Split(" ")[0]
+          if ((Get-FileHash -LiteralPath $setup.FullName -Algorithm SHA256).Hash -ne $digest) { throw "Installer checksum mismatch" }
+          Write-Host "Running $($setup.FullName)"
+          # A hung silent setup fails this step instead of the whole job.
+          # /INSTALLCOUNT=0: this test install must not be counted.
+          $install = Start-Process -FilePath $setup.FullName -ArgumentList "/S","/INSTALLCOUNT=0","/D=C:\SJMRTest" -PassThru
+          if (-not $install.WaitForExit(480000)) {
+            Stop-Process -Id $install.Id -Force -ErrorAction SilentlyContinue
+            throw "Setup did not finish within 8 minutes"
+          }
+          Write-Host "Setup exit code: $($install.ExitCode)"
+          $setupLog = Join-Path $env:TEMP "SJMR-Setup.log"
+          if (Test-Path $setupLog) { Get-Content $setupLog | Write-Host }
+          if ($install.ExitCode -ne 0) { throw "Setup exited $($install.ExitCode)" }
+          $choice = (Get-Content -LiteralPath "C:\SJMRTest\install-consent.txt" -Raw).Trim()
+          if ($choice -ne "off") { throw "install-consent.txt should say off for this test, found '$choice'" }
+          $electron = "C:\SJMRTest\app-window\sjmracc.exe"
+          if (-not (Test-Path $electron)) { throw "sjmracc.exe missing after setup" }
+          $node = "C:\SJMRTest\node.exe"
+          if (-not (Test-Path $node)) { throw "Bundled node.exe is missing" }
+          $nodeVersion = (& $node --version).Trim()
+          $expected = "v" + (Get-Content -LiteralPath ".node-version" -Raw).Trim()
+          if ($nodeVersion -ne $expected) { throw "Expected bundled Node $expected, got $nodeVersion" }
+          $proc = Start-Process -FilePath $electron -PassThru
+          $ready = "C:\SJMRTest\server.ready"
+          $log = "C:\SJMRTest\books-startup.log"
+          $ok = $false
+          $deadline = (Get-Date).AddSeconds(90)
+          try {
+            while ((Get-Date) -lt $deadline) {
+              $proc.Refresh()
+              if ($proc.HasExited) { break }
+              if (Test-Path $ready) { $ok = $true; break }
+              Start-Sleep -Seconds 2
+            }
+            if (-not $ok) {
+              if (Test-Path $log) { Get-Content $log }
+              if ($proc.HasExited) { throw "sjmracc.exe exited ($($proc.ExitCode))" }
+              throw "server.ready did not appear within 90 seconds"
+            }
+            Write-Host "SJMR Accounting Community started."
+          } finally {
+            Stop-Process -Name sjmracc -Force -ErrorAction SilentlyContinue
+            Stop-Process -Name node -Force -ErrorAction SilentlyContinue
+          }
+
+  release:
+    # Only for a pushed "v" tag, after the Windows install test passed.
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [build, smoke]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Download installer
+        uses: actions/download-artifact@v8.0.2
+        with:
+          pattern: SJMR-Community-Setup-*
+          path: release
+          merge-multiple: true
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cd release
+          sha256sum --check *.exe.sha256.txt
+          cat > notes.md <<'NOTES'
+          SJMR Accounting Community for Windows 10 and 11 (64-bit).
+
+          1. Download the SJMR-Accounting-Community-Setup .exe below.
+          2. Optional: compare its SHA-256 with the .sha256.txt file.
+          3. Run it. To update, run the newer setup into the same folder; your books are kept.
+
+          Optional statistics are off by default. With consent the app sends a random ID, version and edition at startup and about weekly.
+          Enable in setup or Settings. See PRIVACY.md for details.
+          NOTES
+          gh release create "$TAG" --verify-tag --repo "$GITHUB_REPOSITORY" --title "SJMR Accounting Community $TAG" --notes-file notes.md \
+            SJMR-Accounting-Community-Setup-*.exe SJMR-Accounting-Community-Setup-*.exe.sha256.txt
+
+  publish-website:
+    # Manual only. Publishes website/ (a static page, no secrets) to GitHub Pages: https://sonyrpm.github.io/SJMR-Accounting-CE/
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_website }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: website
+      - id: deploy
+        uses: actions/deploy-pages@v5

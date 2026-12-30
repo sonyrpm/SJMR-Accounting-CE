@@ -1,0 +1,5421 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: dirham, "Noto Sans", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Noto Sans", "Segoe UI", Georgia, serif;
+  --font-arabic: "Noto Naskh Arabic", "Noto Sans", serif;
+  --color-bg: #f3efe6;
+  --color-surface: #fffcf7;
+  --color-sunken: #e8e2d4;
+  --color-fg: #14202b;
+  --color-muted: #5c6b75;
+  --color-subtle: #8a959c;
+  --color-primary: #0e7c7b;
+  --color-primary-fg: #f4fffe;
+  --color-primary-hover: #0b6867;
+  --color-ink: #0c1f2e;
+  --color-ink-fg: #e4eef3;
+  --color-ink-muted: #8aa0ae;
+  --color-border: color-mix(in oklab, var(--color-ink) 12%, transparent);
+  --color-border-strong: color-mix(in oklab, var(--color-ink) 22%, transparent);
+  --color-danger: #b42318;
+  --color-danger-bg: #fde8e6;
+  --color-success: #1b7a4e;
+  --color-success-bg: #e4f5ec;
+  --color-warn: #9a6b12;
+  --color-warn-bg: #f8efd6;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+html,body,#app {
+  background:var(--color-bg);
+  min-height:100%;
+  color:var(--color-fg)
+}
+
+/* Android client only. The office browser does not set data-sjmr-dark. The dark design itself is at the end of this file (Fix 853). */
+html[data-sjmr-dark] {
+  color-scheme:dark;
+  --color-bg:#0f161d;
+  --color-surface:#19232d;
+  --color-sunken:#223040;
+  --color-fg:#e9eff4;
+  --color-muted:#a3b3c0;
+  --color-subtle:#8495a3;
+  --color-primary:#3cc7bb;
+  --color-primary-fg:#04211f;
+  --color-primary-hover:#58d6cb;
+  --color-border:color-mix(in oklab, white 11%, transparent);
+  --color-border-strong:color-mix(in oklab, white 24%, transparent);
+  --color-danger:#ff9f95;
+  --color-danger-bg:#46201d;
+  --color-success:#7fdca9;
+  --color-success-bg:#163a2a;
+  --color-warn:#f3cd7c;
+  --color-warn-bg:#433513
+}
+html[data-sjmr-dark] .text-ink {
+  color:var(--color-fg)
+}
+
+body {
+  font-family:var(--font-sans)
+}
+
+button:not(:disabled),[role=button]:not(:disabled) {
+  cursor:pointer
+}
+
+html.sjmr-vscroll,
+html.sjmr-vscroll body {
+  height: auto;
+  overflow-y: auto;
+}
+/* Fix 437: with page scroll on, only the window scrolls (the body is no scroll box), so the side menu can stay
+   in place (sticky) while the page scrolls. */
+html.sjmr-vscroll body {
+  overflow-y: visible;
+}
+
+html.sjmr-vscroll .sjmr-shell {
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+}
+
+html.sjmr-vscroll .sjmr-main {
+  overflow-y: auto;
+  max-height: none;
+}
+
+/* Horizontal scroll stays inside wide tables and grids. The page shell does not scroll sideways.
+   Off: these rules are absent, so existing table layout is unchanged.
+   On: tables size to their content and the wide region scrolls. Invoice print pages are excluded. */
+html.sjmr-hscroll .sjmr-main {
+  overflow-x: hidden;
+  min-width: 0;
+}
+html.sjmr-hscroll .overflow-x-auto,
+html.sjmr-hscroll .sjmr-zone-b {
+  overflow-x: auto;
+  max-width: 100%;
+}
+html.sjmr-hscroll .overflow-x-auto table,
+html.sjmr-hscroll .sjmr-zone-b table,
+html.sjmr-hscroll .sjmr-wide table {
+  width: max-content;
+  min-width: max-content;
+  table-layout: auto;
+}
+html.sjmr-hscroll .invoice-a4 table,
+html.sjmr-hscroll .invoice-preview-wrap table {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+html.sjmr-hscroll .overflow-x-auto th,
+html.sjmr-hscroll .overflow-x-auto td,
+html.sjmr-hscroll .sjmr-zone-b th,
+html.sjmr-hscroll .sjmr-zone-b td {
+  width: auto;
+  max-width: 22rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+html.sjmr-hscroll .overflow-x-auto td.text-right,
+html.sjmr-hscroll .overflow-x-auto th.text-right,
+html.sjmr-hscroll .overflow-x-auto td.num,
+html.sjmr-hscroll .overflow-x-auto td.tabular-nums,
+html.sjmr-hscroll .sjmr-zone-b td.text-right,
+html.sjmr-hscroll .sjmr-zone-b th.text-right,
+html.sjmr-hscroll .sjmr-zone-b td.tabular-nums {
+  white-space: nowrap;
+  max-width: none;
+}
+html.sjmr-hscroll .invoice-a4 th,
+html.sjmr-hscroll .invoice-a4 td,
+html.sjmr-hscroll .invoice-preview-wrap th,
+html.sjmr-hscroll .invoice-preview-wrap td {
+  max-width: none;
+  white-space: normal;
+}
+.sjmr-list {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.sjmr-list table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.sjmr-list th,
+.sjmr-list td {
+  padding: 0.7rem 0.85rem;
+  vertical-align: top;
+  min-width: 0;
+}
+.sjmr-list th {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.sjmr-list .is-money,
+.sjmr-list th.text-right {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sjmr-list .is-name {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.sjmr-list .is-actions {
+  white-space: nowrap;
+  text-align: right;
+  vertical-align: middle;
+}
+.sjmr-list .sjmr-sort {
+  min-height: 2rem;
+  border-radius: 0.375rem;
+  padding: 0.15rem 0.35rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.sjmr-list .sjmr-sort:hover,
+.sjmr-list .sjmr-sort:focus-visible {
+  background: var(--color-sunken);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+@media (max-width: 860px) {
+  html:not(.sjmr-hscroll) .sjmr-list > table > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  html:not(.sjmr-hscroll) .sjmr-list > table,
+  html:not(.sjmr-hscroll) .sjmr-list > table > tbody,
+  html:not(.sjmr-hscroll) .sjmr-list > table > tbody > tr,
+  html:not(.sjmr-hscroll) .sjmr-list > table > tbody > tr > td {
+    display: block;
+    width: 100% !important;
+  }
+  html:not(.sjmr-hscroll) .sjmr-list > table > tbody > tr {
+    border-top: 1px solid var(--color-border);
+    padding: 0.35rem 0 0.6rem;
+  }
+  html:not(.sjmr-hscroll) .sjmr-list > table > tbody > tr > td {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border: 0;
+    text-align: right;
+  }
+  html:not(.sjmr-hscroll) .sjmr-list > table > tbody > tr > td::before {
+    content: attr(data-label);
+    flex: 0 0 6.5rem;
+    text-align: left;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  html:not(.sjmr-hscroll) .sjmr-list > table > tbody > tr > td.is-actions {
+    justify-content: flex-end;
+  }
+  html:not(.sjmr-hscroll) .sjmr-list td.is-span {
+    display: block;
+    text-align: left;
+  }
+  html:not(.sjmr-hscroll) .sjmr-list td.is-span::before {
+    content: none;
+  }
+}
+
+html.sjmr-hscroll .sjmr-list {
+  overflow-x: auto;
+  max-width: 100%;
+}
+html.sjmr-hscroll .sjmr-list table {
+  width: max(100%, 56rem);
+  min-width: 56rem;
+}
+html.sjmr-hscroll .sjmr-list.sjmr-list-fit,
+html.sjmr-hscroll .sjmr-list.sjmr-list-fit table {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  html:is(.sjmr-hscroll, :not(.sjmr-hscroll)) .sjmr-list > table > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  html:is(.sjmr-hscroll, :not(.sjmr-hscroll)) .sjmr-list > table,
+  html:is(.sjmr-hscroll, :not(.sjmr-hscroll)) .sjmr-list > table > tbody,
+  html:is(.sjmr-hscroll, :not(.sjmr-hscroll)) .sjmr-list > table > tbody > tr,
+  html:is(.sjmr-hscroll, :not(.sjmr-hscroll)) .sjmr-list > table > tbody > tr > td {
+    display: block;
+    width: 100% !important;
+  }
+  html:is(.sjmr-hscroll, :not(.sjmr-hscroll)) .sjmr-list > table > tbody > tr {
+    border-top: 1px solid var(--color-border);
+    padding: 0.35rem 0 0.6rem;
+  }
+  html:is(.sjmr-hscroll, :not(.sjmr-hscroll)) .sjmr-list > table > tbody > tr > td {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border: 0;
+    text-align: right;
+  }
+  html:is(.sjmr-hscroll, :not(.sjmr-hscroll)) .sjmr-list > table > tbody > tr > td::before {
+    content: attr(data-label);
+    flex: 0 0 6.5rem;
+    text-align: left;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  html:is(.sjmr-hscroll, :not(.sjmr-hscroll)) .sjmr-list > table > tbody > tr > td.is-actions {
+    justify-content: flex-end;
+  }
+  html:is(.sjmr-hscroll, :not(.sjmr-hscroll)) .sjmr-list td.is-span {
+    display: block;
+    text-align: left;
+  }
+  html:is(.sjmr-hscroll, :not(.sjmr-hscroll)) .sjmr-list td.is-span::before {
+    content: none;
+  }
+
+  html:is(.sjmr-hscroll, :not(.sjmr-hscroll)) .sjmr-list {
+    overflow-x: visible;
+  }
+  html:is(.sjmr-hscroll, :not(.sjmr-hscroll)) .sjmr-list > table {
+    min-width: 0 !important;
+    table-layout: auto;
+  }
+  html:is(.sjmr-hscroll, :not(.sjmr-hscroll)) .sjmr-list > table > tbody > tr > td:first-child {
+    font-weight: 600;
+  }
+  html:is(.sjmr-hscroll, :not(.sjmr-hscroll)) .sjmr-list > table > tbody > tr > td.is-name {
+    overflow-wrap: anywhere;
+  }
+  html:is(.sjmr-hscroll, :not(.sjmr-hscroll)) .sjmr-list > table > tbody > tr > td:empty {
+    display: none;
+  }
+  /* Invoice form lines: one card per line instead of a wide table */
+  table.doc-lines,
+  table.doc-lines > tbody {
+    display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  table.doc-lines > colgroup,
+  table.doc-lines > thead {
+    display: none;
+  }
+  table.doc-lines > tbody > tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem 0.5rem;
+    padding: 0.7rem 0.15rem;
+    border-top: 1px solid var(--color-border);
+  }
+  table.doc-lines > tbody > tr > td {
+    display: block;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    text-align: left !important;
+  }
+  table.doc-lines > tbody > tr > td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.15rem;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  table.doc-lines > tbody > tr > td[data-cell="n"] {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    font-weight: 600;
+  }
+  table.doc-lines .doc-line-word {
+    display: inline;
+  }
+  table.doc-lines > tbody > tr > td[data-cell="n"]::before,
+  table.doc-lines > tbody > tr > td[data-cell="del"]::before {
+    content: none;
+  }
+  table.doc-lines > tbody > tr > td[data-cell="del"] {
+    grid-column: 3;
+    grid-row: 1;
+    text-align: right !important;
+  }
+  table.doc-lines > tbody > tr > td[data-cell="del"] button {
+    min-height: 2.5rem;
+    min-width: 2.5rem;
+  }
+  table.doc-lines > tbody > tr > td[data-cell="item"],
+  table.doc-lines > tbody > tr > td[data-cell="extra"],
+  table.doc-lines > tbody > tr > td[data-cell="job"],
+  table.doc-lines > tbody > tr > td[data-cell="income"] {
+    grid-column: 1 / -1;
+  }
+  table.doc-lines .doc-input,
+  table.doc-lines input[data-line-field="price"],
+  table.doc-lines input[data-line-field="amount"],
+  table.doc-lines input[data-line-field="rate"] {
+    min-width: 0;
+    width: 100%;
+    height: 2.5rem;
+    min-height: 2.5rem;
+    font-size: 16px;
+  }
+  table.doc-lines td.doc-cell-item input {
+    font-size: 16px;
+  }
+  /* New form layout: a line's "Details" row and link */
+  table.doc-lines > tbody > tr.doc-detail {
+    display: block;
+    padding: 0.5rem 0;
+    border-top: 0;
+  }
+  table.doc-lines > tbody > tr.doc-detail > td {
+    display: block;
+  }
+  table.doc-lines > tbody > tr.doc-detail > td::before {
+    content: none;
+  }
+  table.doc-lines > tbody > tr > td[data-cell="details"] {
+    grid-column: 1 / -1;
+    text-align: left !important;
+  }
+  table.doc-lines > tbody > tr > td[data-cell="details"]::before {
+    content: none;
+  }
+  table.doc-lines select {
+    height: 2.5rem !important;
+    font-size: 16px !important;
+  }
+  table.doc-lines .doc-check {
+    justify-content: flex-start;
+    min-height: 2.5rem;
+  }
+  .search-select-option {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding: 12px;
+  }
+}
+@media (min-width: 861px) {
+  .sjmr-list.sjmr-cols {
+    overflow-x: auto;
+  }
+  .sjmr-list.sjmr-cols table {
+    width: max(100%, var(--sjmr-cols-min, 100%));
+    min-width: var(--sjmr-cols-min, 0px);
+  }
+}
+
+.sjmr-zone-a {
+  position: sticky;
+  top: 3.5rem;
+  z-index: 5;
+  background: var(--color-bg);
+  max-width: 100%;
+}
+
+.invoice-design-page > .invoice-design-chrome {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  background: var(--color-bg);
+  max-width: 100%;
+}
+
+.invoice-a4.invoice-page.marks-sized {
+  height: auto;
+  max-height: none;
+  min-height: 297mm;
+  overflow: visible;
+}
+
+.invoice-a4.invoice-page.marks-nudged {
+  overflow: visible;
+}
+
+@media (max-width: 760px) {
+  .invoice-design-page .grid-cols-2,
+  .invoice-design-page .grid-cols-3,
+  .invoice-design-page .sm\:grid-cols-2,
+  .invoice-design-page .sm\:grid-cols-3,
+  .invoice-design-page .sm\:grid-cols-5,
+  .invoice-design-page .xl\:grid-cols-2,
+  .invoice-design-page .invoice-design-grid,
+  .invoice-design-page .id-col-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .invoice-design-page .id-col-grid {
+    min-width: 0 !important;
+  }
+}
+
+input[type=time] {
+  width:8.5rem;
+  min-width:8.5rem
+}
+
+@font-face {
+  font-family:dirham;
+  src:url(/fonts/dirham.ttf)format("truetype");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+  unicode-range:U+20C3
+}
+
+@font-face {
+  font-family:Noto Sans;
+  src:url(/fonts/NotoSans-Regular.ttf)format("truetype");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap
+}
+
+@font-face {
+  font-family:Noto Sans;
+  src:url(/fonts/NotoSans-Bold.ttf)format("truetype");
+  font-weight:600;
+  font-style:normal;
+  font-display:swap
+}
+
+@font-face {
+  font-family:Noto Sans;
+  src:url(/fonts/NotoSans-Bold.ttf)format("truetype");
+  font-weight:700;
+  font-style:normal;
+  font-display:swap
+}
+
+@font-face {
+  font-family:Noto Naskh Arabic;
+  src:url(/fonts/NotoNaskhArabic-Regular.ttf)format("truetype");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap
+}
+
+@font-face {
+  font-family:Noto Naskh Arabic;
+  src:url(/fonts/NotoNaskhArabic-Bold.ttf)format("truetype");
+  font-weight:700;
+  font-style:normal;
+  font-display:swap
+}
+
+@media (prefers-reduced-motion:reduce) {
+  *,:before,:after {
+    transition-duration:.01ms!important;
+    animation-duration:.01ms!important
+  }
+}
+
+@media print {
+  .no-print {
+    display:none!important
+  }
+  body {
+    background:#fff
+  }
+  html[data-sjmr-dark] {
+    color-scheme:light;
+    --color-bg:#f3efe6;
+    --color-surface:#fffcf7;
+    --color-sunken:#e8e2d4;
+    --color-fg:#14202b;
+    --color-muted:#5c6b75;
+    --color-subtle:#8a959c;
+    --color-primary:#0e7c7b;
+    --color-primary-fg:#f4fffe;
+    --color-primary-hover:#0b6867;
+    --color-border:color-mix(in oklab, var(--color-ink) 12%, transparent);
+    --color-border-strong:color-mix(in oklab, var(--color-ink) 22%, transparent);
+    --color-danger:#b42318;
+    --color-danger-bg:#fde8e6;
+    --color-success:#1b7a4e;
+    --color-success-bg:#e4f5ec;
+    --color-warn:#9a6b12;
+    --color-warn-bg:#f8efd6
+  }
+  html[data-sjmr-dark] .text-ink {
+    color:var(--color-ink)
+  }
+}
+
+@page {
+  size:A4 portrait;
+  margin:0
+}
+
+.print-stage {
+  background:var(--color-bg);
+  flex-direction:column;
+  align-items:center;
+  min-height:100dvh;
+  padding:1.5rem 1rem 3rem;
+  display:flex
+}
+
+.invoice-a4 {
+  --inv-accent:var(--color-primary);
+  --inv-fs-company:13px;
+  --inv-fs-company-ar:12px;
+  --inv-fs-meta:9px;
+  --inv-fs-title:15px;
+  --inv-fs-title-ar:13px;
+  --inv-fs-table:9px;
+  --inv-fs-th:8px;
+  --inv-fs-bill:11px;
+  --inv-fs-words:10px;
+  --inv-fs-grand:12px;
+  --inv-row-h:15px;
+  --inv-blank-h:13px;
+  --inv-pad-block:8mm;
+  --inv-pad-inline:11mm;
+  box-sizing:border-box;
+  background:#fff;
+  width:210mm;
+  min-height:297mm;
+  color:var(--color-fg);
+  padding:var(--inv-pad-block) var(--inv-pad-inline) 8mm;
+  position:relative;
+  line-height:1.2;
+  display:block;
+  box-shadow:0 8px 30px #0c1f2e1f
+}
+
+@supports (color:color-mix(in lab, red, red)) {
+  .invoice-a4 {
+    box-shadow:0 8px 30px color-mix(in oklab, var(--color-ink) 12%, transparent)
+  }
+}
+
+.invoice-a4 {
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact
+}
+
+@media print {
+  html, body {
+    background:#fff !important;
+    height:auto !important;
+    min-height:0 !important
+  }
+  .print-stage {
+    display:block !important;
+    min-height:0 !important;
+    padding:0 !important
+  }
+  .invoice-a4 {
+    min-height:297mm !important;
+    height:auto !important;
+    display:block !important;
+    position:relative !important;
+    box-shadow:none !important;
+    page-break-inside:auto
+  }
+  .invoice-a4.invoice-page:not(.invoice-half) {
+    height:297mm !important;
+    min-height:297mm !important;
+    max-height:297mm !important;
+    overflow:hidden !important;
+    page-break-inside:avoid !important;
+    page-break-after:always !important;
+    break-after:page !important
+  }
+  .invoice-a4.invoice-page:not(.invoice-half):last-child {
+    page-break-after:auto !important;
+    break-after:auto !important
+  }
+  .invoice-a4.invoice-half {
+    min-height:138mm !important
+  }
+  .invoice-a4-table {
+    flex:none !important;
+    height:auto !important;
+    width:100% !important;
+    page-break-inside:auto
+  }
+  .invoice-a4-table thead {
+    display:table-header-group
+  }
+  .invoice-a4-table tfoot {
+    display:table-row-group
+  }
+  .invoice-a4-table tbody tr {
+    page-break-inside:avoid;
+    height:auto !important;
+    min-height:var(--inv-row-h) !important
+  }
+  .invoice-a4-table tfoot tr,
+  .invoice-a4-table tfoot td {
+    page-break-inside:avoid;
+    height:auto !important;
+    min-height:0 !important
+  }
+  .invoice-a4.expand-table .invoice-a4-table {
+    flex:none
+  }
+  .invoice-a4.expand-table .invoice-a4-table tbody tr:not(.invoice-a4-fill),
+  .invoice-a4.expand-table .invoice-a4-table tbody tr.invoice-a4-blank:not(.invoice-a4-fill) td {
+    height:auto !important;
+    min-height:0 !important
+  }
+  .invoice-a4.expand-table .invoice-a4-table tbody tr.invoice-a4-fill,
+  .invoice-a4.expand-table .invoice-a4-table tbody tr.invoice-a4-fill td {
+    height: var(--inv-fill-h, 0mm) !important;
+    min-height: var(--inv-fill-h, 0mm) !important;
+  }
+  .invoice-bottom, .invoice-extra-boxes, .invoice-a4-foot,
+  .invoice-end-row, .invoice-end-sign {
+    page-break-inside:avoid
+  }
+  .invoice-a4-foot {
+    position:relative !important;
+    left:auto !important;
+    right:auto !important;
+    bottom:auto !important;
+    top:auto !important;
+    margin-top:4mm !important
+  }
+}
+
+.invoice-a4.size-small {
+  --inv-fs-company:11px;
+  --inv-fs-company-ar:11px;
+  --inv-fs-meta:8px;
+  --inv-fs-title:13px;
+  --inv-fs-title-ar:11px;
+  --inv-fs-table:8px;
+  --inv-fs-th:7px;
+  --inv-fs-bill:10px;
+  --inv-fs-words:9px;
+  --inv-fs-grand:11px;
+  --inv-row-h:13px;
+  --inv-blank-h:11px
+}
+
+.invoice-a4.size-large {
+  --inv-fs-company:15px;
+  --inv-fs-company-ar:14px;
+  --inv-fs-meta:10px;
+  --inv-fs-title:18px;
+  --inv-fs-title-ar:15px;
+  --inv-fs-table:11px;
+  --inv-fs-th:9px;
+  --inv-fs-bill:12px;
+  --inv-fs-words:11px;
+  --inv-fs-grand:14px;
+  --inv-row-h:18px;
+  --inv-blank-h:16px
+}
+
+.invoice-a4.layout-compact {
+  --inv-pad-block:6mm;
+  --inv-pad-inline:8mm;
+  --inv-row-h:13px;
+  --inv-blank-h:11px
+}
+
+.invoice-ar,.invoice-a4 .invoice-ar,.invoice-a4.lang-ar,.invoice-ar {
+  font-family:var(--font-arabic)
+}
+
+.inv-bi {
+  unicode-bidi:isolate;
+  direction:ltr
+}
+
+.invoice-a4.lang-ar .invoice-kicker,.invoice-a4.lang-ar .invoice-refs dt,.invoice-a4.lang-ar .invoice-a4-table th,.invoice-a4.lang-ar .sign-box-label,.invoice-a4.lang-ar .sign-box-caption {
+  text-transform:none;
+  letter-spacing:0
+}
+
+.invoice-head {
+  border-bottom:var(--inv-line, 1px) solid var(--inv-accent);
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  padding-bottom:6px;
+  display:flex
+}
+
+.invoice-brand {
+  align-items:flex-start;
+  gap:10px;
+  min-width:0;
+  display:flex
+}
+
+.invoice-logo {
+  object-fit:contain;
+  flex-shrink:0;
+  width:18mm;
+  height:18mm
+}
+
+.invoice-company {
+  font-family:var(--font-display);
+  font-size:var(--inv-fs-company);
+  color:var(--color-ink);
+  font-weight:700;
+  line-height:1.2
+}
+
+.invoice-company-ar {
+  font-size:var(--inv-fs-company-ar);
+  line-height:1.35
+}
+
+.invoice-brand-meta {
+  font-size:var(--inv-fs-meta);
+  color:var(--color-muted);
+  line-height:1.35
+}
+
+.invoice-trn {
+  font-size:var(--inv-fs-meta);
+  margin-top:2px;
+  font-weight:600
+}
+
+.invoice-title-block {
+  text-align:end;
+  flex-shrink:0
+}
+
+.invoice-title-en {
+  font-size:var(--inv-fs-title);
+  letter-spacing:.06em;
+  color:var(--inv-accent);
+  font-weight:700;
+  line-height:1.1
+}
+
+.invoice-title-ar {
+  font-size:var(--inv-fs-title-ar);
+  color:var(--inv-accent);
+  line-height:1.35
+}
+
+.invoice-meta {
+  border:var(--inv-line, 1px) solid var(--color-ink);
+  grid-template-columns:1.25fr .75fr;
+  margin-top:6px;
+  display:grid
+}
+
+.invoice-bill {
+  border-inline-end:var(--inv-line, 1px) solid var(--color-ink);
+  padding:6px 10px
+}
+
+.invoice-kicker {
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--color-muted);
+  margin-bottom:2px;
+  font-size:8px;
+  font-weight:700
+}
+
+.invoice-bill-name {
+  font-size:var(--inv-fs-bill);
+  font-weight:700;
+  line-height:1.25
+}
+
+.invoice-bill-meta {
+  font-size:var(--inv-fs-meta);
+  color:var(--color-muted);
+  line-height:1.3
+}
+
+.invoice-refs {
+  grid-template-columns:1fr 1fr;
+  margin:0;
+  display:grid
+}
+
+.invoice-refs>div {
+  border-bottom:var(--inv-line, 1px) solid #0c1f2e38;
+  padding:5px 8px
+}
+
+@supports (color:color-mix(in lab, red, red)) {
+  .invoice-refs>div {
+    border-bottom:var(--inv-line, 1px) solid color-mix(in oklab, var(--color-ink) 22%, transparent)
+  }
+}
+
+.invoice-refs>div:nth-child(odd) {
+  border-inline-end:var(--inv-line, 1px) solid #0c1f2e38
+}
+
+@supports (color:color-mix(in lab, red, red)) {
+  .invoice-refs>div:nth-child(odd) {
+    border-inline-end:var(--inv-line, 1px) solid color-mix(in oklab, var(--color-ink) 22%, transparent)
+  }
+}
+
+.invoice-refs>div:nth-last-child(-n+2) {
+  border-bottom:0
+}
+
+.invoice-refs dt {
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--color-muted);
+  font-size:8px;
+  font-weight:600
+}
+
+.invoice-refs dd {
+  font-size:var(--inv-fs-bill);
+  margin:1px 0 0;
+  font-weight:700;
+  line-height:1.2
+}
+
+.invoice-refs.invoice-refs-slots > div,
+.invoice-refs.invoice-refs-slots > div:nth-child(odd),
+.invoice-refs.invoice-refs-slots > div:nth-last-child(-n+2) {
+  border-inline-end:0;
+  border-bottom:var(--inv-line, 1px) solid #0c1f2e38
+}
+
+.invoice-refs.invoice-refs-slots > div.ref-split {
+  border-inline-end:var(--inv-line, 1px) solid #0c1f2e38
+}
+
+.invoice-refs.invoice-refs-slots > div.ref-start {
+  border-inline-start:var(--inv-line, 1px) solid #0c1f2e38
+}
+
+.invoice-refs.invoice-refs-slots > div.ref-last {
+  border-bottom:0
+}
+
+@supports (color:color-mix(in lab, red, red)) {
+  .invoice-refs.invoice-refs-slots > div,
+  .invoice-refs.invoice-refs-slots > div:nth-child(odd),
+  .invoice-refs.invoice-refs-slots > div:nth-last-child(-n+2) {
+    border-bottom-color:color-mix(in oklab, var(--color-ink) 22%, transparent)
+  }
+  .invoice-refs.invoice-refs-slots > div.ref-split {
+    border-inline-end-color:color-mix(in oklab, var(--color-ink) 22%, transparent)
+  }
+  .invoice-refs.invoice-refs-slots > div.ref-start {
+    border-inline-start-color:color-mix(in oklab, var(--color-ink) 22%, transparent)
+  }
+}
+
+.invoice-a4-table {
+  border-collapse:collapse;
+  border-spacing:0;
+  table-layout:fixed;
+  border:var(--inv-line, 1px) solid var(--color-ink);
+  width:100%;
+  font-size:var(--inv-fs-table);
+  empty-cells:show;
+  flex:none;
+  margin-top:5px;
+  line-height:1.15
+}
+
+.invoice-a4-table .col-sn {
+  width:5.5%
+}
+
+.invoice-a4-table .col-desc {
+  width:44%
+}
+
+.invoice-a4-table td.col-desc {
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:break-word
+}
+
+.invoice-a4-table .col-qty {
+  width:8.5%
+}
+
+.invoice-a4-table .col-uom {
+  width:8%
+}
+
+.invoice-a4-table .col-unit {
+  width:15%
+}
+
+.invoice-a4-table .col-amt {
+  width:15%
+}
+
+.invoice-a4-table .col-vatpct {
+  width:8%
+}
+
+.invoice-a4-table .col-vat {
+  width:12%
+}
+
+.invoice-a4-table .col-num {
+  width:12%
+}
+
+.invoice-a4-table.voucher-table .col-desc {
+  width:70%
+}
+
+.invoice-a4-table.voucher-table .col-amt {
+  width:17%
+}
+
+.invoice-a4-table th,.invoice-a4-table td {
+  border:var(--inv-line, 1px) solid #0c1f2e47
+}
+
+@supports (color:color-mix(in lab, red, red)) {
+  .invoice-a4-table th,.invoice-a4-table td {
+    border:var(--inv-line, 1px) solid color-mix(in oklab, var(--color-ink) 28%, transparent)
+  }
+}
+
+.invoice-a4-table th,.invoice-a4-table td {
+  vertical-align:middle;
+  padding:2px 5px;
+  line-height:1.15
+}
+
+.invoice-a4-table.header-override {
+  table-layout: fixed;
+  width: 100%;
+}
+.invoice-a4 .invoice-a4-table.header-override thead th {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  font-family: Arial, "Dubai", sans-serif !important;
+  font-size: var(--inv-fs-th, 10pt) !important;
+  padding: var(--inv-th-pad, 4px) !important;
+  background: var(--inv-th-color, #e8e8e8) !important;
+  background-color: var(--inv-th-color, #e8e8e8) !important;
+  color: var(--inv-th-text, #000000) !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+.invoice-a4-table.header-override thead th .inv-bi-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  white-space: normal;
+  line-height: 1.15;
+}
+.invoice-a4-table.header-override thead th .inv-bi-ar,
+.invoice-a4-table.header-override thead th .invoice-ar {
+  font-size: 0.9em;
+}
+.invoice-a4.lang-both .invoice-a4-table.header-override thead th {
+  white-space: normal !important;
+}
+
+.invoice-a4-table th {
+  background:var(--inv-th-color, var(--inv-accent));
+  color:var(--inv-th-text, #f4fffe);
+  font-size:var(--inv-fs-th);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  text-align:center;
+  padding:3px 4px;
+  font-weight:600
+}
+
+.invoice-a4 *:not(th) {
+  background-color:transparent
+}
+
+.invoice-a4-table th.text-start,.invoice-a4-table th.text-left {
+  text-align:start
+}
+
+.invoice-a4-table tbody tr {
+  height:auto;
+  min-height:var(--inv-row-h);
+  page-break-inside:avoid
+}
+
+.invoice-a4-table td.desc {
+  text-align:start;
+  font-size:var(--inv-fs-table);
+  unicode-bidi:plaintext;
+  height:auto;
+  line-height:1.2
+}
+
+.invoice-a4-table td.desc .desc-ar {
+  color:var(--color-muted);
+  font-size:.95em;
+  line-height:1.25
+}
+
+.invoice-a4-table td.num {
+  text-align:end;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  unicode-bidi:isolate
+}
+
+.invoice-a4-table tbody tr.invoice-a4-blank td {
+  height:var(--inv-blank-h);
+  line-height:var(--inv-blank-h);
+  color:var(--color-subtle);
+  padding:0 5px;
+  font-size:8px
+}
+
+.invoice-bottom {
+  border:var(--inv-line, 1px) solid #0c1f2e;
+  display:block
+}
+
+.invoice-words {
+  font-size:var(--inv-fs-words);
+  padding:6px 10px;
+  line-height:1.35
+}
+
+.invoice-words {
+  font-size:var(--inv-fs-words);
+  padding:6px 10px;
+  line-height:1.35
+}
+
+.invoice-words p {
+  margin:0
+}
+
+.invoice-notes {
+  color:var(--color-muted);
+  margin-top:4px
+}
+
+.invoice-bank {
+  white-space:pre-wrap;
+  font-family:var(--font-sans);
+  font-size:var(--inv-fs-meta);
+  color:var(--color-muted);
+  margin:6px 0 0;
+  line-height:1.35
+}
+
+.invoice-totals {
+  margin:0
+}
+
+.invoice-totals>div {
+  border-bottom:var(--inv-line, 1px) solid #0c1f2e2e;
+  justify-content:space-between;
+  gap:12px;
+  padding:2px 8px;
+  display:flex
+}
+
+@supports (color:color-mix(in lab, red, red)) {
+  .invoice-totals>div {
+    border-bottom:var(--inv-line, 1px) solid color-mix(in oklab, var(--color-ink) 18%, transparent)
+  }
+}
+
+.invoice-totals>div {
+  font-size:var(--inv-fs-table);
+  line-height:1.2
+}
+
+.invoice-totals dt {
+  color:var(--color-muted)
+}
+
+.invoice-totals dd {
+  font-variant-numeric:tabular-nums;
+  margin:0;
+  font-weight:600
+}
+
+.invoice-totals .invoice-grand {
+  background:transparent
+}
+
+.invoice-totals .invoice-grand {
+  font-size:var(--inv-fs-grand);
+  border-bottom:0;
+  padding:5px 10px;
+  font-weight:700
+}
+
+.invoice-totals .invoice-grand dt {
+  color:var(--color-fg);
+  font-weight:700
+}
+
+.invoice-a4.layout-modern .invoice-head {
+  border-bottom:0;
+  padding:0
+}
+
+.invoice-a4.layout-modern .invoice-title-block {
+  background:transparent;
+  color:inherit;
+  min-width:42mm;
+  padding:8px 12px
+}
+
+.invoice-a4.layout-modern .invoice-title-en,.invoice-a4.layout-modern .invoice-title-ar {
+  color:var(--color-ink)
+}
+
+.invoice-a4.layout-modern .invoice-meta {
+  border-color:var(--inv-accent)
+}
+
+@supports (color:color-mix(in lab, red, red)) {
+  .invoice-a4.layout-modern .invoice-meta {
+    border-color:color-mix(in oklab, var(--inv-accent) 55%, var(--color-ink))
+  }
+}
+
+.invoice-a4.layout-formal.gen-look .invoice-head {
+  text-align:center;
+  border-bottom:var(--inv-line, 1px) solid var(--inv-accent);
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  padding-bottom:2mm
+}
+
+.invoice-a4.layout-formal.gen-look .invoice-brand {
+  text-align:center;
+  flex-direction:column;
+  align-items:center;
+  gap:3px
+}
+
+.invoice-a4.layout-formal.gen-look .invoice-title-block {
+  text-align:center;
+  width:100%
+}
+
+.invoice-a4.layout-formal.gen-look .invoice-logo {
+  width:30px;
+  height:30px
+}
+
+.invoice-a4.layout-compact .invoice-logo {
+  width:34px;
+  height:34px
+}
+
+.doc-lines {
+  border-collapse:collapse;
+  width:max-content;
+  min-width:100%;
+  table-layout:auto
+}
+
+.doc-line-word { display:none }
+
+.doc-lines th {
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--color-muted);
+  text-align:left;
+  padding:0 6px 6px;
+  font-size:10px;
+  font-weight:600
+}
+
+.doc-lines td {
+  vertical-align:middle;
+  border-top:1px solid var(--color-border);
+  padding:3px 4px;
+  overflow:visible
+}
+
+.doc-lines .doc-col-item { min-width:260px }
+.doc-lines .doc-col-extra { width:150px; min-width:150px }
+.doc-lines .doc-col-qty { width:100px; min-width:100px }
+.doc-lines .doc-col-unit { width:80px; min-width:80px }
+.doc-lines .doc-col-rate { width:140px; min-width:140px }
+.doc-lines .doc-col-vatflag { width:90px; min-width:90px }
+.doc-lines .doc-col-vat { width:120px; min-width:120px }
+.doc-lines .doc-col-amt { width:150px; min-width:150px }
+.doc-lines .doc-col-x { width:44px; min-width:44px }
+
+/* New sales / purchase form layout (the Classic switch in Settings keeps the old one) */
+.doc-lines.doc-new .doc-col-details { width:92px; min-width:92px }
+.doc-lines.doc-new .doc-col-rate { width:216px; min-width:216px }
+.doc-lines.doc-new .doc-col-item { min-width:210px }
+.doc-lines.doc-new .doc-col-qty { width:88px; min-width:88px }
+.doc-lines.doc-new .doc-col-unit { width:76px; min-width:76px }
+.doc-lines.doc-new .doc-col-amt { width:120px; min-width:120px }
+.doc-lines.doc-new td { padding:8px 6px }
+.doc-lines.doc-new .doc-incl { display:inline-flex; align-items:center; gap:5px; margin:0; padding:5px 9px; flex:none; border:1px solid var(--color-border); border-radius:999px; background:#fff; font-size:11px; line-height:1; color:var(--color-primary); cursor:pointer; white-space:nowrap; transition:background .12s, border-color .12s }
+.doc-lines.doc-new .doc-incl:has(input:checked) { background:color-mix(in oklab, var(--color-primary) 10%, #fff); border-color:color-mix(in oklab, var(--color-primary) 45%, #fff) }
+.doc-lines.doc-new .doc-incl input { width:13px; height:13px; accent-color:var(--color-primary) }
+.doc-lines.doc-new .doc-incl:hover { border-color:var(--color-primary) }
+.doc-lines.doc-new .doc-incl.is-on span { font-weight:600 }
+.doc-lines.doc-new td[data-cell="rate"] { text-align:right }
+.doc-lines.doc-new th { padding:0 6px 8px }
+.doc-lines.doc-new th.text-right { text-align:right }
+.doc-lines.doc-new .doc-input { height:2.5rem; min-height:2.5rem; font-size:14px }
+/* every field of a line (item, qty, unit, rate) is one height and sits on one centre line */
+.doc-lines.doc-new > tbody > tr:not(.doc-detail) > td { vertical-align:middle }
+.doc-lines.doc-new > tbody > tr:not(.doc-detail) > td input:not([type="checkbox"]),
+.doc-lines.doc-new > tbody > tr:not(.doc-detail) > td select { box-sizing:border-box; height:2.5rem; min-height:2.5rem; font-size:14px; border-radius:var(--radius-md, .5rem); border:1px solid var(--color-border); background-color:#fff }
+.doc-lines.doc-new > tbody > tr:not(.doc-detail) > td input[readonly] { background-color:#f7f5f0; text-align:center }
+.doc-lines.doc-new .doc-rate-row { display:flex; align-items:center; justify-content:flex-end; gap:8px }
+.doc-lines.doc-new .doc-rate-wrap { flex:0 0 104px }
+.doc-lines.doc-new tr.doc-detail td { background:color-mix(in oklab, var(--color-sunken) 45%, transparent); border-top:0; padding:12px 14px }
+.doc-dlabel { margin-bottom:4px; font-size:11px; font-weight:600; letter-spacing:.03em; text-transform:uppercase; color:var(--color-muted) }
+
+.doc-lines input[data-line-field="price"],
+.doc-lines input[data-line-field="amount"],
+.doc-lines input[data-line-field="rate"] {
+  min-width:130px;
+  text-align:right;
+  font-variant-numeric:tabular-nums
+}
+
+@media (min-width: 640px) {
+  .doc-line-grid {
+    display:grid !important;
+    grid-template-columns:minmax(260px,1fr) 150px 100px 80px 140px 160px 44px !important;
+    min-width:980px
+  }
+  .doc-line-grid > * {
+    grid-column:auto !important;
+    width:auto !important;
+    min-width:0
+  }
+}
+
+.doc-lines td.doc-cell-item {
+  overflow:visible
+}
+
+.doc-lines td.doc-cell-item input {
+  white-space:nowrap;
+  text-overflow:ellipsis
+}
+
+.doc-lines .doc-input {
+  height:2rem;
+  min-height:2rem;
+  padding:0 8px;
+  font-size:13px
+}
+
+.doc-lines .doc-check {
+  min-height:2rem;
+  color:var(--color-muted);
+  justify-content:center;
+  align-items:center;
+  gap:4px;
+  font-size:11px;
+  display:flex
+}
+
+.invoice-a4-foot {
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  column-gap: 18mm;
+  row-gap: 10mm;
+  margin-top: 4mm;
+  padding-top: 2mm;
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  top: auto;
+  display: grid;
+  overflow: visible;
+}
+
+.sign-box {
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  min-height: 38mm;
+  display: flex;
+  text-align: center;
+}
+.sign-space {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 20mm;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 1;
+}
+.sign-box-label {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  order: 1;
+  margin: 0 0 20mm;
+  font-size: 9px;
+  font-weight: 600;
+  text-align: center;
+  width: 100%;
+}
+.sign-box-line {
+  border-top: var(--inv-line, 1px) solid var(--color-fg);
+  order: 2;
+  width: 100%;
+  margin: 0;
+}
+
+.sign-box-caption {
+  color: var(--color-muted);
+  padding-top: 3px;
+  font-size: 10px;
+}
+
+.sign-box-company {
+  text-align: center;
+  position: relative;
+}
+
+.sign-box-marks {
+  justify-content: flex-end;
+  align-items: flex-end;
+  min-height: 24mm;
+  display: flex;
+  position: relative;
+}
+
+.sign-stamp {
+  object-fit: contain;
+  background: transparent !important;
+  background-color: transparent !important;
+  width: auto;
+  max-width: 48mm;
+  height: 24mm;
+}
+
+.sign-autograph {
+  object-fit: contain;
+  background: transparent !important;
+  background-color: transparent !important;
+  margin-inline-start: -8mm;
+  width: auto;
+  max-width: 42mm;
+  height: 14mm;
+  margin-bottom: 1mm;
+}
+
+.invoice-a4.marks-sized .sign-stamp,
+.invoice-a4.marks-sized .sign-autograph {
+  align-self: flex-end !important;
+  margin-bottom: 0 !important;
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.invoice-preview-wrap {
+  background:var(--color-sunken);
+  border-radius:var(--radius-lg);
+  padding:12px;
+  overflow:auto
+}
+
+.invoice-preview-scale {
+  overflow:hidden;
+  width:100%;
+}
+
+.invoice-preview-pages {
+  transform-origin:top left;
+}
+
+.invoice-preview-wrap .invoice-a4 {
+  box-shadow:0 10px 28px #0c1f2e29
+}
+.invoice-a4.invoice-page + .invoice-a4.invoice-page {
+  margin-top: 18px;
+}
+.invoice-a4.invoice-page {
+  min-height: 297mm;
+  height: 297mm;
+  max-height: 297mm;
+  overflow: hidden;
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+}
+.invoice-a4.invoice-page.marks-nudged {
+  overflow: visible;
+}
+.invoice-a4.invoice-page.invoice-half {
+  height: auto;
+  max-height: none;
+  min-height: 148mm;
+  overflow: visible;
+}
+.invoice-a4.invoice-page .invoice-a4-table {
+  flex: none;
+  height: auto;
+}
+.invoice-a4.invoice-page .invoice-a4-foot {
+  margin-top: 4mm;
+  position: relative;
+  top: auto;
+  bottom: auto;
+  left: auto;
+  right: auto;
+}
+.invoice-sheet-page {
+  position: absolute;
+  top: 3mm;
+  left: var(--inv-pad-inline, 11mm);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #111;
+  z-index: 2;
+}
+.invoice-cont-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  border: var(--inv-line, 1px) solid #111;
+  border-bottom: 0;
+  padding: 4px 8px;
+  margin-bottom: 0;
+  font-size: var(--inv-fs-meta);
+  font-weight: 700;
+}
+.invoice-cont-head + .invoice-a4-table {
+  margin-top: 0;
+}
+.invoice-bottom-continued .invoice-words p {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@supports (color:color-mix(in lab, red, red)) {
+  .invoice-preview-wrap .invoice-a4 {
+    box-shadow:0 10px 28px color-mix(in oklab, var(--color-ink) 16%, transparent)
+  }
+}
+
+.layout-card {
+  border:1px solid var(--color-border);
+  background:var(--color-surface);
+  border-radius:var(--radius-md);
+  text-align:start;
+  min-height:44px;
+  color:inherit;
+  flex-direction:column;
+  align-items:stretch;
+  gap:6px;
+  padding:8px;
+  display:flex
+}
+
+.layout-card[data-active=true] {
+  border-color:var(--color-primary);
+  box-shadow:0 0 0 1px var(--color-primary)
+}
+
+.layout-mini {
+  border:1px solid var(--color-border);
+  background:#fff;
+  border-radius:4px;
+  height:36px;
+  overflow:hidden
+}
+
+.layout-mini-bar {
+  background:var(--swatch,var(--color-primary));
+  height:8px
+}
+
+.layout-mini-lines {
+  flex-direction:column;
+  gap:3px;
+  padding:5px 6px;
+  display:flex
+}
+
+.layout-mini-lines i {
+  background:#0c1f2e2e;
+  height:2px;
+  display:block
+}
+
+@supports (color:color-mix(in lab, red, red)) {
+  .layout-mini-lines i {
+    background:color-mix(in oklab, var(--color-ink) 18%, transparent)
+  }
+}
+
+/* Fix 940: small pictures of the two modern sheets */
+.layout-mini.banded .layout-mini-bar { height:5px; margin:5px 6px 0 62% }
+.layout-mini.banded .layout-mini-lines { margin-top:4px; padding-top:4px; border-top:1px solid var(--swatch,var(--color-primary)) }
+.layout-mini.formal .layout-mini-bar { height:7px; margin:6px 45% 0 6px; background:#17212b }
+.layout-mini.formal .layout-mini-lines i:first-child { width:55%; background:var(--swatch,var(--color-primary)) }
+
+.swatch-btn {
+  width:44px;
+  height:44px;
+  box-shadow:0 0 0 1px var(--color-border-strong);
+  border:2px solid #fff;
+  border-radius:999px;
+  flex-shrink:0
+}
+
+.swatch-btn[data-active=true] {
+  box-shadow:0 0 0 2px var(--color-primary)
+}
+
+@media print {
+  html,body,#app {
+    height:auto;
+    line-height:1.15;
+    overflow:visible;
+    background:#fff!important
+  }
+  .print-stage {
+    background:#fff;
+    min-height:0;
+    padding:0;
+    display:block
+  }
+  .invoice-a4 {
+    width:210mm;
+    min-height:297mm;
+    height:auto;
+    box-shadow:none;
+    padding:calc(var(--inv-pad-block) + var(--inv-top-extra)) var(--inv-pad-inline) 46mm;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+    margin:0;
+    line-height:1.15;
+    display:block;
+    position:relative
+  }
+  .invoice-a4.invoice-page:not(.invoice-half) {
+    height:297mm !important;
+    min-height:297mm !important;
+    max-height:297mm !important;
+    overflow:hidden !important;
+    page-break-after:always !important;
+    break-after:page !important;
+    page-break-inside:avoid !important
+  }
+  .invoice-a4.invoice-page:not(.invoice-half):last-child {
+    page-break-after:auto !important;
+    break-after:auto !important
+  }
+  .invoice-design-chrome {
+    display:none!important
+  }
+  .invoice-preview-wrap {
+    background:#fff;
+    border-radius:0;
+    padding:0;
+    overflow:visible
+  }
+  .invoice-a4-table tbody tr {
+    height:auto;
+    min-height:var(--inv-row-h);
+    page-break-inside:avoid
+  }
+  .invoice-totals>div {
+    padding:1.5px 8px
+  }
+}
+
+.invoice-a4 {
+  --inv-top-extra:0mm;
+  --inv-fs-company:15px;
+  --inv-fs-company-ar:14px;
+  --inv-fs-meta:11px;
+  --inv-fs-title:18px;
+  --inv-fs-title-ar:16px;
+  --inv-fs-table:12px;
+  --inv-fs-th:10px;
+  --inv-fs-bill:13px;
+  --inv-fs-words:12px;
+  --inv-fs-grand:14px;
+  --inv-row-h:18px;
+  --inv-blank-h:16px;
+  padding:calc(var(--inv-pad-block) + var(--inv-top-extra)) var(--inv-pad-inline) 46mm
+}
+
+.invoice-a4.co-vsmall {
+  --inv-fs-company:10px;
+  --inv-fs-company-ar:10px
+}
+
+.invoice-a4.co-small {
+  --inv-fs-company:12px;
+  --inv-fs-company-ar:11px
+}
+
+.invoice-a4.co-medium {
+  --inv-fs-company:14px;
+  --inv-fs-company-ar:13px
+}
+
+.invoice-a4.co-large {
+  --inv-fs-company:18px;
+  --inv-fs-company-ar:16px
+}
+
+.invoice-a4.co-xlarge {
+  --inv-fs-company:20px;
+  --inv-fs-company-ar:18px
+}
+
+.invoice-a4.size-vsmall {
+  --inv-fs-meta:7.5px;
+  --inv-fs-table:8px;
+  --inv-fs-th:7px;
+  --inv-fs-bill:9px;
+  --inv-fs-words:8px;
+  --inv-fs-grand:10px;
+  --inv-row-h:12px;
+  --inv-blank-h:10px
+}
+
+.invoice-a4.size-small {
+  --inv-fs-meta:10px;
+  --inv-fs-table:11px;
+  --inv-fs-th:9px;
+  --inv-fs-bill:12px;
+  --inv-fs-words:11px;
+  --inv-fs-grand:13px;
+  --inv-row-h:16px;
+  --inv-blank-h:14px
+}
+
+.invoice-a4.size-medium {
+  --inv-fs-meta:11px;
+  --inv-fs-table:12px;
+  --inv-fs-th:10px;
+  --inv-fs-bill:13px;
+  --inv-fs-words:12px;
+  --inv-fs-grand:14px;
+  --inv-row-h:18px;
+  --inv-blank-h:16px
+}
+
+.invoice-a4.size-large {
+  --inv-fs-meta:12px;
+  --inv-fs-table:14px;
+  --inv-fs-th:11px;
+  --inv-fs-bill:14px;
+  --inv-fs-words:13px;
+  --inv-fs-grand:16px;
+  --inv-row-h:20px;
+  --inv-blank-h:18px
+}
+
+.invoice-a4.size-xlarge {
+  --inv-fs-meta:13px;
+  --inv-fs-table:16px;
+  --inv-fs-th:12px;
+  --inv-fs-bill:16px;
+  --inv-fs-words:14px;
+  --inv-fs-grand:18px;
+  --inv-row-h:22px;
+  --inv-blank-h:20px
+}
+
+.invoice-a4.ti-vsmall {
+  --inv-fs-title:12px;
+  --inv-fs-title-ar:11px
+}
+
+.invoice-a4.ti-small {
+  --inv-fs-title:16px;
+  --inv-fs-title-ar:14px
+}
+
+.invoice-a4.ti-medium {
+  --inv-fs-title:18px;
+  --inv-fs-title-ar:16px
+}
+
+.invoice-a4.ti-large {
+  --inv-fs-title:20px;
+  --inv-fs-title-ar:17px
+}
+
+.invoice-a4.ti-xlarge {
+  --inv-fs-title:22px;
+  --inv-fs-title-ar:19px
+}
+
+.invoice-a4-table tfoot td.foot-flex-cell {
+  padding: 3px 8px 3px 6px;
+  vertical-align: middle;
+  border-top: 0;
+  border-bottom: 0;
+  overflow: hidden;
+}
+.invoice-a4-table tfoot td.foot-bank-cell {
+  vertical-align: top;
+  text-align: start;
+  padding: 5px 8px 6px;
+  font-size: var(--inv-fs-meta);
+  font-weight: 400;
+  line-height: 1.35;
+}
+.invoice-a4-table tfoot td.foot-lead-cell {
+  padding: 0;
+  font-size: 0;
+  line-height: 0;
+}
+.invoice-a4-table tfoot tr:first-child td {
+  border-top: var(--inv-line, 1px) solid var(--color-ink);
+}
+.invoice-a4-table tfoot {
+  background: transparent;
+}
+
+.invoice-a4-table tfoot .foot-label {
+  text-align:right;
+  white-space:nowrap;
+  vertical-align:middle;
+  padding-inline-end:10px;
+  font-weight:600
+}
+
+.invoice-a4-table tfoot .foot-amt {
+  text-align:end;
+  vertical-align:middle;
+  padding-inline-end:8px
+}
+
+.invoice-a4-table tfoot .invoice-foot-grand td.foot-flex-cell {
+  font-weight:700;
+  font-size:var(--inv-fs-grand);
+  border-top:var(--inv-line, 1px) solid #111
+}
+
+.invoice-doc-title {
+  text-align:center;
+  margin-bottom:4px;
+  position:relative
+}
+
+.invoice-page-no {
+  position:absolute;
+  top:4px;
+  right:8px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.04em;
+  color:#111
+}
+
+.invoice-a4-table tfoot tr.invoice-continued td {
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  font-weight:700
+}
+
+@media print {
+  .invoice-preview-wrap .invoice-a4.invoice-page + .invoice-a4.invoice-page {
+    margin-top: 0
+  }
+  .invoice-a4.invoice-page:not(.invoice-half) {
+    display: block !important;
+    position: relative !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    overflow: hidden !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  .invoice-a4.invoice-page:not(.invoice-half):last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  .invoice-a4.invoice-page .invoice-a4-table {
+    flex: none !important;
+    height: auto !important
+  }
+  .invoice-a4.invoice-page .invoice-a4-foot {
+    position: relative !important;
+    margin-top: 4mm !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important
+  }
+}
+
+.invoice-doc-title .invoice-title-en,.invoice-doc-title .invoice-title-ar,.invoice-a4 .invoice-title-en,.invoice-a4 .invoice-title-ar {
+  color:#111!important
+}
+
+.invoice-copy-mark {
+  letter-spacing:.12em;
+  color:#111;
+  font-size:10px;
+  font-weight:700;
+  position:absolute;
+  top:6mm;
+  right:11mm
+}
+
+.invoice-a4-table th,.invoice-a4-table td {
+  border-inline:var(--inv-line, 1px) solid #0c1f2e47
+}
+
+@supports (color:color-mix(in lab, red, red)) {
+  .invoice-a4-table th,.invoice-a4-table td {
+    border-inline:var(--inv-line, 1px) solid color-mix(in oklab, var(--color-ink) 28%, transparent)
+  }
+}
+
+.invoice-a4-table th,.invoice-a4-table td {
+  border-top:0;
+  border-bottom:0;
+  padding:3px 6px
+}
+
+.invoice-a4-table th {
+  border-bottom:var(--inv-line, 1px) solid var(--color-ink)
+}
+
+.invoice-a4-table tbody tr.invoice-a4-blank td {
+  height:var(--inv-blank-h);
+  border-top:0;
+  border-bottom:0
+}
+
+.invoice-a4-table tbody tr:last-child td {
+  border-bottom:var(--inv-line, 1px) solid var(--color-ink)
+}
+
+.invoice-a4.expand-table .invoice-a4-table {
+  flex:none
+}
+
+.invoice-a4.expand-table .invoice-a4-table tbody tr:not(.invoice-a4-fill),
+.invoice-a4.expand-table .invoice-a4-table tbody tr.invoice-a4-blank:not(.invoice-a4-fill) td {
+  height:auto;
+  min-height:0
+}
+
+.invoice-a4.expand-table .invoice-a4-table tbody tr.invoice-a4-fill,
+.invoice-a4.expand-table .invoice-a4-table tbody tr.invoice-a4-fill td {
+  height: var(--inv-fill-h, 0mm);
+  min-height: var(--inv-fill-h, 0mm);
+}
+
+.invoice-a4.invoice-half {
+  min-height:148mm;
+  padding-bottom:36mm
+}
+
+.invoice-a4-table tbody td {
+  vertical-align:top;
+  text-align:left;
+  height:auto
+}
+.invoice-a4-table tbody td.num {
+  text-align:right
+}
+
+.inv-money {
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  justify-content:flex-end;
+  align-items:center;
+  gap:.35em;
+  width:auto;
+  max-width:100%;
+  display:inline-flex;
+  vertical-align:middle
+}
+
+.money-mark,
+.inv-dh {
+  object-fit:contain;
+  object-position:center;
+  flex-shrink:0;
+  width:auto;
+  height:calc(.9em * var(--mark-scale, 1));
+  max-width:none;
+  display:block
+}
+
+.inv-dh-text {
+  flex-shrink:0;
+  font-size:1em;
+  line-height:1;
+  white-space:nowrap
+}
+
+.inv-amt {
+  text-align:left;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:0;
+  width:auto;
+  min-width:0
+}
+
+.invoice-a4-table th.th-vat {
+  text-transform:none;
+  letter-spacing:.02em;
+  white-space:normal;
+  padding-inline:3px;
+  line-height:1.15
+}
+
+.inv-vat-head {
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:1px;
+  line-height:1.15;
+  display:flex
+}
+
+.inv-vat-rate {
+  letter-spacing:.04em;
+  font-weight:700
+}
+
+.invoice-totals dd {
+  text-align:end
+}
+
+.invoice-extra-boxes {
+  border:var(--inv-line, 1px) solid #0c1f2e;
+  font-size:var(--inv-fs-meta);
+  grid-template-columns:1fr 1fr;
+  margin-top:0;
+  display:grid
+}
+
+.invoice-extra-boxes.single {
+  grid-template-columns:1fr
+}
+
+.invoice-extra-boxes>.invoice-extra-box {
+  min-height:0;
+  padding:5px 8px 6px
+}
+
+.invoice-extra-boxes.single .invoice-extra-body {
+  min-height:2.4em
+}
+
+.invoice-extra-boxes>.invoice-extra-box+.invoice-extra-box {
+  border-inline-start:var(--inv-line, 1px) solid #0c1f2e
+}
+
+.invoice-extra-body {
+  white-space:pre-wrap;
+  min-height:0;
+  line-height:1.35;
+  font-family:var(--font-sans);
+  margin:2px 0 0
+}
+
+.invoice-bank-lines {
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+  margin-top:2px
+}
+
+.invoice-bank-line {
+  display:grid;
+  grid-template-columns:7.4em minmax(0, 1fr);
+  column-gap:6px;
+  align-items:start;
+  line-height:1.3
+}
+
+.invoice-bank-label {
+  font-weight:700
+}
+
+.invoice-bank-value,
+.invoice-bank-free {
+  min-width:0;
+  overflow-wrap:anywhere;
+  word-break:break-word
+}
+
+.invoice-bank-free {
+  white-space:pre-wrap
+}
+
+.invoice-a4.layout-tally .invoice-bottom,
+.invoice-a4.layout-tally2 .invoice-bottom,
+.invoice-a4.layout-boxed .invoice-bottom,
+.invoice-a4.layout-arabic .invoice-bottom,
+.invoice-a4.layout-uae .invoice-bottom,
+.invoice-a4.layout-tally .invoice-extra-boxes,
+.invoice-a4.layout-tally2 .invoice-extra-boxes,
+.invoice-a4.layout-boxed .invoice-extra-boxes,
+.invoice-a4.layout-arabic .invoice-extra-boxes,
+.invoice-a4.layout-uae .invoice-extra-boxes {
+  border:var(--inv-line, 1px) solid #111;
+  box-shadow:none;
+  outline:none
+}
+
+.invoice-a4.layout-tally .invoice-bottom + .invoice-extra-boxes,
+.invoice-a4.layout-tally2 .invoice-bottom + .invoice-extra-boxes,
+.invoice-a4.layout-boxed .invoice-bottom + .invoice-extra-boxes,
+.invoice-a4.layout-arabic .invoice-bottom + .invoice-extra-boxes,
+.invoice-a4.layout-uae .invoice-bottom + .invoice-extra-boxes {
+  border-top:0;
+  margin-top:0
+}
+
+.check-row {
+  align-items:center;
+  gap:10px;
+  min-height:44px;
+  font-size:14px;
+  display:flex
+}
+
+.check-row input[type=checkbox] {
+  flex-shrink:0;
+  width:18px;
+  height:18px
+}
+
+.check-row .grow-field {
+  flex:1;
+  min-width:0
+}
+
+.invoice-print-source {
+  display:none
+}
+
+.invoice-a4.layout-tally .invoice-head,.invoice-a4.layout-tally2 .invoice-head,.invoice-a4.layout-uae .invoice-head,.invoice-a4.layout-boxed .invoice-head,.invoice-a4.layout-arabic .invoice-head {
+  border:var(--inv-line, 1px) solid #111;
+  align-items:center;
+  padding:6px 8px
+}
+
+.invoice-a4.layout-tally .invoice-doc-title,.invoice-a4.layout-tally2 .invoice-doc-title,.invoice-a4.layout-uae .invoice-doc-title,.invoice-a4.layout-boxed .invoice-doc-title,.invoice-a4.layout-arabic .invoice-doc-title {
+  border:var(--inv-line, 1px) solid #111;
+  border-bottom:0;
+  margin-bottom:0;
+  padding:5px 8px 4px
+}
+
+.invoice-a4.layout-tally .invoice-logo,.invoice-a4.layout-uae .invoice-logo,.invoice-a4.layout-boxed .invoice-logo,.invoice-a4.layout-arabic .invoice-logo {
+  width:20mm;
+  height:20mm
+}
+
+.invoice-a4.layout-tally .invoice-company,.invoice-a4.layout-uae .invoice-company,.invoice-a4.layout-boxed .invoice-company,.invoice-a4.layout-arabic .invoice-company {
+  font-size:calc(var(--inv-fs-company) + 1px);
+  text-transform:uppercase
+}
+
+.invoice-a4.layout-boxed .invoice-a4-table th {
+  color:#fff;
+  background:#111
+}
+
+.inv-ltr {
+  white-space:nowrap;
+  direction:ltr;
+  unicode-bidi:isolate
+}
+
+.report-print-source {
+  display:none
+}
+.report-print-source .sjmr-fin,
+.report-print-source .sjmr-fin * {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.report-print-source .sjmr-fin th {
+  text-transform: none;
+  letter-spacing: 0;
+  background: #f4f7f7;
+  font-size: 8.5pt;
+}
+.report-print-source .sjmr-fin td {
+  border-bottom: 0.4pt solid #e6ebf0;
+}
+.report-print-source .sjmr-fin td.num,
+.report-print-source .sjmr-fin th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.report-print-source .sjmr-stmt,
+.report-print-source .sjmr-stmt * {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.report-print-source .sjmr-stmt h1 {
+  font-size: 16pt;
+  font-weight: 650;
+  text-transform: none;
+}
+.report-print-source .sjmr-stmt th {
+  text-transform: none;
+  background: #f4f6f8;
+  font-size: 8.5pt;
+}
+
+@media print {
+  .invoice-print-source {
+    display:block!important
+  }
+  .invoice-print-source .invoice-a4 {
+    transform:none!important
+  }
+  .report-print-source {
+    display:block!important
+  }
+  .no-print,.invoice-design-chrome,.invoice-preview-wrap {
+    display:none!important
+  }
+  html,body,#app {
+    height:auto;
+    overflow:visible;
+    background:#fff!important
+  }
+  body * {
+    visibility:hidden
+  }
+  .invoice-print-source,.invoice-print-source *,.print-stage,.print-stage .invoice-a4,.print-stage .invoice-a4 *,.invoice-a4,.invoice-a4 *,.report-print-source,.report-print-source * {
+    visibility:visible
+  }
+  .print-stage .no-print,.print-stage .no-print *,.no-print,.no-print * {
+    visibility:hidden!important;
+    display:none!important
+  }
+  .invoice-print-source,.print-stage,.report-print-source {
+    color:#14202b;
+    background:#fff;
+    width:210mm;
+    position:absolute;
+    top:0;
+    left:0
+  }
+  .report-print-source {
+    padding:8mm 10mm;
+    font-size:12px
+  }
+  .report-print-source table {
+    border-collapse:collapse;
+    width:100%
+  }
+  .report-print-source th,.report-print-source td {
+    padding:4px 6px
+  }
+  .report-print-source th {
+    text-align:left;
+    text-transform:uppercase;
+    border-bottom:1.5px solid #14202b;
+    font-size:10px
+  }
+  .report-print-source td {
+    border-bottom:1px solid #ddd6c8
+  }
+  .report-print-source .num {
+    text-align:right;
+    font-variant-numeric:tabular-nums
+  }
+  .report-print-source .totals td {
+    border-top:1.5px solid #14202b;
+    border-bottom:0;
+    font-weight:700
+  }
+  .report-print-source .report-title {
+    text-align:center;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    font-size:16px
+  }
+  .report-print-source .kpis {
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+    margin-bottom:12px;
+    display:grid
+  }
+  .report-print-source .kpi {
+    border:1px solid #c9c2b3;
+    padding:8px
+  }
+  .invoice-a4 {
+    padding:calc(var(--inv-pad-block) + var(--inv-top-extra)) var(--inv-pad-inline) var(--inv-pad-block);
+    font-family:Arial,Segoe UI,sans-serif;
+    box-shadow:none!important
+  }
+  .invoice-a4 .invoice-ar {
+    font-family:Tahoma,Segoe UI,sans-serif
+  }
+  img {
+    max-width:100%;
+    box-shadow:none!important;
+    filter:none!important
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity:.5
+  }
+}
+
+@property --tw-translate-x {
+  syntax:"*";
+  inherits:false;
+  initial-value:0
+}
+
+@property --tw-translate-y {
+  syntax:"*";
+  inherits:false;
+  initial-value:0
+}
+
+@property --tw-translate-z {
+  syntax:"*";
+  inherits:false;
+  initial-value:0
+}
+
+@property --tw-scale-x {
+  syntax:"*";
+  inherits:false;
+  initial-value:1
+}
+
+@property --tw-scale-y {
+  syntax:"*";
+  inherits:false;
+  initial-value:1
+}
+
+@property --tw-scale-z {
+  syntax:"*";
+  inherits:false;
+  initial-value:1
+}
+
+@property --tw-rotate-x {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-rotate-y {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-rotate-z {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-skew-x {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-skew-y {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-pan-x {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-pan-y {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-pinch-zoom {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-space-y-reverse {
+  syntax:"*";
+  inherits:false;
+  initial-value:0
+}
+
+@property --tw-space-x-reverse {
+  syntax:"*";
+  inherits:false;
+  initial-value:0
+}
+
+@property --tw-divide-x-reverse {
+  syntax:"*";
+  inherits:false;
+  initial-value:0
+}
+
+@property --tw-border-style {
+  syntax:"*";
+  inherits:false;
+  initial-value:solid
+}
+
+@property --tw-divide-y-reverse {
+  syntax:"*";
+  inherits:false;
+  initial-value:0
+}
+
+@property --tw-leading {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-font-weight {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-tracking {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-ordinal {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-slashed-zero {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-numeric-figure {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-numeric-spacing {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-numeric-fraction {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-shadow {
+  syntax:"*";
+  inherits:false;
+  initial-value:0 0 #0000
+}
+
+@property --tw-shadow-color {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-shadow-alpha {
+  syntax:"<percentage>";
+  inherits:false;
+  initial-value:100%
+}
+
+@property --tw-inset-shadow {
+  syntax:"*";
+  inherits:false;
+  initial-value:0 0 #0000
+}
+
+@property --tw-inset-shadow-color {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-inset-shadow-alpha {
+  syntax:"<percentage>";
+  inherits:false;
+  initial-value:100%
+}
+
+@property --tw-ring-color {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-ring-shadow {
+  syntax:"*";
+  inherits:false;
+  initial-value:0 0 #0000
+}
+
+@property --tw-inset-ring-color {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-inset-ring-shadow {
+  syntax:"*";
+  inherits:false;
+  initial-value:0 0 #0000
+}
+
+@property --tw-ring-inset {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-ring-offset-width {
+  syntax:"<length>";
+  inherits:false;
+  initial-value:0
+}
+
+@property --tw-ring-offset-color {
+  syntax:"*";
+  inherits:false;
+  initial-value:#fff
+}
+
+@property --tw-ring-offset-shadow {
+  syntax:"*";
+  inherits:false;
+  initial-value:0 0 #0000
+}
+
+@property --tw-outline-style {
+  syntax:"*";
+  inherits:false;
+  initial-value:solid
+}
+
+@property --tw-blur {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-brightness {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-contrast {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-grayscale {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-hue-rotate {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-invert {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-opacity {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-saturate {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-sepia {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-drop-shadow {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-drop-shadow-color {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-drop-shadow-alpha {
+  syntax:"<percentage>";
+  inherits:false;
+  initial-value:100%
+}
+
+@property --tw-drop-shadow-size {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-backdrop-blur {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-backdrop-brightness {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-backdrop-contrast {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-backdrop-grayscale {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-backdrop-hue-rotate {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-backdrop-invert {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-backdrop-opacity {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-backdrop-saturate {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-backdrop-sepia {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-duration {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-ease {
+  syntax:"*";
+  inherits:false
+}
+
+@property --tw-content {
+  syntax:"*";
+  inherits:false;
+  initial-value:""
+}
+
+.invoice-a4-table thead tr.invoice-letterhead-row td,
+.invoice-a4-table thead td.invoice-letterhead-cell {
+  border: 0 !important;
+  background: transparent;
+  padding: 0 0 6px;
+  text-align: start;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  vertical-align: top;
+}
+.invoice-a4-table thead .invoice-letterhead-cell .invoice-head {
+  margin-bottom: 4px;
+}
+.invoice-meta-repeat {
+  margin-bottom: 4px;
+}
+.invoice-a4-table tfoot tr.invoice-end-row td.invoice-end-cell {
+  border: 0 !important;
+  background: transparent;
+  padding: 0;
+  text-align: start;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  vertical-align: top;
+}
+@media print {
+  .invoice-a4-table tfoot {
+    display: table-row-group;
+  }
+  .invoice-a4-table thead {
+    display: table-header-group;
+  }
+  .invoice-a4-table tfoot tr.invoice-end-row td.invoice-end-cell {
+    border: 0 !important;
+    background: transparent !important;
+    color: inherit;
+    padding: 0 !important;
+    text-align: start !important;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+    vertical-align: top;
+  }
+}
+
+/* Each JS-split invoice page is one A4 sheet. Totals never stretch.
+   Signatures sit at the bottom of THAT page via absolute positioning. */
+@media print {
+  .invoice-a4 {
+    display: block !important;
+    position: relative !important;
+    height: auto !important;
+    min-height: 297mm !important;
+    flex: none !important;
+  }
+  .invoice-a4.invoice-page:not(.invoice-half) {
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    overflow: hidden !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    padding-bottom: 46mm !important;
+  }
+  .invoice-a4.invoice-page:not(.invoice-half):last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  .invoice-a4.invoice-half {
+    min-height: 138mm !important;
+    max-height: none !important;
+    height: auto !important;
+    padding-bottom: 32mm !important;
+    overflow: visible !important;
+  }
+  .invoice-a4-table,
+  .invoice-a4.invoice-page .invoice-a4-table {
+    display: table !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    flex: none !important;
+    page-break-inside: avoid;
+  }
+  .invoice-a4-table thead {
+    display: table-header-group !important;
+  }
+  .invoice-a4-table tfoot {
+    display: table-row-group !important;
+  }
+  .invoice-a4-table tbody tr {
+    height: auto !important;
+    min-height: var(--inv-row-h) !important;
+  }
+  .invoice-a4-table tbody td {
+    vertical-align: top !important;
+    height: auto !important;
+  }
+  .invoice-a4-table tbody td.num {
+    text-align: right !important;
+  }
+  .invoice-a4-table tfoot tr,
+  .invoice-a4-table tfoot td {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+    vertical-align: middle !important;
+  }
+  .invoice-a4-foot {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    top: auto !important;
+    margin-top: 4mm !important;
+  }
+}
+
+.invoice-a4-grow {
+  width: 100%;
+}
+.invoice-a4-table tbody td {
+  line-height: 1.5;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+.invoice-a4-table tbody td.desc {
+  line-height: 1.5;
+}
+.invoice-a4-table tfoot td {
+  line-height: 1.5;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  vertical-align: middle;
+}
+.invoice-a4-table tfoot td.foot-flex-cell {
+  padding-top: 3px;
+  padding-bottom: 3px;
+  overflow: hidden;
+}
+.invoice-a4-table tfoot .invoice-foot-grand td {
+  line-height: 1.5;
+}
+
+/* Expand uses a real millimetre fill-row (not vh, %, or flex). Screen, print and PDF share this. */
+.invoice-a4.expand-table:not(.invoice-half) {
+  display: block;
+  height: 297mm;
+  min-height: 297mm;
+  max-height: 297mm;
+  overflow: hidden;
+  padding-bottom: 8mm;
+  box-sizing: border-box;
+}
+.invoice-a4.expand-table .invoice-a4-grow {
+  display: block;
+  width: 100%;
+}
+.invoice-a4.expand-table .invoice-a4-table {
+  display: table;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+}
+.invoice-a4.expand-table .invoice-a4-table tbody tr.invoice-a4-fill {
+  height: var(--inv-fill-h, 0mm);
+}
+.invoice-a4.expand-table .invoice-a4-table tbody tr.invoice-a4-fill td {
+  height: var(--inv-fill-h, 0mm);
+  min-height: var(--inv-fill-h, 0mm);
+  vertical-align: top;
+  padding: 0;
+  line-height: 0;
+  font-size: 0;
+  border-top: 0;
+  border-bottom: 0;
+}
+.invoice-table-fill {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  font-size: 0;
+}
+.invoice-a4.expand-table .invoice-bottom,
+.invoice-a4.expand-table .invoice-extra-boxes {
+  margin-top: 0;
+}
+.invoice-a4.expand-table .invoice-a4-foot {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  top: auto;
+  margin-top: 4mm;
+}
+.invoice-a4.expand-table .invoice-a4-table tfoot,
+.invoice-a4.expand-table .invoice-a4-table tfoot tr,
+.invoice-a4.expand-table .invoice-a4-table tfoot td {
+  height: auto;
+  min-height: 0;
+}
+
+@media print {
+  .invoice-a4.expand-table:not(.invoice-half) {
+    display: block !important;
+    position: relative !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    overflow: hidden !important;
+    padding-bottom: 8mm !important;
+    box-sizing: border-box !important;
+  }
+  .invoice-a4.expand-table .invoice-a4-grow {
+    display: block !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    flex: none !important;
+  }
+  .invoice-a4.expand-table .invoice-a4-table {
+    display: table !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    flex: none !important;
+  }
+  .invoice-a4.expand-table .invoice-a4-table tbody tr.invoice-a4-fill,
+  .invoice-a4.expand-table .invoice-a4-table tbody tr.invoice-a4-fill td {
+    height: var(--inv-fill-h, 0mm) !important;
+    min-height: var(--inv-fill-h, 0mm) !important;
+    max-height: none !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    line-height: 0 !important;
+  }
+  .invoice-a4.expand-table .invoice-a4-table tbody tr:not(.invoice-a4-fill) {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  .invoice-a4.expand-table .invoice-a4-table tfoot,
+  .invoice-a4.expand-table .invoice-a4-table tfoot tr,
+  .invoice-a4.expand-table .invoice-a4-table tfoot td {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+  .invoice-a4.expand-table .invoice-a4-foot {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    top: auto !important;
+    margin-top: 4mm !important;
+  }
+  .invoice-a4-table tbody td {
+    line-height: 1.5 !important;
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+  }
+  .invoice-a4.expand-table .invoice-a4-table tbody tr.invoice-a4-fill td {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+}
+
+/* Totals live in tfoot so the table's outer border wraps items + fill + totals.
+   Amounts stay glued to the cell's right edge; extra digits grow left into the label. */
+.inv-totals-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  font-size: var(--inv-fs-grand);
+  line-height: 1.45;
+  flex-wrap: nowrap;
+}
+.inv-totals-label {
+  flex: 1 1 0%;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  text-align: start;
+}
+.inv-totals-money {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-width: 0;
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.invoice-a4-table tfoot td.foot-flex-cell {
+  overflow: hidden;
+}
+.invoice-a4-table tfoot .inv-totals-row {
+  justify-content: flex-end;
+  gap: 8px;
+}
+.invoice-a4-table tfoot .inv-totals-label {
+  text-align: start;
+}
+.invoice-a4-table tfoot .inv-money {
+  width: auto;
+  max-width: 100%;
+}
+.invoice-a4-table tfoot .inv-amt {
+  width: auto;
+  min-width: 0;
+}
+.invoice-a4-table tbody tr {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.print-preview-chrome {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+.print-preview-board {
+  background: #d8d2c4;
+  padding: 20px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.print-preview-board .invoice-a4.invoice-page + .invoice-a4.invoice-page {
+  margin-top: 0;
+}
+
+.cheque-leaf {
+  box-sizing: border-box;
+  overflow: visible;
+}
+.cheque-print-board {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  overflow: auto;
+}
+.cheque-preview-fit {
+  width: 100%;
+  max-width: 100%;
+  overflow: auto;
+}
+.cheque-printer-sheet {
+  box-sizing: border-box;
+  overflow: visible;
+}
+.cheque-crossing-diag {
+  overflow: visible !important;
+  pointer-events: none;
+  color: #0c1f2e;
+}
+.cheque-crossing-diag-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  transform: rotate(-40deg);
+  transform-origin: left center;
+  border-top: 1.4px solid #0c1f2e;
+  border-bottom: 1.4px solid #0c1f2e;
+  padding: 0.12em 0.4em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  line-height: 1.15;
+  text-align: center;
+  color: #0c1f2e;
+}
+.cheque-crossing-text {
+  display: block;
+  color: #0c1f2e;
+  font-size: inherit;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: visible;
+}
+.cheque-crossing-diag-inner > div {
+  display: block;
+  white-space: nowrap;
+  overflow: visible;
+}
+.cheque-crossing-blank {
+  display: block;
+  min-height: 1.15em;
+  height: 1.15em;
+  width: 100%;
+  color: transparent !important;
+  font-size: inherit;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.cheque-words {
+  letter-spacing: 0 !important;
+  word-spacing: 0 !important;
+  overflow: visible !important;
+  white-space: normal !important;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+.cheque-words-line {
+  display: block;
+  white-space: nowrap;
+  letter-spacing: 0;
+  word-spacing: 0;
+  line-height: 1.25;
+}
+.cheque-word {
+  display: inline-block;
+  margin-right: 0.33em;
+  letter-spacing: 0;
+  word-spacing: 0;
+  white-space: nowrap;
+}
+.cheque-word:last-child {
+  margin-right: 0;
+}
+
+/* Manual JV print table — scoped so invoice designs are unchanged. */
+.jv-print {
+  box-sizing: border-box;
+  width: 210mm;
+  min-height: 297mm;
+  padding: 8mm 11mm;
+}
+.jv-print .jv-letterhead {
+  border-bottom: 2px solid #0c1f2e;
+  padding-bottom: 8px;
+}
+.jv-print .jv-cont-head {
+  border-bottom: 1px solid #0c1f2e;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+.jv-print .jv-print-table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 10pt;
+}
+.jv-print .jv-print-table col.jv-acc { width: 16%; }
+.jv-print .jv-print-table col.jv-part { width: 27%; }
+.jv-print .jv-print-table col.jv-nar { width: 27%; }
+.jv-print .jv-print-table col.jv-dr,
+.jv-print .jv-print-table col.jv-cr { width: 15%; }
+.jv-print .jv-print-table th,
+.jv-print .jv-print-table td {
+  border: 1px solid #0c1f2e;
+  padding: 4px 6px;
+  vertical-align: top;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+.jv-print .jv-print-table th {
+  background: #0c1f2e;
+  color: #fff;
+  font-weight: 600;
+  text-align: left;
+}
+.jv-print .jv-print-table th.jv-dr,
+.jv-print .jv-print-table th.jv-cr,
+.jv-print .jv-print-table td.jv-dr,
+.jv-print .jv-print-table td.jv-cr {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.jv-print .jv-print-table td.jv-acc {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.jv-print .jv-print-table tfoot tr.jv-total td {
+  font-weight: 700;
+  border-color: #0c1f2e;
+}
+.jv-print .jv-print-table tfoot tr.jv-continued td {
+  font-style: italic;
+  color: #4b5c6b;
+  text-align: center;
+}
+
+/* PRINT ENGINE CONTRACT — last rules win. Physical mm only. */
+@media print {
+  .print-preview-chrome { display: none !important; }
+  .print-preview-board {
+    display: block !important;
+    background: #fff !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+  .invoice-a4.invoice-page + .invoice-a4.invoice-page {
+    margin-top: 0 !important;
+  }
+  .invoice-a4 {
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  .invoice-a4.marks-nudged {
+    overflow: visible !important;
+  }
+  .invoice-a4.invoice-page:not(.invoice-half) {
+    box-sizing: border-box !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    padding: calc(8mm + var(--inv-top-extra, 0mm)) 11mm 8mm !important;
+    overflow: hidden !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  .invoice-a4.invoice-page.marks-nudged:not(.invoice-half) {
+    overflow: visible !important;
+  }
+  .invoice-a4.invoice-page:not(.invoice-half):last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  .invoice-a4-table {
+    page-break-inside: auto !important;
+    break-inside: auto !important;
+    height: auto !important;
+  }
+  .invoice-a4 {
+    background: #fff !important;
+  }
+  .invoice-a4 *:not(th) {
+    background-color: transparent !important;
+  }
+  .invoice-a4-table thead th,
+  .invoice-a4-table th {
+    background: var(--inv-th-color, var(--inv-accent)) !important;
+    background-color: var(--inv-th-color, var(--inv-accent)) !important;
+  }
+  .invoice-a4.layout-boxed .invoice-a4-table th {
+    background: #111 !important;
+    background-color: #111 !important;
+  }
+  .invoice-a4-table thead { display: table-header-group !important; }
+  .invoice-a4-table tfoot { display: table-row-group !important; }
+  .jv-print .jv-print-table thead { display: table-header-group !important; }
+  .jv-print .jv-print-table th {
+    background: #0c1f2e !important;
+    background-color: #0c1f2e !important;
+    color: #fff !important;
+  }
+  .jv-print .jv-print-table td.jv-part,
+  .jv-print .jv-print-table td.jv-nar {
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+  }
+  .invoice-a4-table tfoot td.foot-flex-cell {
+    padding-top: 3px !important;
+    padding-bottom: 3px !important;
+  }
+  .invoice-a4-table tfoot td.foot-bank-cell {
+    vertical-align: top !important;
+    font-weight: 400 !important;
+  }
+  .invoice-a4-table tfoot tr:first-child td {
+    border-top: var(--inv-line, 1px) solid var(--color-ink) !important;
+  }
+  .invoice-a4-table tfoot .inv-totals-row {
+    justify-content: flex-end !important;
+  }
+  .invoice-a4-table tfoot .inv-money {
+    width: auto !important;
+  }
+  .invoice-a4-table tfoot .inv-amt {
+    width: auto !important;
+    min-width: 0 !important;
+  }
+  .invoice-a4-table tbody tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    height: auto !important;
+  }
+  .invoice-a4-table tbody tr.invoice-a4-fill,
+  .invoice-a4-table tbody tr.invoice-a4-fill td {
+    height: var(--inv-fill-h, 0mm) !important;
+    min-height: var(--inv-fill-h, 0mm) !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    line-height: 0 !important;
+  }
+  .invoice-a4-foot {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    top: auto !important;
+    margin-top: 4mm !important;
+  }
+  .invoice-a4-table tbody tr.invoice-a4-blank td {
+    padding: 0 6px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    line-height: 0 !important;
+    font-size: 1px !important;
+    vertical-align: top !important;
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+  }
+  .inv-blank-spacer {
+    display: block !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    line-height: 0 !important;
+    font-size: 1px !important;
+  }
+  .invoice-bottom,
+  .invoice-extra-boxes {
+    border: var(--inv-line, 1px) solid #0c1f2e !important;
+    box-shadow: inset 0 0 0 1px #0c1f2e !important;
+  }
+  .invoice-a4.layout-tally .invoice-bottom,
+  .invoice-a4.layout-tally2 .invoice-bottom,
+  .invoice-a4.layout-boxed .invoice-bottom,
+  .invoice-a4.layout-arabic .invoice-bottom,
+  .invoice-a4.layout-uae .invoice-bottom,
+  .invoice-a4.layout-tally .invoice-extra-boxes,
+  .invoice-a4.layout-tally2 .invoice-extra-boxes,
+  .invoice-a4.layout-boxed .invoice-extra-boxes,
+  .invoice-a4.layout-arabic .invoice-extra-boxes,
+  .invoice-a4.layout-uae .invoice-extra-boxes {
+    border: var(--inv-line, 1px) solid #111 !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  .invoice-a4.layout-tally .invoice-bottom + .invoice-extra-boxes,
+  .invoice-a4.layout-tally2 .invoice-bottom + .invoice-extra-boxes,
+  .invoice-a4.layout-boxed .invoice-bottom + .invoice-extra-boxes,
+  .invoice-a4.layout-arabic .invoice-bottom + .invoice-extra-boxes,
+  .invoice-a4.layout-uae .invoice-bottom + .invoice-extra-boxes {
+    border-top: 0 !important;
+  }
+  .invoice-a4-table tfoot .inv-money {
+    gap: 0.5em !important;
+  }
+  .invoice-a4-table tfoot td.foot-bank-cell {
+    overflow: visible !important;
+    white-space: normal !important;
+  }
+}
+
+.invoice-a4-table tbody tr.invoice-a4-blank td {
+  padding: 0 6px;
+  height: auto;
+  min-height: 0;
+  line-height: 0;
+  font-size: 1px;
+  vertical-align: top;
+  border-top: 0;
+  border-bottom: 0;
+}
+.inv-blank-spacer {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  font-size: 1px;
+}
+
+.print-preview-host {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  background: #d9d2c5;
+  overflow: auto;
+}
+.print-preview-chrome {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--color-surface);
+  color: var(--color-fg);
+  border-bottom: 1px solid var(--color-border-strong);
+}
+.print-preview-board {
+  padding: 20px 12px 48px;
+}
+.print-preview-board .invoice-a4 {
+  margin: 0 auto 16px;
+}
+
+body.print-preview-open .no-print-when-preview {
+  visibility: hidden !important;
+}
+body.print-preview-open .print-preview-modal,
+body.print-preview-open .print-preview-modal * {
+  visibility: visible !important;
+}
+@media print {
+  iframe[aria-hidden="true"] { display: none !important; }
+  body.sjmr-print-overlay > *:not(.print-preview-host),
+  body.print-preview-open > *:not(.print-preview-modal):not(.print-preview-host) {
+    display: none !important;
+  }
+  body.sjmr-print-overlay .print-preview-host,
+  body.print-preview-open .print-preview-modal,
+  body.print-preview-open .print-preview-host {
+    position: static !important;
+    inset: auto !important;
+    background: #fff !important;
+    padding: 0 !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+  body.sjmr-print-overlay .print-preview-chrome,
+  body.print-preview-open .print-preview-toolbar,
+  body.print-preview-open .print-preview-chrome {
+    display: none !important;
+  }
+  body.sjmr-cheque-print .cheque-guide {
+    display: none !important;
+  }
+  body.sjmr-cheque-print .print-stage,
+  body.sjmr-cheque-print .cheque-print-board,
+  body.sjmr-cheque-print .print-preview-board {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    background: #fff !important;
+    align-items: stretch !important;
+  }
+  body.sjmr-cheque-print .cheque-preview-fit {
+    overflow: visible !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+  body.sjmr-cheque-print .cheque-leaf {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+  body.sjmr-cheque-print .cheque-printer-sheet {
+    background: transparent !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+  body.sjmr-cheque-print .cheque-crossing-diag,
+  body.sjmr-cheque-print .cheque-crossing-diag-inner,
+  body.sjmr-cheque-print .cheque-crossing-text {
+    overflow: visible !important;
+    color: #0c1f2e !important;
+    visibility: visible !important;
+  }
+  body.sjmr-cheque-print .cheque-crossing-diag-inner {
+    width: 100%;
+    transform: rotate(-40deg);
+    transform-origin: left center;
+    border-top: 1.4px solid #0c1f2e;
+    border-bottom: 1.4px solid #0c1f2e;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body.sjmr-cheque-print .cheque-crossing-blank {
+    color: transparent !important;
+    height: 1.15em;
+    min-height: 1.15em;
+    font-size: inherit;
+    line-height: 1.15;
+  }
+  body.sjmr-cheque-print .cheque-words,
+  body.sjmr-cheque-print .cheque-words-line,
+  body.sjmr-cheque-print .cheque-word {
+    letter-spacing: 0 !important;
+    word-spacing: 0 !important;
+    visibility: visible !important;
+    color: #0c1f2e !important;
+  }
+  body.sjmr-cheque-print .cheque-words {
+    white-space: normal !important;
+    overflow: visible !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+  }
+  body.sjmr-cheque-print .cheque-words-line {
+    display: block !important;
+    white-space: nowrap !important;
+  }
+  body.sjmr-cheque-print .cheque-word {
+    display: inline-block !important;
+    margin-right: 0.33em !important;
+    white-space: nowrap !important;
+  }
+  body.sjmr-cheque-print .cheque-word:last-child {
+    margin-right: 0 !important;
+  }
+  .invoice-a4.invoice-page:not(.invoice-half) {
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    padding: calc(8mm + var(--inv-top-extra, 0mm)) 11mm 8mm !important;
+  }
+  .invoice-bottom,
+  .invoice-extra-boxes {
+    border: var(--inv-line, 1px) solid #0c1f2e !important;
+    box-shadow: inset 0 0 0 1px #0c1f2e !important;
+  }
+  .invoice-a4.layout-tally .invoice-bottom,
+  .invoice-a4.layout-tally2 .invoice-bottom,
+  .invoice-a4.layout-boxed .invoice-bottom,
+  .invoice-a4.layout-arabic .invoice-bottom,
+  .invoice-a4.layout-uae .invoice-bottom,
+  .invoice-a4.layout-tally .invoice-extra-boxes,
+  .invoice-a4.layout-tally2 .invoice-extra-boxes,
+  .invoice-a4.layout-boxed .invoice-extra-boxes,
+  .invoice-a4.layout-arabic .invoice-extra-boxes,
+  .invoice-a4.layout-uae .invoice-extra-boxes {
+    border: var(--inv-line, 1px) solid #111 !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  .invoice-a4.layout-tally .invoice-bottom + .invoice-extra-boxes,
+  .invoice-a4.layout-tally2 .invoice-bottom + .invoice-extra-boxes,
+  .invoice-a4.layout-boxed .invoice-bottom + .invoice-extra-boxes,
+  .invoice-a4.layout-arabic .invoice-bottom + .invoice-extra-boxes,
+  .invoice-a4.layout-uae .invoice-bottom + .invoice-extra-boxes {
+    border-top: 0 !important;
+  }
+  .invoice-a4-table tfoot .inv-money {
+    gap: 0.5em !important;
+  }
+  .invoice-a4-table tfoot td.foot-bank-cell {
+    overflow: visible !important;
+    white-space: normal !important;
+  }
+}
+
+.search-select-menu {
+  position: fixed;
+  z-index: 90;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(12, 31, 46, 0.18);
+}
+.search-select-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-fg);
+  cursor: pointer;
+}
+.search-select-option:last-child {
+  border-bottom: 0;
+}
+.search-select-option[aria-selected="true"],
+.search-select-option:hover {
+  background: var(--color-sunken);
+}
+/* Fix 465: the choice the box already holds, shown first with a mark. */
+.search-select-option.search-select-current {
+  box-shadow: inset 3px 0 0 var(--color-primary);
+}
+.search-opt-current {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+.search-opt-code {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+  line-height: 1.2;
+}
+.search-opt-name {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.search-opt-hint {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--color-muted);
+  line-height: 1.3;
+  white-space: normal;
+}
+.search-opt-meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-primary);
+}
+.search-select-empty {
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.invoice-a4.layout-tally tfoot .inv-money {
+  gap: 0.55em;
+}
+
+.invoice-a4-table .col-part { width: 10%; }
+.invoice-a4-table .col-total { width: 12%; }
+.invoice-a4.layout-tally2 .col-desc { width: 40%; }
+.invoice-a4.layout-zoho .col-desc { width: 38%; }
+.invoice-col-total td {
+  font-weight: 700;
+  border-top: var(--inv-line, 1px) solid #111;
+}
+
+/* ZOHO Theme — visual skin only. Tally VAT CSS is unchanged. */
+.invoice-a4.layout-zoho {
+  --inv-accent: #1b8a4a;
+  --inv-th-color: #1b8a4a;
+  position: relative;
+}
+.invoice-a4.layout-zoho::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 58%;
+  height: 42mm;
+  background: linear-gradient(135deg, rgba(180, 220, 245, 0.85) 0%, rgba(255,255,255,0) 70%);
+  border-bottom-left-radius: 80% 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.invoice-a4.layout-zoho .invoice-doc-title {
+  color: #1b8a4a;
+  text-align: right;
+  font-size: calc(var(--inv-fs-title) + 4px);
+  font-weight: 700;
+}
+.invoice-a4.layout-zoho .invoice-company {
+  color: #1a6b3c;
+}
+.invoice-a4.layout-zoho .invoice-a4-table {
+  border: 0;
+}
+.invoice-a4.layout-zoho .invoice-a4-table th,
+.invoice-a4.layout-zoho .invoice-a4-table td {
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  border-bottom: var(--inv-line, 1px) solid #d5dde3;
+}
+.invoice-a4.layout-zoho .invoice-a4-table th {
+  background: #1b8a4a !important;
+  color: #fff !important;
+  border-bottom: 0;
+}
+.invoice-a4.layout-zoho .invoice-a4-table tfoot td {
+  border: 0;
+}
+.invoice-a4.layout-zoho .invoice-foot-grand .inv-totals-money,
+.invoice-a4.layout-zoho .invoice-foot-grand .inv-amt {
+  color: #1d4ed8;
+  font-weight: 700;
+}
+.invoice-a4.layout-zoho .invoice-head,
+.invoice-a4.layout-zoho .invoice-doc-title,
+.invoice-a4.layout-zoho .invoice-a4-table,
+.invoice-a4.layout-zoho .invoice-bottom,
+.invoice-a4.layout-zoho .invoice-extra-boxes {
+  position: relative;
+  z-index: 1;
+}
+.invoice-a4.layout-zoho .invoice-title-en {
+  color: #1b8a4a;
+  font-size: calc(var(--inv-fs-title) + 6px);
+  font-weight: 700;
+  text-align: right;
+  text-transform: none;
+}
+.invoice-a4.layout-zoho .zoho-inv-no {
+  text-align: right;
+  font-size: 12pt;
+  font-weight: 700;
+  color: #111;
+  margin-top: 1mm;
+  border: 0;
+}
+.invoice-a4.layout-zoho .zoho-inv-no strong {
+  font-weight: 700;
+}
+.invoice-a4.layout-zoho .zoho-name-a { color: #1d4ed8; font-weight: 700; }
+.invoice-a4.layout-zoho .zoho-name-b { color: #1b8a4a; font-weight: 700; }
+.invoice-a4.layout-zoho .invoice-brand-meta,
+.invoice-a4.layout-zoho .invoice-trn { color: #5b6b7a; }
+.invoice-a4.layout-zoho .invoice-kicker { color: #1b8a4a; }
+.invoice-a4.layout-zoho .invoice-head {
+  border: 0 !important;
+  border-bottom: 0 !important;
+  padding-bottom: 2mm;
+}
+.invoice-a4.layout-zoho .invoice-meta {
+  border: 0 !important;
+  background: transparent;
+}
+.invoice-a4.layout-zoho .invoice-bill {
+  border: 0 !important;
+  border-inline-end: 0 !important;
+}
+.invoice-a4.layout-zoho .zoho-meta {
+  --zoho-meta-fs: 7pt;
+  grid-template-columns: 1fr;
+  border: 0;
+  background: transparent;
+  gap: 0;
+  padding: 2mm 0 0;
+}
+.invoice-a4.layout-zoho .zoho-meta > div,
+.invoice-a4.layout-zoho .zoho-meta > div:nth-child(odd),
+.invoice-a4.layout-zoho .zoho-meta > div:nth-last-child(-n+2),
+.invoice-a4.layout-zoho .zoho-meta > div:last-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4mm;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  border-inline-end: 0 !important;
+  box-shadow: none !important;
+  padding: 1.6mm 0;
+  background: transparent;
+}
+.invoice-a4.layout-zoho .zoho-meta dt {
+  margin: 0;
+  color: #1b8a4a;
+  font-size: var(--zoho-meta-fs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+}
+.invoice-a4.layout-zoho .zoho-meta dd {
+  margin: 0;
+  color: #111;
+  font-size: 8pt;
+  font-weight: 700;
+  text-align: right;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.invoice-a4.layout-zoho .invoice-refs dt { color: #1b8a4a; font-weight: 600; }
+.invoice-a4.layout-zoho .invoice-refs dd { text-align: right; color: #111; }
+.invoice-a4.layout-zoho .invoice-bottom,
+.invoice-a4.layout-zoho .invoice-extra-boxes {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.invoice-a4.layout-zoho .zoho-pay-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8mm;
+  align-items: flex-start;
+}
+.invoice-a4.layout-zoho .zoho-pay {
+  font-size: 8.5pt;
+  max-width: 55%;
+  line-height: 1.45;
+}
+.invoice-a4.layout-zoho .zoho-words {
+  text-align: right;
+  font-size: 8.5pt;
+  max-width: 42%;
+}
+.invoice-a4.layout-zoho .zoho-bank {
+  font-size: 8pt;
+  line-height: 1.4;
+  margin-top: 3mm;
+  color: #1e293b;
+}
+.invoice-a4.layout-zoho .zoho-legal {
+  margin-top: auto;
+  border-top: var(--inv-line, 1px) solid #94a3b8;
+  padding-top: 2mm;
+  font-size: 7.5pt;
+  color: #64748b;
+  text-align: left;
+}
+.invoice-a4.layout-zoho .inv-totals-row {
+  justify-content: flex-end;
+}
+.invoice-a4.layout-zoho .inv-totals-label {
+  margin-right: auto;
+}
+
+/* Child windows must not keep a sidebar column or its reserved margin. */
+html[data-sjmr-child="1"] .sjmr-shell > aside,
+html[data-sjmr-child="1"] .sjmr-shell > .sjmr-content > header,
+html[data-sjmr-child="1"] .sjmr-shell > nav {
+  display: none !important;
+}
+html[data-sjmr-child="1"] .sjmr-shell > .sjmr-content {
+  width: 100%;
+  max-width: 100%;
+  padding-top: 0 !important;
+}
+
+
+
+
+
+/* Fix 104: the "Continued" / "Carried forward" row of a page before the last, and the "Brought forward" row at the top of the next. */
+.invoice-a4 .invoice-a4-table tr.invoice-bf td { padding: 1.2mm 2mm; background: var(--cw-soft, #f1f3f5); font-size: calc(var(--inv-fs-table) - 1pt); border: solid #111 !important; border-left-style: none !important; border-right-style: none !important; border-top-style: none !important; }
+.invoice-a4 .invoice-a4-table tr.invoice-bf td span { float: left; font-style: italic; }
+.invoice-a4 .invoice-a4-table tr.invoice-bf td b { float: right; }
+.invoice-a4.layout-newcw .invoice-a4-table tfoot .invoice-continued td.foot-continued-box { border-style: solid !important; border-color: var(--cw-line) !important; background: var(--cw-soft) !important; padding: 1.4mm 2mm !important; }
+.invoice-a4.layout-newcw .invoice-a4-table tfoot .invoice-continued td.foot-continued-box .inv-totals-row { display: flex; justify-content: space-between; font-style: italic; }
+
+/* Zoho footer uses independent left details and compact totals after a 16 mm item gap. */
+.invoice-a4.layout-zoho .invoice-a4-table tfoot td.zoho-foot-left { vertical-align: top; padding: 0 4mm 0 0 !important; border: 0 !important; text-align: left; font-size: 8.5pt; line-height: 1.45; white-space: normal; }
+.invoice-a4.layout-zoho .zoho-band-block { padding-bottom: 1.6mm; }
+.invoice-a4.layout-zoho .zoho-band-block + .zoho-band-block { border-top: var(--inv-line, 1px) solid #d5dde3; padding-top: 1.6mm; }
+.invoice-a4.layout-zoho .zoho-band-block p { margin: 0; }
+.invoice-a4.layout-zoho .zoho-band-bank { font-size: 8pt; color: #1e293b; line-height: 1.4; }
+.invoice-a4.layout-zoho .invoice-a4-table tfoot td.zoho-foot-totals { vertical-align: top !important; padding-top: 0 !important; padding-bottom: 0 !important; border: 0 !important; }
+.invoice-a4.layout-zoho .invoice-a4-table tfoot tr.zoho-footer-gap td { padding: 0 !important; border: 0 !important; font-size: 0; line-height: 0; }
+.invoice-a4.layout-zoho .zoho-footer-gap div { height: 16mm; }
+.invoice-a4.layout-zoho .zoho-foot-totals .inv-totals-row { line-height: 1.2; padding: 0.4mm 0; }
+.invoice-a4.layout-zoho .zoho-foot-totals .inv-totals-label { white-space: normal; overflow: visible; text-overflow: clip; font-weight: 400; }
+.invoice-a4.layout-zoho .zoho-foot-totals .invoice-foot-grand { border-top: var(--inv-line, 1px) solid #d5dde3; font-weight: 700; }
+.invoice-a4.layout-zoho .zoho-foot-totals .invoice-foot-grand .inv-totals-label { font-weight: 700; }
+.invoice-a4.layout-zoho .zoho-foot-totals .inv-bi,
+.invoice-a4.layout-zoho .zoho-foot-totals .invoice-ar { font-weight: inherit; }
+.invoice-a4.layout-zoho .zoho-meta dd.zoho-date-value { font-size: 9pt; }
+.invoice-refs dd .due-on-receipt,
+.newcw-row dd .due-on-receipt,
+.due-on-receipt { font-weight: 500; }
+.invoice-refs dd b.due-date-value,
+.newcw-row dd b.due-date-value { font-weight: 700; }
+.invoice-a4.layout-zoho .invoice-a4-table thead th.text-start .inv-bi-stack { align-items: flex-start; text-align: start; }
+.invoice-a4.layout-zoho .invoice-title-block { flex: 0 1 42%; min-width: 0; max-width: 42%; }
+.invoice-a4.layout-zoho .invoice-brand { flex: 1 1 0; }
+.invoice-a4.layout-zoho .invoice-company { overflow-wrap: anywhere; }
+.invoice-a4.layout-zoho .zoho-inv-no { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.invoice-a4.layout-zoho .zoho-inv-no strong { overflow-wrap: anywhere; }
+.invoice-a4.layout-zoho .invoice-a4-table tbody td.num { padding-inline: 2mm; overflow: hidden; text-overflow: ellipsis; }
+.invoice-a4.layout-newcw .invoice-a4-table tfoot tr.invoice-foot-grand.invoice-continued td.foot-continued-box { border: var(--inv-line, 1px) solid var(--cw-line) !important; }
+.invoice-a4.layout-zoho .invoice-a4-table tfoot tr.invoice-continued td.foot-continued-box { border: var(--inv-line, 1px) solid #111 !important; background: #eef3ef !important; padding: 1.6mm 3mm !important; }
+.invoice-a4.layout-zoho .invoice-a4-table tfoot tr.invoice-continued td.foot-continued-box .inv-totals-row { display: flex; justify-content: space-between; font-style: italic; }
+.invoice-a4.layout-zoho .invoice-a4-table tfoot tr.invoice-continued td.foot-continued-box .inv-totals-label { margin-right: 0; }
+/* Fix 104: Zoho (UAE) keeps "1.00 NOS" on one line, so a row is never taller than its text. */
+.invoice-a4.layout-zoho .invoice-a4-table td.num { white-space: nowrap; }
+
+/* ── New CW layout (Fix 54). Every rule is scoped to .layout-newcw; other layouts are untouched. ──
+   Item font, totals font, column widths, header colours and multi-page come from the same SJMR settings. */
+.invoice-a4.quotation-professional, .invoice-a4.layout-newcw { --cw-line: #4b5563; --cw-soft: #eef0f3; --cw-ink: #1f2937; color: var(--cw-ink); }
+.invoice-a4.quotation-professional .invoice-doc-title, .invoice-a4.layout-newcw .invoice-doc-title { border: 0 !important; margin: 0 0 3mm !important; padding: 0 !important; text-align: center; }
+.invoice-a4.quotation-professional .invoice-doc-title .invoice-title-en, .invoice-a4.layout-newcw .invoice-doc-title .invoice-title-en { font-size: calc(var(--inv-fs-title) + 4px); font-weight: 700; letter-spacing: .02em; color: var(--cw-ink) !important; }
+.invoice-a4.quotation-professional .invoice-head, .invoice-a4.layout-newcw .invoice-head { border: var(--inv-line, 1px) solid var(--cw-line) !important; border-bottom: 0 !important; padding: 2.5mm 3mm 2mm !important; margin: 0 !important; gap: 4mm; background: transparent; }
+.invoice-a4.quotation-professional .invoice-brand, .invoice-a4.layout-newcw .invoice-brand { display: flex; gap: 4mm; align-items: flex-start; width: 100%; }
+.invoice-a4.quotation-professional .invoice-logo, .invoice-a4.layout-newcw .invoice-logo { width: 24mm !important; height: auto !important; max-height: 28mm; object-fit: contain; border: 0 !important; }
+.invoice-a4.quotation-professional .invoice-brand > div, .invoice-a4.layout-newcw .invoice-brand > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 6mm; row-gap: 1.2mm; align-content: start; flex: 1; }
+.invoice-a4.quotation-professional .invoice-company, .invoice-a4.layout-newcw .invoice-company,
+.invoice-a4.quotation-professional .invoice-company-ar, .invoice-a4.layout-newcw .invoice-company-ar,
+.invoice-a4.quotation-professional .newcw-addr, .invoice-a4.layout-newcw .newcw-addr { grid-column: 1 / -1; }
+.invoice-a4.quotation-professional .invoice-company, .invoice-a4.layout-newcw .invoice-company { font-size: calc(var(--inv-fs-company) + 2px) !important; font-weight: 700; color: var(--cw-ink) !important; margin: .5mm 0 1mm; letter-spacing: 0; text-transform: none; }
+.invoice-a4.quotation-professional .invoice-brand-meta, .invoice-a4.layout-newcw .invoice-brand-meta,
+.invoice-a4.quotation-professional .invoice-trn, .invoice-a4.layout-newcw .invoice-trn { font-size: var(--inv-fs-meta) !important; color: var(--cw-ink) !important; line-height: 1.45; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.invoice-a4.quotation-professional .invoice-brand-meta, .invoice-a4.layout-newcw .invoice-brand-meta { font-size: calc(var(--inv-fs-meta) + 1pt) !important; line-height: calc(var(--inv-fs-meta) * 1.45); }
+.invoice-a4.quotation-professional .invoice-brand-meta .inv-ltr, .invoice-a4.layout-newcw .invoice-brand-meta .inv-ltr,
+.invoice-a4.quotation-professional .invoice-trn .inv-ltr, .invoice-a4.layout-newcw .invoice-trn .inv-ltr { font-weight: 700; }
+
+.invoice-a4.quotation-professional .invoice-meta, .invoice-a4.layout-newcw .invoice-meta { display: grid !important; grid-template-columns: 1fr 1fr !important; border: var(--inv-line, 1px) solid var(--cw-line) !important; margin: 0 !important; }
+.invoice-a4.quotation-professional .invoice-bill, .invoice-a4.layout-newcw .invoice-bill { border-inline-end: var(--inv-line, 1px) solid var(--cw-line) !important; padding: 0 !important; }
+.invoice-a4.quotation-professional .invoice-meta .invoice-kicker, .invoice-a4.layout-newcw .invoice-meta .invoice-kicker,
+.invoice-a4.quotation-professional .newcw-terms .invoice-kicker, .invoice-a4.layout-newcw .newcw-terms .invoice-kicker,
+.invoice-a4.quotation-professional .newcw-pair-box .invoice-kicker, .invoice-a4.layout-newcw .newcw-pair-box .invoice-kicker,
+.invoice-a4.quotation-professional .newcw-sign-cap, .invoice-a4.layout-newcw .newcw-sign-cap { background: var(--cw-soft) !important; color: var(--cw-ink); font-size: var(--inv-fs-meta); font-weight: 700; letter-spacing: 0; text-transform: none; padding: 1.2mm 1.6mm; margin: 0; border-bottom: var(--inv-line, 1px) solid var(--cw-line); border-top: var(--inv-line, 1px) solid var(--cw-line); }
+.invoice-a4.quotation-professional .invoice-bill-name, .invoice-a4.layout-newcw .invoice-bill-name { padding: 1.2mm 1.6mm 0; font-size: var(--inv-fs-meta); }
+.invoice-a4.quotation-professional .invoice-bill-meta, .invoice-a4.layout-newcw .invoice-bill-meta { padding: 0 1.6mm; color: var(--cw-ink) !important; font-size: var(--inv-fs-meta); line-height: 1.75; }
+.invoice-a4.quotation-professional .invoice-bill-meta .inv-ltr, .invoice-a4.layout-newcw .invoice-bill-meta .inv-ltr { font-weight: 700; }
+.invoice-a4.quotation-professional .newcw-details, .invoice-a4.layout-newcw .newcw-details { padding: 0; }
+.invoice-a4.quotation-professional .newcw-rows, .invoice-a4.layout-newcw .newcw-rows { margin: 0; padding: 1.2mm 1.6mm; font-size: var(--inv-fs-meta); line-height: 1.75; }
+.invoice-a4.quotation-professional .newcw-row, .invoice-a4.layout-newcw .newcw-row { display: flex; gap: 1.6mm; }
+.invoice-a4.quotation-professional .newcw-row dt, .invoice-a4.layout-newcw .newcw-row dt { font-weight: 400; }
+.invoice-a4.quotation-professional .newcw-row dd, .invoice-a4.layout-newcw .newcw-row dd { margin: 0; font-weight: 700; }
+.invoice-a4.layout-newcw .invoice-a4-table { margin-top: 3mm !important; border: var(--inv-line, 1px) solid var(--cw-line) !important; }
+.invoice-a4.layout-newcw .invoice-a4-table th { text-transform: none !important; letter-spacing: 0 !important; font-weight: 700 !important; border: var(--inv-line, 1px) solid var(--cw-line) !important; padding: 2mm 1.4mm !important; text-align: right; }
+.invoice-a4.layout-newcw .invoice-a4-table th.text-start { text-align: left; }
+.invoice-a4.layout-newcw .invoice-a4-table tbody td { border-left: var(--inv-line, 1px) solid var(--cw-line) !important; border-right: var(--inv-line, 1px) solid var(--cw-line) !important; border-bottom: var(--inv-line, 1px) solid #9ca3af !important; }
+.invoice-a4.layout-newcw .invoice-a4-table tbody tr.invoice-a4-fill td { border-bottom: 0 !important; }
+.invoice-a4.layout-newcw .invoice-a4-table td.desc .newcw-item { font-weight: 700; }
+.invoice-a4.layout-newcw .invoice-a4-table tr.invoice-col-total td { font-weight: 700; border-top: var(--inv-line, 1px) solid var(--cw-line) !important; border-bottom: var(--inv-line, 1px) solid var(--cw-line) !important; }
+.invoice-a4.layout-newcw .invoice-a4-table tfoot td.foot-lead-cell { border-top: 0 !important; border-bottom: 0 !important; border-left: 0 !important; }
+.invoice-a4.layout-newcw .invoice-a4-table tfoot td.foot-flex-cell { border-left: var(--inv-line, 1px) solid var(--cw-line) !important; border-bottom: var(--inv-line, 1px) solid var(--cw-line) !important; }
+.invoice-a4.layout-newcw .invoice-a4-table tfoot .invoice-foot-grand td.foot-flex-cell { border-top: 0 !important; }
+.invoice-a4.layout-newcw .newcw-terms { border: var(--inv-line, 1px) solid var(--cw-line); margin-top: 3mm; }
+.invoice-a4.layout-newcw .newcw-terms .invoice-kicker,
+.invoice-a4.layout-newcw .newcw-pair-box .invoice-kicker { border-top: 0; }
+.invoice-a4.layout-newcw .newcw-terms-body,
+.invoice-a4.layout-newcw .newcw-pair-box .newcw-terms-body { padding: 1.4mm 1.6mm; font-size: var(--inv-fs-meta); line-height: 1.45; }
+/* Fix 116 — New CW2 / 3 / 4: terms line under the totals (2), words row on top and terms + bank beside the totals (3), terms and bank side by side (4). */
+.invoice-a4.layout-newcw .invoice-a4-table tfoot tr.newcw-terms-line td.newcw-foot-left { padding: 1.2mm 1.8mm !important; border-top: var(--inv-line, 1px) solid var(--cw-line) !important; }
+.invoice-a4.layout-newcw .invoice-a4-table tfoot tr.newcw-terms-line .newcw-foot-k,
+.invoice-a4.layout-newcw .invoice-a4-table tfoot tr.newcw-terms-line .newcw-foot-v { display: inline; margin: 0; }
+.invoice-a4.layout-newcw .invoice-a4-table tfoot tr.newcw-terms-line .newcw-foot-v { margin-left: 2.5mm; }
+.invoice-a4.layout-newcw .invoice-a4-table tfoot tr.newcw-words-row td.newcw-foot-left { border-top: var(--inv-line, 1px) solid var(--cw-line) !important; }
+.invoice-a4.layout-newcw .invoice-a4-table tfoot td.newcw-foot-stack { vertical-align: top !important; }
+.invoice-a4.layout-newcw .newcw-foot-bank { font-size: 0.85em; line-height: 1.4 !important; }
+.invoice-a4.layout-newcw .newcw-pair { display: grid; grid-template-columns: 1fr; border: var(--inv-line, 1px) solid var(--cw-line); margin-top: 3mm; }
+.invoice-a4.layout-newcw .newcw-pair.two { grid-template-columns: 1fr 1fr; }
+.invoice-a4.layout-newcw .newcw-pair-box + .newcw-pair-box { border-left: var(--inv-line, 1px) solid var(--cw-line); }
+.invoice-a4.layout-newcw .newcw-pair + .invoice-a4-foot { border-top: 0; margin-top: 0 !important; }
+.invoice-a4.layout-newcw .invoice-a4-foot { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); column-gap: 0 !important; row-gap: 0 !important; border: var(--inv-line, 1px) solid var(--cw-line); margin-top: 3mm !important; padding: 0 !important; align-items: stretch; }
+.invoice-a4.layout-newcw .newcw-terms + .invoice-a4-foot { border-top: 0; margin-top: 0 !important; }
+.invoice-a4.layout-newcw .invoice-a4-foot .sign-box { min-height: 38mm; justify-content: flex-end; }
+.invoice-a4.layout-newcw .invoice-a4-foot .sign-box + .sign-box { border-left: var(--inv-line, 1px) solid var(--cw-line); }
+.invoice-a4.layout-newcw .newcw-sign-cap { position: absolute; top: 0; left: 0; right: 0; text-align: left; border-top: 0; }
+.invoice-a4.layout-newcw .sign-box-line { display: none; }
+.invoice-a4.layout-newcw .sign-box-label { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: calc(var(--inv-fs-meta) + 1px); color: #374151; margin: 0 0 1.6mm; }
+/* Fix 112: the slot is as tall as the 24 mm stamp, so the stamp ends under the 'For <company>:' bar instead of over it */
+.invoice-a4.layout-newcw .sign-space { bottom: 6mm; height: 24mm; }
+.invoice-a4.layout-newcw .invoice-a4-table:not(.header-override) th,
+.invoice-a4.layout-newcw .invoice-a4-table:not(.header-override) thead th { background: var(--inv-th-color) !important; background-color: var(--inv-th-color) !important; color: var(--inv-th-text) !important; }
+/* New CW: default width share for 7 columns (manual Column widths still override via the inline col style). */
+.invoice-a4.layout-newcw .invoice-a4-table col.col-desc { width: 34%; }
+.invoice-a4.layout-newcw .invoice-a4-table td:not(.col-desc),
+.invoice-a4.layout-newcw .invoice-a4-table th:not(.col-desc) { padding-left: 1.1mm !important; padding-right: 1.1mm !important; }
+/* Fix 57: New CW — Amount in Words + Payment Terms under # → Rate, beside the totals (no rule lines inside). */
+.invoice-a4.layout-newcw .invoice-a4-table tfoot td.newcw-foot-left { vertical-align: top !important; text-align: left !important; padding: 1.4mm 1.8mm !important; white-space: normal !important; border-bottom: var(--inv-line, 1px) solid var(--cw-line) !important; font-size: var(--inv-fs-words); line-height: 1.45 !important; }
+.invoice-a4.layout-newcw .newcw-foot-k { display: block; font-weight: 700; font-size: 0.9em; color: #1f2937; line-height: 1.3 !important; }
+.invoice-a4.layout-newcw .newcw-foot-v { display: block; margin: 0.6mm 0 1.8mm; line-height: 1.45 !important; }
+.invoice-a4.layout-newcw .newcw-foot-v:last-child { margin-bottom: 0; }
+/* Fix 57b: the line under the words continues the line between Subtotal and Total. */
+.invoice-a4.layout-newcw .invoice-a4-table tfoot td.newcw-foot-words { border-bottom: var(--inv-line, 1px) solid var(--cw-line) !important; }
+.invoice-a4.layout-newcw .invoice-a4-table tfoot td.newcw-foot-terms { vertical-align: middle !important; }
+.invoice-a4.layout-newcw .invoice-a4-table tfoot td.newcw-foot-words .newcw-foot-v:last-child,
+.invoice-a4.layout-newcw .invoice-a4-table tfoot td.newcw-foot-terms .newcw-foot-v:last-child { margin-bottom: 0; }
+
+/* Fix 59b — New CW totals: a label is never cut with "…"; it wraps if a very narrow table leaves no room, and the label and amount share one centre line. */
+.invoice-a4.layout-newcw .invoice-a4-table tfoot .inv-totals-row { align-items: center; }
+.invoice-a4.layout-newcw .invoice-a4-table tfoot .inv-totals-label { white-space: normal; overflow: visible; text-overflow: clip; flex: 1 1 auto; line-height: 1.3; }
+
+/* Fix 62 — New CW: the two signature title bars always have the same height, so their top and bottom borders sit on one line
+   (the Arabic half of "Customer's Seal & Signature" used to make that bar about 2px taller than "For <company>:"). */
+.invoice-a4.layout-newcw .newcw-sign-cap,
+.invoice-a4.layout-newcw .newcw-sign-cap * { line-height: 5mm; }
+.invoice-a4.layout-newcw .newcw-sign-cap { box-sizing: border-box; min-height: 7.4mm; }
+.invoice-a4.layout-newcw .newcw-sign-cap .invoice-ar { vertical-align: top; }
+/* Fix 62 — default size of the "For <company>:" title on the Authorized Signature box. A Custom style can still override it. */
+.invoice-a4.layout-newcw .invoice-a4-foot .sign-box + .sign-box .newcw-sign-cap { font-size: 7.5pt; }
+
+/* Dialog viewport safety applies only on screen; printed layouts keep their own rules. */
+@media screen {
+  .sjmr-form-dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 75;
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    overflow: auto;
+    background: rgb(12 31 46 / 40%);
+  }
+  .sjmr-form-dialog {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    min-height: 0;
+    width: min(100%, 48rem);
+    height: min(48rem, calc(100vh - 24px));
+    height: min(48rem, calc(100dvh - 24px));
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface);
+    box-shadow: 0 12px 36px rgb(0 0 0 / 20%);
+  }
+  .sjmr-form-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: none;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .sjmr-form-dialog-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    overflow-y: scroll;
+    overflow-x: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    padding: 16px;
+  }
+  .sjmr-form-dialog-fields {
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    padding: 0;
+  }
+  html.sjmr-modal-open,
+  html.sjmr-modal-open body,
+  html.sjmr-modal-open .sjmr-main {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+  }
+  .sjmr-form-dialog-body,
+  :is(.fixed.inset-0.place-items-center, .fixed.inset-0.items-center) > :is(div, section, form) {
+    scrollbar-width: auto;
+    scrollbar-color: var(--color-muted) var(--color-sunken);
+  }
+  .sjmr-form-dialog-body::-webkit-scrollbar,
+  :is(.fixed.inset-0.place-items-center, .fixed.inset-0.items-center) > :is(div, section, form)::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+  }
+  .sjmr-form-dialog-body::-webkit-scrollbar-track,
+  :is(.fixed.inset-0.place-items-center, .fixed.inset-0.items-center) > :is(div, section, form)::-webkit-scrollbar-track {
+    background: var(--color-sunken);
+  }
+  .sjmr-form-dialog-body::-webkit-scrollbar-thumb,
+  :is(.fixed.inset-0.place-items-center, .fixed.inset-0.items-center) > :is(div, section, form)::-webkit-scrollbar-thumb {
+    background: var(--color-muted);
+    border: 3px solid var(--color-sunken);
+    border-radius: 10px;
+  }
+  .sjmr-form-dialog-actions {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+  /* Existing centred popup forms share these backdrops. Full-page screens and
+     separately positioned Radix/print previews do not match this selector. */
+  :is(.fixed.inset-0.place-items-center, .fixed.inset-0.items-center):is([class~="bg-ink/40"], [class~="bg-ink/50"], [class~="bg-black/40"], [class~="bg-slate-900/40"]) {
+    --sjmr-dialog-gap: 12px;
+    padding: var(--sjmr-dialog-gap) !important;
+    overflow: auto;
+  }
+  :is(.fixed.inset-0.place-items-center, .fixed.inset-0.items-center):is([class~="bg-ink/40"], [class~="bg-ink/50"], [class~="bg-black/40"], [class~="bg-slate-900/40"]) > :is(div, section, form) {
+    min-height: 0;
+    max-height: calc(100vh - 24px) !important;
+    max-height: calc(100dvh - 24px) !important;
+    /* Keep each popup's own max-width; the padded backdrop constrains w-full panels. */
+    margin-block: 0 !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  :is(.fixed.inset-0.place-items-center, .fixed.inset-0.items-center):is([class~="bg-ink/40"], [class~="bg-ink/50"], [class~="bg-black/40"], [class~="bg-slate-900/40"]) > :is(div, section, form) > :is(h2, header):first-child {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--color-surface);
+  }
+  :is(.fixed.inset-0.place-items-center, .fixed.inset-0.items-center):is([class~="bg-ink/40"], [class~="bg-ink/50"], [class~="bg-black/40"], [class~="bg-slate-900/40"]) > :is(div, section, form) > :is(div, footer):last-child:has(> button) {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    flex-wrap: wrap;
+    padding-block: 8px;
+    background: var(--color-surface);
+  }
+  :is(.fixed.inset-0.place-items-center, .fixed.inset-0.items-center):is(.z-40, .z-50):is([class~="bg-ink/40"], [class~="bg-ink/50"], [class~="bg-black/40"], [class~="bg-slate-900/40"]) {
+    z-index: 75;
+  }
+}
+
+/* Manual journal: one ledger per row; only the entries scroll. */
+@media screen {
+  .sjmr-jv-overlay { position: fixed; inset: 0; z-index: 75; display: grid; place-items: center; padding: 12px; background: rgb(12 31 46 / 40%); }
+  .sjmr-jv-window { display: flex; flex-direction: column; width: min(1100px, calc(100vw - 24px)); height: min(800px, calc(100dvh - 24px)); min-width: min(720px, calc(100vw - 24px)); min-height: min(540px, calc(100dvh - 24px)); max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); resize: both; overflow: hidden; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); color: var(--color-fg); box-shadow: 0 12px 36px rgb(0 0 0 / 20%); }
+  .sjmr-jv-window > :not(.sjmr-jv-lines-scroll) { flex-shrink: 0; }
+  .sjmr-jv-titlebar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 0 16px; min-height: 40px; border-bottom: 1px solid var(--color-border); background: var(--color-sunken); font-size: 12px; color: var(--color-muted); }
+  .sjmr-jv-titlebar button { min-height: 36px; padding: 6px 10px; }
+  .sjmr-jv-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px 10px; }
+  .sjmr-jv-currency { border: 1px solid var(--color-border); border-radius: 5px; padding: 4px 8px; font-size: 12px; }
+  .sjmr-jv-meta { display: grid; grid-template-columns: 160px minmax(160px, 220px) minmax(180px, 1fr); gap: 12px; padding: 0 20px 14px; }
+  .sjmr-jv-meta input { height: 36px; }
+  .sjmr-jv-window > p,.sjmr-jv-window > [role="alert"] { margin: 0 20px 10px; }
+  .sjmr-jv-lines-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 20px; border-block: 1px solid var(--color-border); background: var(--color-sunken); font-size: 12px; }
+  .sjmr-jv-lines-scroll { flex: 1 1 auto; min-height: 88px; overflow: auto; overscroll-behavior: contain; }
+  .sjmr-jv-lines { width: 100%; min-width: 720px; table-layout: fixed; border-collapse: collapse; font-size: 13px; }
+  .sjmr-jv-lines th { position: sticky; top: 0; z-index: 1; text-align: left; background: var(--color-surface); color: var(--color-muted); font-size: 12px; font-weight: 500; padding: 9px 6px; border-bottom: 1px solid var(--color-border); }
+  .sjmr-jv-lines td { padding: 4px; border-bottom: 1px solid var(--color-border); vertical-align: middle; }
+  .sjmr-jv-lines .is-selected { background: var(--color-sunken); }
+  .sjmr-jv-lines .sjmr-jv-row-no { width: 34px; text-align: center; color: var(--color-muted); }
+  .sjmr-jv-lines .sjmr-jv-ledger { width: 28%; }
+  .sjmr-jv-lines .sjmr-jv-party { width: 180px; }
+  .sjmr-jv-lines .sjmr-jv-job { width: 170px; }
+  .sjmr-jv-lines .sjmr-jv-amount { width: 120px; text-align: right; }
+  .sjmr-jv-lines .sjmr-jv-options { width: 100px; text-align: right; }
+  .sjmr-jv-lines:has(.sjmr-jv-party),.sjmr-jv-lines:has(.sjmr-jv-job) { min-width: 1000px; }
+  .sjmr-jv-lines:has(.sjmr-jv-party):has(.sjmr-jv-job) { min-width: 1170px; }
+  .sjmr-jv-lines input,.sjmr-jv-lines select { height: 34px; padding-inline: 7px; border-color: transparent; background: transparent; font-size: 13px; }
+  .sjmr-jv-lines input:hover,.sjmr-jv-lines select:hover { border-color: var(--color-border); }
+  .sjmr-jv-lines input:focus,.sjmr-jv-lines select:focus { background: var(--color-surface); }
+  .sjmr-jv-lines input[type="number"] { text-align: right; font-variant-numeric: tabular-nums; appearance: textfield; }
+  .sjmr-jv-lines input[type="number"]::-webkit-inner-spin-button { appearance: none; }
+  .sjmr-jv-cheque { font-size: 11px; min-height: 34px; padding: 0 3px; }
+  .sjmr-jv-add { padding: 5px 12px; }
+  .sjmr-jv-add button { min-height: 34px; font-size: 12px; }
+  .sjmr-jv-ledger-balance { padding: 8px 20px; border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: 12px; }
+  .sjmr-jv-footer { border-top: 1px solid var(--color-border); background: var(--color-surface); }
+  .sjmr-jv-totals { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 12px 20px; background: var(--color-sunken); font-size: 12px; }
+  .sjmr-jv-sums { display: flex; gap: 28px; text-align: right; font-variant-numeric: tabular-nums; }
+  .sjmr-jv-sums span { color: var(--color-muted); }
+  .sjmr-jv-sums strong { display: block; color: var(--color-fg); font-size: 15px; font-weight: 600; white-space: nowrap; }
+  .sjmr-jv-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 12px 20px; }
+  .sjmr-jv-window.is-maximized { width: calc(100vw - 24px) !important; height: calc(100dvh - 24px) !important; resize: none; }
+  .sjmr-jv-overlay.is-child { padding: 0; background: var(--color-surface); }
+  .sjmr-jv-overlay.is-child .sjmr-jv-window { width: 100%; height: 100dvh; max-width: 100%; max-height: 100dvh; border: 0; border-radius: 0; box-shadow: none; resize: none; }
+  .sjmr-jv-overlay.is-child .sjmr-jv-window.is-maximized { width: 100% !important; height: 100dvh !important; }
+  .sjmr-jv-detail-backdrop { position: fixed; inset: 0; z-index: 81; display: grid; place-items: center; padding: 12px; background: rgb(12 31 46 / 30%); }
+  .sjmr-jv-line-detail { width: min(440px, 100%); max-height: calc(100dvh - 24px); overflow: auto; display: grid; gap: 12px; padding: 16px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); box-shadow: 0 12px 36px rgb(0 0 0 / 20%); }
+  @media (max-width: 700px) {
+    .sjmr-jv-overlay { padding: 8px; }
+    .sjmr-jv-window { width: calc(100vw - 16px); min-width: 0; max-width: calc(100vw - 16px); height: calc(100dvh - 16px); max-height: calc(100dvh - 16px); resize: none; }
+    .sjmr-jv-heading,.sjmr-jv-totals,.sjmr-jv-actions { padding-inline: 12px; }
+    .sjmr-jv-meta { grid-template-columns: 140px minmax(0, 1fr); padding-inline: 12px; gap: 8px; }
+    .sjmr-jv-meta > :last-child { grid-column: 1 / -1; }
+    .sjmr-jv-lines-heading { padding-inline: 12px; flex-wrap: wrap; }
+    .sjmr-jv-actions > span { display: none; }
+    .sjmr-jv-actions { justify-content: flex-end; }
+    .sjmr-jv-sums { gap: 16px; }
+    .sjmr-jv-sums strong { font-size: 13px; }
+    .sjmr-jv-titlebar > span { font-size: 11px; }
+  }
+  @media (pointer: coarse) {
+    .sjmr-jv-lines input,.sjmr-jv-lines select,.sjmr-jv-meta input { font-size: 16px; min-height: 42px; }
+    .sjmr-jv-lines button { min-height: 44px; min-width: 44px; }
+    .sjmr-jv-lines .sjmr-jv-options { width: 120px; }
+  }
+}
+
+/* Expense entry: compact ledger rows, fixed totals and an independently scrolling body. */
+.sjmr-expense-window { display:flex; flex-direction:column; width:min(1100px,100%); height:min(850px,calc(100dvh - 100px)); min-height:min(540px,calc(100dvh - 100px)); min-width:0; max-width:100%; resize:both; overflow:hidden; border:1px solid var(--color-border); border-radius:12px; background:var(--color-surface); color:var(--color-fg); }
+.sjmr-expense-window.is-maximized { position:fixed; inset:8px; z-index:70; width:calc(100vw - 16px)!important; height:calc(100dvh - 16px)!important; resize:none; }
+.sjmr-expense-title { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 20px; border-bottom:1px solid var(--color-border); flex-shrink:0; }
+.sjmr-expense-title h1 { font-size:20px; font-weight:650; }
+.sjmr-expense-title p,.sjmr-expense-heading p { font-size:12px; color:var(--color-muted); margin-top:3px; }
+.sjmr-expense-body { overflow:auto; flex:1; min-height:0; padding:20px; }
+.sjmr-expense-meta { display:grid; grid-template-columns:1fr 1.4fr 1fr; gap:16px; align-items:center; }
+.sjmr-expense-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px; }
+.sjmr-expense-heading h2 { font-size:15px; font-weight:650; }
+.sjmr-expense-groups { display:flex; gap:10px; flex-wrap:wrap; }
+.sjmr-expense-groups button { flex-direction:column; align-items:flex-start; min-width:150px; gap:3px; padding:10px 14px; }
+.sjmr-expense-table-scroll { overflow:auto; border:1px solid var(--color-border); border-radius:8px; }
+.sjmr-expense-table { width:100%; min-width:760px; border-collapse:collapse; table-layout:fixed; }
+.sjmr-expense-table th { text-align:left; font-size:11px; color:var(--color-muted); background:var(--color-sunken); padding:9px 6px; font-weight:500; }
+.sjmr-expense-table th:nth-child(1) { width:34px; }.sjmr-expense-table th:nth-child(2) { width:30%; }.sjmr-expense-table th:nth-child(4) { width:135px; text-align:right; }.sjmr-expense-table th:nth-child(5) { width:90px; }.sjmr-expense-table th:nth-child(6) { width:46px; }
+.sjmr-expense-table td { padding:6px; border-top:1px solid var(--color-border); }.sjmr-expense-table td button { padding-left:8px; padding-right:8px; }.sjmr-expense-table input[type=checkbox] { width:17px; height:17px; accent-color:var(--color-primary); }
+.sjmr-expense-empty { padding:28px 16px; text-align:center; color:var(--color-muted); font-size:14px; }
+.sjmr-expense-payments { display:flex; flex-direction:column; gap:10px; max-width:760px; }.sjmr-expense-payment { display:grid; grid-template-columns:minmax(0,1fr) 170px 44px; gap:10px; align-items:end; }.sjmr-expense-payment input[readonly] { background:var(--color-sunken); }
+.sjmr-expense-footer { flex-shrink:0; display:flex; flex-wrap:wrap; align-items:center; gap:16px; padding:14px 20px; border-top:1px solid var(--color-border); background:var(--color-sunken); }.sjmr-expense-footer strong { display:block; font-size:18px; }.sjmr-expense-footer > button { margin-left:auto; }
+@media(max-width:640px) { .sjmr-expense-window { width:100%!important; height:calc(100dvh - 90px); resize:none; }.sjmr-expense-title,.sjmr-expense-body { padding:12px; }.sjmr-expense-meta { grid-template-columns:1fr 1fr; gap:12px; }.sjmr-expense-meta > :last-child { grid-column:1/-1; }.sjmr-expense-title h1 { font-size:18px; }.sjmr-expense-title p { max-width:180px; }.sjmr-expense-heading { align-items:flex-start; }.sjmr-expense-payment { grid-template-columns:minmax(0,1fr) 110px 36px; gap:6px; }.sjmr-expense-payment button { padding:6px; }.sjmr-expense-footer { padding:12px; gap:10px; }.sjmr-expense-footer > button { width:100%; margin-left:0; }.sjmr-expense-footer > div { flex:1; } }
+
+/* Calculator text expands its amount column; the ledger grid scrolls inside the form. */
+.sjmr-expense-table { table-layout:auto; }
+.sjmr-calculator-amount { width:max-content; }
+
+.sjmr-expense-payment { align-items:start; }
+.sjmr-expense-payment > button { margin-top:20px; }
+
+.sjmr-credit-note-form { max-width:1400px; }
+.sjmr-credit-table-scroll { max-width:100%; overflow-x:auto; }
+.sjmr-credit-table { width:100%; min-width:720px; border-collapse:collapse; font-size:13px; }
+.sjmr-credit-table th { padding:10px 12px; text-align:left; white-space:nowrap; background:var(--color-sunken); color:var(--color-muted); font-weight:600; border-bottom:1px solid var(--color-border); }
+.sjmr-credit-table td { padding:10px 12px; border-bottom:1px solid var(--color-border); vertical-align:top; }
+.sjmr-credit-table td:nth-last-child(-n+3) { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.sjmr-credit-table td input[type=number] { min-width:100px; max-width:140px; text-align:right; }
+.sjmr-credit-table tr.is-selected td { background:color-mix(in srgb,var(--color-primary) 6%,var(--color-surface)); }
+.sjmr-credit-table input[type=checkbox] { width:18px; height:18px; accent-color:var(--color-primary); cursor:pointer; }
+.sjmr-credit-totals { margin-left:auto; max-width:360px; display:grid; gap:8px; }
+.sjmr-credit-totals > div { display:flex; align-items:baseline; justify-content:space-between; gap:24px; }
+@media(max-width:640px) { .sjmr-credit-note-form { min-width:0; }.sjmr-credit-table th,.sjmr-credit-table td { padding:9px; }.sjmr-credit-totals { max-width:100%; } }
+
+/* Credit-note references share the customer space; ordinary invoice layouts stay unchanged. */
+.invoice-a4 .invoice-meta.credit-note-meta { grid-template-columns:1.15fr .85fr!important; align-items:stretch; }
+.invoice-a4 .credit-note-correction { display:grid; grid-template-columns:1fr 1fr; gap:6px 12px; margin:7px 0 0; padding:7px 0 0; border-top:var(--inv-line,1px) solid var(--color-border); }
+.invoice-a4 .credit-note-correction dt { color:var(--color-muted); font-size:8px; line-height:1.3; font-weight:600; }
+.invoice-a4 .credit-note-correction dd { margin:2px 0 0; font-size:var(--inv-fs-meta); line-height:1.3; font-weight:600; overflow-wrap:anywhere; }
+.invoice-a4 .credit-note-wide { grid-column:1/-1; }
+.invoice-a4 .credit-note-refs { align-content:start; }
+.invoice-a4 .credit-note-refs > div { min-width:0; }
+.invoice-a4 .credit-note-refs dd { overflow-wrap:anywhere; }
+.invoice-a4.layout-newcw .credit-note-correction { padding:1.6mm; }
+.invoice-a4.layout-newcw .credit-note-correction dt { font-size:var(--inv-fs-meta); }
+
+/* Cheque preview: the writing under the pointer is outlined, so it is clear what a drag will move. */
+.cw-hit { stroke: transparent; stroke-width: 0.35; }
+.cw-hit:hover { stroke: #2563eb; fill: rgba(37, 99, 235, 0.08); }
+
+/* Write & Print Cheque (and Template printer): tighter controls so more fits on the screen. */
+.cw-compact input:not([type="checkbox"]):not([type="file"]),
+.cw-compact select {
+  height: 2.25rem;
+  font-size: 13px;
+}
+.cw-compact textarea {
+  font-size: 13px;
+}
+
+/* Fix 285: phone card lists (tax invoices, receipts, purchase bills, vendor payments) and the bottom action sheet. */
+.sjmr-phone-only {
+  display: none;
+}
+@media (max-width: 640px) {
+  .sjmr-phone-only {
+    display: block;
+  }
+  html .sjmr-has-phone {
+    display: none !important;
+  }
+  .ph-filter {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    margin: 0 -0.25rem 0.25rem;
+    padding: 0.4rem 0.25rem 0.5rem;
+    background: var(--color-bg, #f1eee8);
+  }
+  .ph-chips {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    padding-bottom: 0.45rem;
+    scrollbar-width: none;
+  }
+  .ph-fchip {
+    flex: 0 0 auto;
+    min-height: 2.25rem;
+    padding: 0 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+  .ph-fchip small {
+    margin-left: 0.3rem;
+    opacity: 0.75;
+  }
+  .ph-fchip.on {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+  }
+  .ph-tiles {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .ph-tile {
+    flex: 1;
+    min-width: 0;
+    padding: 0.45rem 0.7rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+  .ph-tile span {
+    display: block;
+    font-size: 0.66rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .ph-tile b {
+    display: block;
+    font-size: 1.02rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .ph-tile.warn b {
+    color: var(--color-danger);
+  }
+  .ph-day {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.7rem 0.15rem 0.35rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .ph-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.15rem 0.6rem;
+    padding: 0.7rem 2.6rem 0.7rem 0.8rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--color-border);
+    border-left-width: 4px;
+    border-radius: 0.85rem;
+    background: var(--color-surface);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ph-card:active {
+    background: var(--color-sunken);
+  }
+  .ph-edge-ok { border-left-color: var(--color-success); }
+  .ph-edge-wait { border-left-color: var(--color-warn); }
+  .ph-edge-bad { border-left-color: var(--color-danger); }
+  .ph-edge-none { border-left-color: var(--color-border); }
+  .ph-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .ph-amount {
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .ph-party {
+    min-width: 0;
+    font-size: 0.85rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ph-side {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+  .ph-chip {
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.66rem;
+    font-weight: 700;
+  }
+  .ph-chip-ok { background: var(--color-success-bg); color: var(--color-success); }
+  .ph-chip-wait { background: var(--color-warn-bg); color: var(--color-warn); }
+  .ph-chip-bad { background: var(--color-danger-bg); color: var(--color-danger); }
+  .ph-chip-none { background: var(--color-sunken); color: var(--color-muted); }
+  .ph-note {
+    grid-column: 1 / 3;
+    font-size: 0.74rem;
+    color: var(--color-muted);
+  }
+  .ph-actions {
+    position: absolute;
+    right: 0.1rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .ph-empty {
+    padding: 1.5rem 0.5rem;
+    text-align: center;
+    color: var(--color-muted);
+  }
+}
+.ph-sheet-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 84;
+  background: rgba(0, 0, 0, 0.4);
+}
+.ph-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 85;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 0.4rem 1rem calc(0.9rem + env(safe-area-inset-bottom, 0px));
+  border-radius: 1.25rem 1.25rem 0 0;
+  background: var(--color-surface);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
+}
+.ph-sheet-grip {
+  width: 2.5rem;
+  height: 0.25rem;
+  margin: 0.2rem auto 0.5rem;
+  border-radius: 999px;
+  background: var(--color-border);
+}
+.ph-sheet-title {
+  padding: 0.1rem 0 0.6rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.ph-sheet-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 0.5rem;
+  border-top: 1px solid var(--color-border);
+  text-align: left;
+  font-size: 1rem;
+}
+.ph-sheet-item:disabled {
+  opacity: 0.5;
+}
+
+/* Fix 290: phone forms (invoice, receipt, payment, bill, order). One compact top bar: title and number on one line, then the Total and the
+   buttons in a row that scrolls sideways when there are many; Save always comes first. The "incl. VAT" tick sits under the rate. */
+@media (max-width: 640px) {
+  .doc-head {
+    gap: 0.3rem !important;
+    padding-top: 0.4rem !important;
+    padding-bottom: 0.4rem !important;
+  }
+  .doc-head > div:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 0.6rem;
+  }
+  .doc-head h1 {
+    font-size: 1.2rem;
+    line-height: 1.5rem;
+  }
+  .doc-head-actions {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    gap: 0.4rem;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .doc-head-actions > * {
+    flex: none;
+  }
+  .doc-head-actions [data-form-total] {
+    order: -2;
+    margin-right: 0.15rem;
+  }
+  .doc-head-actions [data-sjmr-save] {
+    order: -1;
+  }
+  html table.doc-lines.doc-new .doc-rate-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+  }
+  html table.doc-lines.doc-new .doc-rate-wrap {
+    flex: 1 1 auto;
+  }
+  html table.doc-lines.doc-new .doc-incl {
+    align-self: flex-start;
+  }
+}
+
+/* Fix 290: receipt / payment allocation as cards on a phone (tick, number, date, outstanding, amount to allocate). */
+.ph-alloc {
+  border: 1px solid var(--color-border);
+  border-radius: 0.85rem;
+  background: var(--color-surface);
+  padding: 0.6rem 0.8rem;
+}
+.ph-alloc.on {
+  border-color: var(--color-primary);
+  background: color-mix(in oklab, var(--color-primary) 6%, var(--color-surface));
+}
+.ph-alloc-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+}
+.ph-alloc-head input {
+  width: 1.4rem;
+  height: 1.4rem;
+  accent-color: var(--color-primary);
+}
+.ph-alloc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.15rem 0;
+  font-size: 0.9rem;
+}
+
+/* Fix 311/312: chosen space between the data and the column lines, left and right, in every item-table cell. Only when a gap is set. */
+.invoice-a4.invoice-a4 .invoice-a4-table.fit-gap > thead > tr > th,
+.invoice-a4.invoice-a4 .invoice-a4-table.fit-gap > tbody > tr > td { padding-left: var(--fit-gap) !important; padding-right: var(--fit-gap) !important; }
+
+/* Fix 314: the "#" (Sr. No.) column of the UAE layouts is centred, like Sr. No. on the India GST layouts. */
+.invoice-a4 .invoice-a4-table tbody td.num.sn-cell,
+.invoice-a4-table tbody td.num.sn-cell { text-align: center !important; }
+
+/* Shared customer/vendor item history: compact table and touch-friendly cards. */
+.sjmr-history-overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#0c1f2e66}
+.sjmr-history-dialog{display:flex;flex-direction:column;width:100%;max-width:1120px;max-height:calc(100dvh - 40px);overflow:hidden;border:1px solid var(--color-border);border-radius:16px;background:var(--color-surface);box-shadow:0 18px 60px #0c1f2e26}
+.sjmr-history-head{flex:none;padding:14px 22px 11px;border-bottom:1px solid var(--color-border)}
+.sjmr-history-close{width:29px;height:29px;border:1px solid var(--color-border);border-radius:7px;font-size:22px;line-height:1;color:var(--color-muted)}
+.sjmr-history-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 22px;flex:none}
+.sjmr-history-toolbar input{width:390px;max-width:100%;height:33px;border:1px solid var(--color-border-strong);border-radius:7px;background:white;padding:0 11px;font-size:12px}
+.sjmr-history-scroll{min-height:0;overflow:auto;padding:0 22px;scrollbar-width:thin}
+.sjmr-history-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:13px}
+.sjmr-history-table .history-pick-col{width:34px}.sjmr-history-table .history-doc-col{width:152px}.sjmr-history-table .history-date-col{width:112px}.sjmr-history-table .history-price-col{width:130px}.sjmr-history-table .history-qty-col{width:112px}
+.sjmr-history-table thead{position:sticky;top:0;z-index:1}
+.sjmr-history-table th{height:31px;padding:0 9px;border-bottom:1px solid var(--color-border);background:#f0f3ee;text-align:left;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap;font-size:10px;font-weight:600;color:var(--color-muted)}
+.sjmr-history-table th:first-child{border-radius:7px 0 0 0}.sjmr-history-table th:last-child{border-radius:0 7px 0 0}
+.sjmr-history-table td{height:43px;padding:6px 9px;border-bottom:1px solid var(--color-border);vertical-align:middle;line-height:1.25;overflow-wrap:anywhere}
+.sjmr-history-table .history-selected{background:#eef7f3}.sjmr-history-table tbody tr:hover{background:#f1f6ef}
+.sjmr-history-table input[type=checkbox]{width:16px;height:16px;vertical-align:middle;accent-color:var(--color-primary)}
+.sjmr-history-table .history-extra{display:block;font-size:11px;font-weight:400;color:var(--color-muted);margin-top:2px;line-height:1.25}
+.sjmr-history-table .history-doc{font-size:12px}.sjmr-history-table .history-date{font-size:12px;color:var(--color-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sjmr-history-table .history-price{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.sjmr-history-table .history-qty{text-align:center}
+.sjmr-history-table .history-qty input{width:72px;height:30px;border:1px solid var(--color-border-strong);border-radius:6px;background:white;padding:0 9px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+.sjmr-history-table input:focus,.sjmr-history-toolbar input:focus{outline:2px solid var(--color-primary);outline-offset:2px}
+.sjmr-history-table .history-empty{text-align:center;padding:20px;color:var(--color-muted)}
+.sjmr-history-footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 22px;margin-top:7px;border-top:1px solid var(--color-border);background:#f8faf5}
+.history-foot-note{font-size:10px;color:var(--color-muted);margin:5px 0 0 33px}
+.sjmr-history-actions{display:flex;gap:7px}.sjmr-history-actions button{min-height:34px;font-size:12px}
+.history-mobile-label{display:none}
+@media(max-width:900px){
+  .sjmr-history-overlay{padding:10px}.sjmr-history-dialog{max-height:calc(100dvh - 20px);border-radius:13px}
+  .sjmr-history-head{padding:12px 16px 10px}.sjmr-history-toolbar{padding:10px 16px}.sjmr-history-toolbar input{width:100%;height:38px}.sjmr-history-toolbar>span{display:none}
+  .sjmr-history-scroll{padding:0 12px}.sjmr-history-table,.sjmr-history-table tbody{display:block}.sjmr-history-table colgroup,.sjmr-history-table thead{display:none}
+  .sjmr-history-table tbody tr{display:grid;grid-template-columns:24px minmax(0,1fr) 95px;gap:5px 8px;padding:11px;margin-bottom:7px;border:1px solid var(--color-border);border-radius:10px}
+  .sjmr-history-table td{display:block;height:auto;padding:0;border:0;min-width:0}
+  .sjmr-history-table .history-pick{grid-column:1;grid-row:1;padding-top:2px}.sjmr-history-table input[type=checkbox]{width:18px;height:18px}
+  .sjmr-history-table .history-item{grid-column:2/4;grid-row:1;font-size:13px}
+  .sjmr-history-table .history-doc{grid-column:2/4;grid-row:2;font-size:11px}.sjmr-history-table .history-doc .history-extra{display:inline;margin-left:8px;font-size:10px}
+  .sjmr-history-table .history-date{grid-column:2/4;grid-row:3;font-size:11px}
+  .sjmr-history-table .history-price{grid-column:2;grid-row:4;text-align:left;align-self:end;padding-top:3px}
+  .sjmr-history-table .history-qty{grid-column:3;grid-row:4;text-align:right}
+  .sjmr-history-table .history-qty input{width:85px;height:38px;font-size:14px}
+  .history-mobile-label{display:block;font-size:9px;letter-spacing:.5px;text-transform:uppercase;color:var(--color-muted);font-weight:600;margin-bottom:4px}
+  .sjmr-history-table .history-empty{grid-column:1/4;padding:12px}
+  .sjmr-history-footer{display:block;padding:10px 16px 12px;margin-top:3px}.history-foot-note{display:none}
+  .sjmr-history-actions{margin-top:10px}.sjmr-history-actions button{min-height:42px}.sjmr-history-actions button:last-child{flex:1}
+}
+
+/* Party details share one existing hint line; keep full text for search and printing. */
+.search-opt-hint.search-opt-party{min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Fix 435: Invoice Design keeps its live preview in view while the settings scroll. The page main area hides sideways
+   overflow and, with page scroll on, the body scrolls too; both made scroll boxes that never scroll, so position: sticky
+   could not follow the window. On this page only, overflow-x is clipped (clip makes no scroll box). */
+html .sjmr-main:has(.invoice-design-page) {
+  overflow: visible !important;
+  overflow-x: clip !important;
+}
+html.sjmr-vscroll body:has(.invoice-design-page) {
+  overflow: visible !important;
+}
+
+/* Fix 439: page extras (each has its own switch in Invoice Design > Page & colour; with them off none of these classes is set).
+   Fonts: body text, headings, figures. Arabic text keeps its own font (most chosen fonts have no Arabic letters). */
+.invoice-a4.invoice-page.px-font-body,
+.invoice-a4.invoice-page.px-font-body *:not(:where([lang="ar"], .invoice-ar, .inv-bi-ar, .invoice-company-ar, .invoice-title-ar)) {
+  font-family: var(--px-font-body) !important;
+}
+.invoice-a4.invoice-page.px-font-head :is(.invoice-company, .invoice-title-en, .invoice-doc-title, .invoice-kicker, .invoice-bill-name, .invoice-a4-table th, .gt-co, .gz-name, .gz-title-big, .gp-name, .gp-title-big, .g-co-name, .g-bar th, .g-th th, h1, h2, h3) {
+  font-family: var(--px-font-head) !important;
+}
+.invoice-a4.invoice-page.px-font-num :is(.inv-money, .inv-amt, .inv-totals-money, .inv-no, .g-mark-amt, .g-right, .g-tot-grand, td.text-right) {
+  font-family: var(--px-font-num) !important;
+}
+/* Margins: extra blank space on each side; UAE layouts take the top through --inv-top-extra, GST layouts through the frame. */
+.invoice-a4.invoice-page.px-margins {
+  padding-left: calc(var(--inv-pad-inline, 11mm) + var(--px-left, 0mm)) !important;
+  padding-right: calc(var(--inv-pad-inline, 11mm) + var(--px-right, 0mm)) !important;
+}
+.invoice-a4.invoice-page.px-margins:not(.gst-sheet) {
+  padding-top: calc(var(--inv-pad-block, 8mm) + var(--inv-top-extra, 0mm)) !important;
+}
+.invoice-a4.invoice-page.gst-sheet.px-margins {
+  padding-top: calc(var(--inv-pad-block, 8mm) + var(--px-top, 0mm)) !important;
+}
+.invoice-a4.invoice-page.gst-sheet.px-margins .g-frame {
+  height: calc(280mm - var(--px-top, 0mm) - var(--px-bottom, 0mm)) !important;
+}
+/* Letterhead paper: the logo and the company block print blank (their space stays, so the pre-printed heading shows there). */
+.invoice-a4.invoice-page.px-letterhead :is(.invoice-brand, .invoice-logo, .invoice-company, .invoice-company-ar, .g-head-logo, .g-head-co, .gt-seller, .gz-brand, .gp-brand) {
+  visibility: hidden !important;
+}
+/* Footer line at the bottom of every page. */
+.invoice-a4.invoice-page .px-footer {
+  position: absolute;
+  left: calc(var(--inv-pad-inline, 11mm) + var(--px-left, 0mm));
+  right: calc(var(--inv-pad-inline, 11mm) + var(--px-right, 0mm));
+  bottom: 5mm;
+  font-size: 7.5pt;
+  line-height: 1.2;
+  color: #444;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Fix 440: the extra item-table column (UAE layouts; only when switched on in Invoice Design). */
+.invoice-a4-table .col-extra { width: 12%; }
+.invoice-a4-table td.extra-cell { text-align: start; white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+
+/* Fix 441b: letterhead paper on a layout whose header box holds only the company block (New CW, Tally, ...): the whole box
+   goes, so no empty frame prints over the paper's own heading. Set Top (mm) to the height of the printed heading. */
+.invoice-a4.invoice-page.px-letterhead .invoice-head:not(:has(.invoice-title-block)) {
+  display: none !important;
+}
+
+/* Fix 469: Invoice Design settings column: smaller tips and tick rows so more settings fit beside the whole-page preview */
+.invoice-design-grid > :first-child .text-xs.text-muted,
+.invoice-design-grid > :first-child p.text-xs,
+.invoice-design-grid > :first-child details.text-xs {
+  font-size: 11px;
+  line-height: 1.35;
+}
+.invoice-design-grid > :first-child .check-row {
+  font-size: 13px;
+  min-height: 30px;
+  gap: 8px;
+}
+.invoice-design-grid > :first-child .check-row input[type=checkbox] {
+  width: 15px;
+  height: 15px;
+}
+
+@media screen and (max-width: 640px) {
+  .sjmr-report-freeze-id :is(th, td):nth-child(2) {
+    position: sticky;
+    left: 0;
+    background: var(--color-surface);
+    z-index: 1;
+  }
+}
+
+.dash-frame { position:relative; min-width:0; display:flex; flex-direction:column; align-self:start; max-width:100%; }
+.dash-frame-body { min-height:0; overflow:auto; flex:1 1 auto; }
+.dash-frame-tools { display:flex; gap:12px; padding:3px 25px 3px 6px; font-size:11px; color:var(--color-primary); }
+/* CE Fix 24: the tools of a dashboard card show while the mouse or the keyboard is on that card; a phone cannot resize cards */
+@media(hover:hover){.dash-frame-tools{opacity:0} .dash-frame:hover>.dash-frame-tools,.dash-frame:focus-within>.dash-frame-tools{opacity:1}}
+@media(max-width:767px){.dash-frame-tools{display:none}}
+.dash-frame-grip { position:absolute; bottom:0; right:0; width:22px; text-align:right; color:var(--color-muted); cursor:nwse-resize; touch-action:none; user-select:none; }
+.dash-sized-table { table-layout:fixed; border-collapse:collapse; font-size:14px; }
+.dash-sized-table th,.dash-sized-table td { position:relative; padding:6px; text-align:start; overflow-wrap:anywhere; }
+.dash-sized-table th { color:var(--color-muted); font-size:12px; }
+.dash-col-grip { position:absolute; inset:0 -1px 0 auto; width:8px; cursor:col-resize; touch-action:none; border-right:1px solid var(--color-border); }
+@media(max-width:767px){[data-dash-row] .dash-frame{grid-column:1/-1!important; width:100%!important}}
+
+.dash-fit > * { max-width:100%; }
+.dash-fit .grid.grid-cols-2 { grid-template-columns:repeat(auto-fit,minmax(min(8rem,100%),1fr)); }
+.dash-fit .grid > *, .dash-fit .flex > * { min-width:0; }
+.dash-fit { overflow-wrap:anywhere; }
+.dash-fit .dash-sized-table[data-fit="true"] { table-layout:auto; }
+.dash-fit [data-unpaid-card] td,.dash-fit [data-unpaid-card] th { overflow:hidden; text-overflow:ellipsis; }
+
+:where(thead th:has(> .sjmr-column-grip)) {
+  position: relative;
+}
+
+button.sjmr-column-grip {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  padding: 0;
+  background: transparent;
+  cursor: col-resize;
+  color: var(--color-primary);
+  touch-action: none;
+  user-select: none;
+}
+.sjmr-column-grip::before {
+  content: "";
+  position: absolute;
+  inset-block: 18%;
+  inset-inline-end: 0;
+  border-inline-end: 1px solid var(--color-border);
+}
+.sjmr-column-grip svg {
+  z-index: 1;
+  opacity: 0;
+  background: var(--color-surface);
+  border-radius: 3px;
+  pointer-events: none;
+}
+.sjmr-column-grip:is(:hover, :focus-visible, [data-resizing])::before {
+  inset-block: 0;
+  border-inline-end: 2px solid currentColor;
+}
+.sjmr-column-grip:is(:hover, :focus-visible, [data-resizing]) svg {
+  opacity: 1;
+}
+.sjmr-column-guide {
+  position: fixed;
+  width: 2px;
+  z-index: 90;
+  background: var(--color-primary);
+  pointer-events: none;
+}
+:where(div, section, article):has(> .sjmr-resizable-list-table[data-manual-columns]) {
+  min-width: 0;
+  overflow-x: auto;
+}
+table.sjmr-resizable-list-table[data-manual-columns] {
+  table-layout: fixed;
+}
+table.sjmr-resizable-list-table[data-manual-columns] > :is(thead, tbody, tfoot) > tr > :is(td, th) {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 641px) {
+  html.sjmr-hscroll .sjmr-list > table[data-manual-columns] {
+    min-width: 0;
+  }
+  html.sjmr-hscroll .sjmr-list.sjmr-cols > table[data-manual-columns] {
+    width: var(--sjmr-cols-min);
+  }
+}
+@media (min-width: 861px) {
+  html .sjmr-list.sjmr-cols > table[data-manual-columns] {
+    width: var(--sjmr-cols-min);
+    min-width: 0;
+  }
+  html .sjmr-list.sjmr-cols > table[data-manual-columns] > tbody > tr > td:not(.is-actions) {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 860px) {
+  html:not(.sjmr-hscroll) .sjmr-list .sjmr-column-grip {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .sjmr-list .sjmr-column-grip {
+    display: none;
+  }
+}
+@media print {
+  .sjmr-column-grip,
+  .sjmr-column-guide {
+    display: none;
+  }
+}
+
+/* Dashboard presentation. Card dimensions and grid placement come from the saved layout. */
+.sjmr-dashboard .dashboard-heading {
+  padding-block-end: 1rem;
+  border-block-end: 1px solid var(--color-border);
+}
+.sjmr-dashboard .dashboard-heading h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+.sjmr-dashboard .dashboard-heading p { margin-block-start: .35rem; }
+.sjmr-dashboard .dash-frame-body h2 {
+  line-height: 1.35;
+  letter-spacing: -.012em;
+}
+.sjmr-dashboard .dash-frame-body .font-display.tabular-nums {
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.sjmr-dashboard .dash-sized-table thead {
+  background: var(--color-sunken);
+  border-block-end: 1px solid var(--color-border);
+}
+.sjmr-dashboard .dash-sized-table th {
+  font-weight: 600;
+  color: var(--color-fg);
+}
+.sjmr-dashboard .dash-sized-table tbody tr + tr {
+  border-block-start: 1px solid var(--color-border);
+}
+.sjmr-dashboard .dash-sized-table td { font-variant-numeric: tabular-nums; }
+.sjmr-dashboard .dash-frame-tools {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .15rem .55rem;
+  padding: .2rem 1.75rem .2rem .35rem;
+  color: var(--color-muted);
+}
+.sjmr-dashboard .dash-frame-tools button {
+  padding: .15rem .35rem;
+  border-radius: .3rem;
+  font-weight: 500;
+}
+.sjmr-dashboard .dash-frame-tools button:enabled:is(:hover, :focus-visible) {
+  background: var(--color-sunken);
+  color: var(--color-primary);
+}
+.sjmr-dashboard .dash-frame-tools button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+.dash-frame-grip { opacity: 0; }
+.dash-frame-grip:is(:hover, :active) {
+  opacity: 1;
+  color: var(--color-primary);
+}
+
+/* Use the actual card width to decide which cards fit on each row. */
+.dashboard-flow { --dashboard-gap: calc(var(--spacing, .25rem) * 3); }
+.dashboard-flow.gap-2 { --dashboard-gap: calc(var(--spacing, .25rem) * 2); }
+.dashboard-flow.gap-6 { --dashboard-gap: calc(var(--spacing, .25rem) * 6); }
+.dashboard-flow > .dash-frame {
+  --card-span: 12;
+  flex: 0 0 auto;
+  width: calc((100% + var(--dashboard-gap)) * var(--card-span) / 12 - var(--dashboard-gap));
+}
+@media (min-width: 48rem) {
+  .dashboard-flow > :is(.sm\:col-span-6, .md\:col-span-6) { --card-span: 6; }
+}
+@media (min-width: 64rem) {
+  .dashboard-flow > .lg\:col-span-3 { --card-span: 3; }
+  .dashboard-flow > .lg\:col-span-4 { --card-span: 4; }
+  .dashboard-flow > .lg\:col-span-8 { --card-span: 8; }
+}
+
+/* Fix 641: the three General (any country) layouts. Look only (colours, lines, letter style); every size stays that of the base sheet,
+   so the page plan measured for New CW, ZOHO and Formal still holds. */
+.invoice-a4.gen-look.gen-classic { --cw-line: #334155; --cw-soft: #f1f5f9; --cw-ink: #0f172a; }
+.invoice-a4.gen-look.gen-classic .invoice-a4-table thead th { background: var(--inv-accent) !important; color: #fff !important; }
+.invoice-a4.gen-look.gen-classic .invoice-doc-title,
+.invoice-a4.gen-look.gen-classic .invoice-title-en { color: var(--inv-accent) !important; letter-spacing: .08em; }
+.invoice-a4.gen-look.gen-modern { --inv-th-color: var(--inv-accent); }
+.invoice-a4.gen-look.gen-modern .invoice-a4-table th { background: var(--inv-accent) !important; }
+.invoice-a4.gen-look.gen-modern .zoho-name-a { color: #0f172a; }
+.invoice-a4.gen-look.gen-modern .zoho-name-b,
+.invoice-a4.gen-look.gen-modern .invoice-title-en,
+.invoice-a4.gen-look.gen-modern .invoice-kicker,
+.invoice-a4.gen-look.gen-modern .zoho-meta dt,
+.invoice-a4.gen-look.gen-modern .invoice-refs dt,
+.invoice-a4.gen-look.gen-modern .invoice-foot-grand .inv-totals-money,
+.invoice-a4.gen-look.gen-modern .invoice-foot-grand .inv-amt { color: var(--inv-accent); }
+.invoice-a4.gen-look.gen-modern::before { background: linear-gradient(135deg, color-mix(in srgb, var(--inv-accent) 22%, white) 0%, rgba(255, 255, 255, 0) 70%); }
+.invoice-a4.gen-look.gen-modern .invoice-doc-title,
+.invoice-a4.gen-look.gen-modern .invoice-company { color: var(--inv-accent) !important; }
+/* Fix 657: Elegant redesigned: letterhead on the left and the title on the right over a fine double rule, no boxes, open item
+   table with hairlines between rows, quiet labels, the total in bold between a rule and a double rule, dark text on white only.
+   The Invoice Design colour is kept for one touch (the bank details mark). Only looks change: sizes and rows stay those of the
+   base layout, so the page plans hold. */
+.invoice-a4.gen-look.gen-elegant { --el-ink: #16232b; --el-mute: #66737a; --el-hair: #d3dbda; color: var(--el-ink); }
+.invoice-a4.gen-look.gen-elegant .invoice-head { flex-direction: row; align-items: flex-start; justify-content: space-between; text-align: left; gap: 6mm; border-bottom: 1px solid var(--el-ink); box-shadow: 0 2px 0 0 #fff, 0 3px 0 0 var(--el-hair); }
+.invoice-a4.gen-look.gen-elegant .invoice-brand { flex-direction: row; align-items: center; text-align: left; gap: 10px; }
+.invoice-a4.gen-look.gen-elegant .invoice-title-block { width: auto; text-align: right; align-self: center; }
+.invoice-a4.gen-look.gen-elegant .invoice-doc-title,
+.invoice-a4.gen-look.gen-elegant .invoice-title-en { font-family: Georgia, "Times New Roman", serif; letter-spacing: .22em; font-weight: 400; color: var(--el-ink) !important; }
+.invoice-a4.gen-look.gen-elegant .invoice-company { font-family: Georgia, "Times New Roman", serif; letter-spacing: .02em; font-weight: 400; color: var(--el-ink) !important; }
+.invoice-a4.gen-look.gen-elegant .invoice-brand-meta { color: var(--el-mute); }
+.invoice-a4.gen-look.gen-elegant .invoice-trn { color: var(--el-mute); font-weight: 400; }
+.invoice-a4.gen-look.gen-elegant .invoice-kicker,
+.invoice-a4.gen-look.gen-elegant .invoice-refs dt { color: var(--el-mute) !important; letter-spacing: .12em; }
+.invoice-a4.gen-look.gen-elegant .invoice-meta,
+.invoice-a4.gen-look.gen-elegant .invoice-meta > *,
+.invoice-a4.gen-look.gen-elegant .invoice-refs .ref-cell { border: 0 !important; box-shadow: none !important; background: transparent !important; }
+.invoice-a4.gen-look.gen-elegant .invoice-refs { border-left: 1px solid var(--el-hair) !important; }
+.invoice-a4.gen-look.gen-elegant .invoice-refs dd,
+.invoice-a4.gen-look.gen-elegant .invoice-bill-name { color: var(--el-ink); }
+.invoice-a4.gen-look.gen-elegant .invoice-bill-meta { color: var(--el-mute); }
+.invoice-a4.gen-look.gen-elegant .invoice-a4-table,
+.invoice-a4.gen-look.gen-elegant .invoice-a4-grow { border: 0 !important; box-shadow: none !important; }
+.invoice-a4.gen-look.gen-elegant .invoice-a4-table th,
+.invoice-a4.gen-look.gen-elegant .invoice-a4-table td { border-left: 0 !important; border-right: 0 !important; }
+.invoice-a4.gen-look.gen-elegant .invoice-a4-table thead th { background: transparent !important; color: var(--el-ink) !important; border-top: 1px solid var(--el-ink) !important; border-bottom: 1px solid var(--el-ink) !important; letter-spacing: .12em; text-transform: uppercase; }
+.invoice-a4.gen-look.gen-elegant .invoice-a4-table tbody td { border-top: 0 !important; border-bottom: 1px solid var(--el-hair) !important; }
+.invoice-a4.gen-look.gen-elegant .invoice-a4-table tbody tr:last-child td { border-bottom: 0 !important; }
+.invoice-a4.gen-look.gen-elegant .invoice-a4-table tfoot td { border-top: 0 !important; border-bottom: 0 !important; background: transparent !important; }
+.invoice-a4.gen-look.gen-elegant .invoice-a4-table tfoot tr:first-child td { border-top: 1px solid var(--el-hair) !important; }
+.invoice-a4.gen-look.gen-elegant .invoice-bank-lines { box-shadow: inset 2px 0 0 var(--inv-accent); padding-left: 8px; }
+.invoice-a4.gen-look.gen-elegant .invoice-foot-row .inv-totals-label { color: var(--el-mute); font-weight: 400; }
+.invoice-a4.gen-look.gen-elegant .invoice-a4-table tfoot tr.invoice-foot-row td.foot-flex-cell { border-bottom: 1px solid var(--el-hair) !important; }
+.invoice-a4.gen-look.gen-elegant .invoice-a4-table tfoot tr.invoice-foot-grand td { background: transparent !important; color: var(--el-ink) !important; border-top: 1.5px solid var(--el-ink) !important; border-bottom: 3px double var(--el-ink) !important; }
+.invoice-a4.gen-look.gen-elegant .invoice-foot-grand .inv-totals-label,
+.invoice-a4.gen-look.gen-elegant .invoice-foot-grand .inv-totals-money,
+.invoice-a4.gen-look.gen-elegant .invoice-foot-grand .inv-amt { color: var(--el-ink) !important; font-weight: 700; }
+.invoice-a4.gen-look.gen-elegant .invoice-bottom,
+.invoice-a4.gen-look.gen-elegant .invoice-extra-boxes,
+.invoice-a4.gen-look.gen-elegant .invoice-extra-box { border: 0 !important; box-shadow: none !important; background: transparent !important; }
+.invoice-a4.gen-look.gen-elegant .invoice-bottom { border-top: 1px solid var(--el-hair) !important; }
+.invoice-a4.gen-look.gen-elegant .sign-box-line { background: #9aa6a6 !important; border-color: #9aa6a6 !important; }
+.invoice-a4.gen-look.gen-elegant .sign-box-label { color: var(--el-mute); letter-spacing: .14em; font-weight: 400; }
+/* signature: line first, its name under it; the stamp / signature picture sits just above the line */
+.invoice-a4.gen-look.gen-elegant .sign-box-line { order: 2; margin: 0; }
+.invoice-a4.gen-look.gen-elegant .sign-box-label { order: 3; margin: 1.6mm 0 0; }
+.invoice-a4.gen-look.gen-elegant .sign-space { bottom: 5mm; }
+.invoice-a4.gen-look.gen-elegant .invoice-a4-foot { column-gap: 18mm; }
+/* amount in words: same size as the text around it, quiet italic */
+.invoice-a4.gen-look.gen-elegant .invoice-words p { font-size: calc(var(--inv-fs-table) + 1px); font-style: italic; font-weight: 400; color: var(--el-ink); }
+/* one left edge for every block: the letterhead, Bill to, bank details, words and terms start on the same line */
+.invoice-a4.gen-look.gen-elegant .invoice-bill { padding-left: 0 !important; }
+.invoice-a4.gen-look.gen-elegant .invoice-a4-table tfoot td.foot-bank-cell { padding-left: 0 !important; }
+.invoice-a4.gen-look.gen-elegant .invoice-words,
+.invoice-a4.gen-look.gen-elegant .invoice-extra-box { padding-left: 0 !important; padding-right: 0 !important; }
+.invoice-a4.gen-look.gen-elegant .invoice-a4-table th:first-child,
+.invoice-a4.gen-look.gen-elegant .invoice-a4-table tbody td:first-child { padding-left: 0 !important; text-align: left; }
+.invoice-a4.gen-look.gen-elegant .invoice-a4-table th:last-child,
+.invoice-a4.gen-look.gen-elegant .invoice-a4-table tbody td:last-child,
+.invoice-a4.gen-look.gen-elegant .invoice-a4-table tfoot td:last-child { padding-right: 0 !important; }
+.invoice-a4.gen-look.gen-elegant .invoice-a4-table tbody td.num.sn-cell { text-align: left !important; }
+.invoice-a4.gen-look.gen-elegant .invoice-refs > div { border: 0 !important; box-shadow: none !important; background: transparent !important; }
+.invoice-a4.gen-look.gen-elegant .invoice-a4-table thead th:last-child { text-align: right !important; }
+/* total: very light tint with dark figures (never white on dark) */
+.invoice-a4.gen-look.gen-elegant .invoice-a4-table tfoot tr.invoice-foot-grand td { background: #f1f4f3 !important; }
+
+/* Fix 662: Elegant and the other General layouts keep their alignment when the text size changes. Every size inside the table, the
+   totals and the blocks is relative to the table font, so a larger or smaller size scales all of it together; a figure heading sits
+   on the same right edge as its figures (same side padding); the total rows use the table font (they were larger than the rows). */
+.invoice-a4.gen-look .invoice-a4-table th.th-num { text-align: right; letter-spacing: .06em; padding-left: 4px; padding-right: 4px; }
+.invoice-a4.gen-look .invoice-a4-table tbody td.num:not(.sn-cell) { padding-left: 4px; padding-right: 4px; }
+.invoice-a4.gen-look.gen-elegant .invoice-a4-table th:last-child.th-num,
+.invoice-a4.gen-look.gen-elegant .invoice-a4-table tbody td.num:last-child { padding-right: 0 !important; }
+.invoice-a4.gen-look .invoice-a4-table tfoot .inv-totals-row { font-size: var(--inv-fs-table); line-height: 1.5; }
+.invoice-a4.gen-look .invoice-a4-table tfoot tr.invoice-foot-grand .inv-totals-row { font-size: calc(var(--inv-fs-table) * 1.08); }
+.invoice-a4.gen-look .invoice-a4-table tfoot .inv-totals-label,
+.invoice-a4.gen-look .invoice-a4-table tfoot .inv-totals-money { font-size: inherit; }
+.invoice-a4.gen-look.gen-elegant .invoice-title-block,
+.invoice-a4.gen-look.gen-elegant .invoice-head > * { border: 0 !important; box-shadow: none !important; }
+.invoice-a4.gen-look.gen-elegant .invoice-words p,
+.invoice-a4.gen-look.gen-elegant .invoice-extra-body { font-size: var(--inv-fs-table); line-height: 1.45; }
+
+/* Fix 940: the modern sheets, "Modern Lines" (saved as banded) and "Modern Number" (saved as formal). White paper only: no filled areas, thin
+   lines, the company's colour on a few words and lines, the signatures at the foot of the page. Every size follows the sizes chosen in Invoice Design. */
+.invoice-a4.modern-sheet { --mo-ink: #17212b; --mo-mute: #55636d; --mo-hair: #d5dcdf; --mo-hairline: var(--inv-line, 1px) solid var(--mo-hair); color: var(--mo-ink); font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.invoice-a4.invoice-page.modern-sheet:not(.invoice-half) { display: flex !important; flex-direction: column !important; padding-bottom: 8mm; }
+.invoice-a4.modern-sheet > * { flex: 0 0 auto; }
+.invoice-a4.modern-sheet :is(.invoice-company, .invoice-doc-title) { font-family: inherit; color: inherit; }
+.invoice-a4.modern-sheet .invoice-head { border: 0; padding: 0; margin: 0 0 9mm; gap: 6mm; align-items: flex-start; }
+.invoice-a4.modern-sheet .invoice-brand { gap: 4.5mm; }
+.invoice-a4.modern-sheet .invoice-company { line-height: 1.25; }
+.invoice-a4.modern-sheet .invoice-company-ar { text-align: left; margin: .3mm 0 .8mm; }
+.invoice-a4.modern-sheet :is(.invoice-brand-meta, .invoice-trn, .invoice-bill-meta) { margin: 0; font-size: calc(var(--inv-fs-meta) * 1.08); font-weight: 400; line-height: 1.5; color: var(--mo-mute); }
+.invoice-a4.modern-sheet .invoice-title-block { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.invoice-a4.modern-sheet :is(.invoice-title-en, .invoice-title-ar) { color: var(--inv-accent) !important; }
+.invoice-a4.modern-sheet :is(.invoice-kicker, .invoice-refs dt, .sign-box-label) { margin: 0; font-size: var(--inv-fs-meta); font-weight: 500; line-height: 1.35; letter-spacing: 0; text-transform: none; color: var(--mo-mute); }
+.invoice-a4.modern-sheet .invoice-meta { display: grid; margin: 0; border: 0; }
+.invoice-a4.modern-sheet .invoice-bill { min-width: 0; padding: 0; border: 0; overflow-wrap: anywhere; }
+.invoice-a4.modern-sheet .invoice-bill-name { margin: .5mm 0 .6mm; font-size: calc(var(--inv-fs-bill) * 1.33); }
+.invoice-a4.modern-sheet .invoice-refs > div { grid-column: auto !important; grid-row: auto !important; min-width: 0; border: 0 !important; }
+.invoice-a4.modern-sheet .invoice-refs dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.invoice-a4.modern-sheet .modern-big { font-weight: 600; line-height: 1.2; letter-spacing: -.01em; white-space: nowrap; }
+.invoice-a4.modern-sheet .invoice-cont-head { margin: 0 0 4mm; padding: 0 0 1.5mm; border: 0; border-bottom: var(--mo-hairline); }
+/* the item table */
+.invoice-a4.modern-sheet .invoice-a4-table { margin: 0 !important; border: 0 !important; box-shadow: none !important; }
+.invoice-a4.modern-sheet .invoice-a4-table :is(th, td) { border: 0 !important; }
+.invoice-a4.modern-sheet .invoice-a4-table:not(.header-override) thead th { background: none !important; background-color: transparent !important; color: var(--mo-mute) !important; font-weight: 600; line-height: 1.25; letter-spacing: 0; text-transform: none; }
+.invoice-a4.modern-sheet .invoice-a4-table thead th { border-bottom: var(--inv-line, 1px) solid var(--mo-ink) !important; }
+.invoice-a4.modern-sheet .invoice-a4-table:not(.header-override) thead th.th-num { text-align: right; padding-left: 4px; padding-right: 4px; }
+.invoice-a4.modern-sheet .invoice-a4-table:not(.header-override) thead .inv-bi { display: inline-flex; flex-direction: column; align-items: flex-start; }
+.invoice-a4.modern-sheet .invoice-a4-table:not(.header-override) thead .th-num .inv-bi { align-items: flex-end; }
+.invoice-a4.modern-sheet .invoice-a4-table:not(.header-override) thead .inv-bi-slash { display: none; }
+.invoice-a4.modern-sheet .invoice-a4-table:not(.header-override) thead .invoice-ar { font-size: .95em; font-weight: 500; }
+.invoice-a4.modern-sheet .invoice-a4-table tbody td { border-bottom: var(--mo-hairline) !important; }
+.invoice-a4.modern-sheet .invoice-a4-table tbody td.num:not(.sn-cell) { padding-left: 4px; padding-right: 4px; }
+.invoice-a4.modern-sheet .invoice-a4-table tbody tr:last-child td { border-bottom: var(--inv-line, 1px) solid var(--mo-ink) !important; }
+.invoice-a4.modern-sheet .invoice-a4-table tr:is(.invoice-bf, .invoice-col-total) td { background: none !important; font-weight: 600; }
+/* the totals and what follows them */
+.invoice-a4.modern-sheet .invoice-a4-table tfoot td { background: none !important; }
+.invoice-a4.modern-sheet .invoice-a4-table tfoot td.foot-flex-cell { padding-right: 4px !important; }
+.invoice-a4.modern-sheet .invoice-a4-table tfoot td.foot-bank-cell { padding: 3mm 4mm 0 0 !important; vertical-align: top !important; }
+.invoice-a4.modern-sheet .invoice-bank-label { font-weight: 500; color: var(--mo-mute); }
+.invoice-a4.modern-sheet .invoice-a4-table tfoot .inv-totals-row { font-size: var(--inv-fs-table); line-height: 1.5; align-items: center; }
+.invoice-a4.modern-sheet .invoice-a4-table tfoot .inv-totals-label { font-size: inherit; font-weight: 500; color: var(--mo-mute); }
+.invoice-a4.modern-sheet .invoice-a4-table tfoot .inv-totals-money { font-size: inherit; }
+.invoice-a4.modern-sheet .invoice-a4-table tfoot tr.invoice-foot-grand td.foot-flex-cell { border-top: calc(var(--inv-line, 1px) * 1.6) solid var(--inv-accent) !important; }
+.invoice-a4.modern-sheet .invoice-a4-table tfoot tr.invoice-foot-grand .inv-totals-row { padding: .8mm 0; font-size: calc(var(--inv-fs-grand) * 1.16); }
+.invoice-a4.modern-sheet .invoice-a4-table tfoot tr.invoice-foot-grand .inv-totals-label { font-weight: 700; color: var(--inv-accent); }
+.invoice-a4.modern-sheet .invoice-a4-table tfoot tr.invoice-foot-grand .inv-totals-money { font-weight: 700; }
+.invoice-a4.modern-sheet .invoice-a4-table tfoot tr.invoice-continued .inv-totals-row { font-size: var(--inv-fs-table); }
+.invoice-a4.modern-sheet :is(.invoice-bottom, .invoice-extra-boxes, .invoice-extra-box) { margin: 0; border: 0 !important; outline: 0 !important; box-shadow: none !important; background: none !important; }
+.invoice-a4.modern-sheet .invoice-bottom { margin-top: 3mm; }
+.invoice-a4.modern-sheet .invoice-extra-boxes { padding: 0; }
+.invoice-a4.modern-sheet :is(.invoice-words, .invoice-extra-box) { padding: 1.4mm 0; border: 0; min-height: 0; }
+.invoice-a4.modern-sheet .invoice-words p { margin: .4mm 0 0; font-style: normal; font-weight: 600; }
+.invoice-a4.modern-sheet .invoice-extra-boxes .invoice-extra-body { min-height: 0; margin: .4mm 0 0; font-size: var(--inv-fs-table); line-height: 1.45; }
+.invoice-a4.invoice-page.modern-sheet .invoice-a4-foot { margin-top: auto !important; padding-top: 4mm; }
+.invoice-a4.modern-sheet .sign-box { min-height: 33mm; }
+.invoice-a4.modern-sheet:not(.marks-sized) .sign-box-line { order: 2; border-top-color: #9aa6ab; }
+.invoice-a4.modern-sheet:not(.marks-sized) .sign-box-label { order: 3; margin: 1.6mm 0 0; }
+.invoice-a4.modern-sheet:not(.marks-sized) .sign-space { bottom: 5mm; }
+/* Modern Lines */
+.invoice-a4.modern-lines .invoice-logo { width: 20mm; height: 20mm; }
+.invoice-a4.modern-lines .invoice-title-en { font-size: calc(var(--inv-fs-title) * 1.66); font-weight: 300; line-height: 1.1; letter-spacing: -.01em; }
+.invoice-a4.modern-lines .invoice-title-ar { font-size: calc(var(--inv-fs-title-ar) * 1.1); }
+.invoice-a4.modern-lines .invoice-meta { grid-template-columns: minmax(0, 1fr) 70mm !important; gap: 7mm; margin: 0 0 6mm; padding-top: 4.5mm; border-top: calc(var(--inv-line, 1px) * 1.6) solid var(--inv-accent); }
+.invoice-a4.modern-lines .invoice-meta.with-total { grid-template-columns: minmax(0, 1fr) 66mm 46mm !important; }
+.invoice-a4.modern-lines .invoice-refs { display: block; }
+.invoice-a4.modern-lines .invoice-refs > div { display: grid; grid-template-columns: auto minmax(0, auto); justify-content: space-between; align-items: baseline; gap: 4mm; padding: .5mm 0; }
+.invoice-a4.modern-lines .invoice-refs dd { text-align: right; }
+.invoice-a4.modern-lines .invoice-refs dt { white-space: nowrap; }
+.invoice-a4.modern-lines .modern-total { min-width: 0; text-align: right; }
+.invoice-a4.modern-lines .modern-total .inv-money { justify-content: flex-end; }
+/* Modern Number */
+.invoice-a4.modern-number .invoice-head { align-items: center; margin-bottom: 8mm; }
+.invoice-a4.modern-number .invoice-brand { align-items: center; }
+.invoice-a4.modern-number .invoice-logo { width: 16mm; height: 16mm; }
+.invoice-a4.modern-number .invoice-title-en { font-size: calc(var(--inv-fs-title) * .82); font-weight: 600; letter-spacing: .02em; }
+.invoice-a4.modern-number .invoice-title-ar { font-size: calc(var(--inv-fs-title-ar) * .9); }
+.invoice-a4.modern-number .modern-no { margin: 0 0 5mm; }
+.invoice-a4.modern-number .modern-no .modern-big { letter-spacing: -.02em; }
+.invoice-a4.modern-number .invoice-meta { grid-template-columns: minmax(0, 1fr) 100mm !important; gap: 5mm; margin: 0 0 7mm; }
+.invoice-a4.modern-number .invoice-bill { padding-top: 2.2mm; border-top: .7mm solid var(--inv-accent); }
+.invoice-a4.modern-number .invoice-refs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 3mm 5mm; }
+.invoice-a4.modern-number .invoice-refs > div { padding: 2.2mm 0 0; border-top: .7mm solid var(--mo-hair) !important; }
+.invoice-a4.modern-number .invoice-refs > div:first-child { display: none; }
+.invoice-a4.modern-number .invoice-a4-table tfoot tr.invoice-foot-grand td.foot-flex-cell { border-top: var(--inv-line, 1px) solid var(--mo-ink) !important; }
+.invoice-a4.modern-number .invoice-a4-table tfoot tr.invoice-foot-grand .inv-amt { color: var(--inv-accent); }
+.invoice-a4.modern-number .modern-contact { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 4mm; margin-top: 4mm; padding-top: 2mm; border-top: var(--mo-hairline); }
+.invoice-a4.modern-number .modern-contact > * { font-size: var(--inv-fs-meta); }
+.invoice-a4.modern-number > :not(.invoice-a4-foot) + .modern-contact { margin-top: auto; }
+.invoice-a4.modern-number.px-letterhead .modern-contact { visibility: hidden; }
+
+/* Settings workspace. The existing document preview and print styles live inside the content column. */
+.settings-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+.settings-workspace-nav,.settings-workspace-group summary{display:flex;width:100%;min-height:2.5rem;align-items:center;gap:.625rem;padding:.45rem .625rem;border-radius:.5rem;text-align:start;color:var(--color-fg);font-size:.8125rem;font-weight:600}
+.settings-workspace-group summary{cursor:pointer;list-style:none}
+.settings-workspace-group summary::-webkit-details-marker{display:none}
+.settings-workspace-group summary>span{min-width:0;flex:1}
+.settings-workspace-group[open] summary>svg:last-child{transform:rotate(90deg)}
+.settings-workspace-subnav{font-weight:500;min-height:2.25rem}
+.settings-workspace-nav:hover,.settings-workspace-group summary:hover,.settings-workspace-link:hover{background:var(--color-sunken)}
+.settings-workspace-nav[aria-current=page]{background:color-mix(in srgb,var(--color-primary) 13%,var(--color-surface));color:var(--color-primary);font-weight:650}
+.settings-workspace :is(button,a,summary):focus-visible{outline:2px solid var(--color-primary);outline-offset:1px}
+.settings-workspace-link{display:flex;align-items:center;justify-content:space-between;gap:.625rem;min-height:2.75rem;width:100%;border-radius:.375rem;text-align:start;padding:.4375rem .375rem;color:var(--color-fg);font-size:.8125rem}
+/* Fix 927: a value that was not saved */
+div:has(> [data-save-error]) > label :is(input,select,textarea){border-color:var(--color-danger)}
+.settings-workspace [data-einvoice-settings] :is(input,select){max-width:100%}
+@media(min-width:64rem){.settings-workspace:not([data-settings-overview]){grid-template-columns:13rem minmax(0,1fr)}}
+@media(min-width:90rem){.settings-workspace:not([data-settings-overview]){grid-template-columns:14rem minmax(0,1fr)}}
+@media print{.settings-workspace{display:block}}
+
+/* Fix 787: the amount box of the petty cash entry fills its line on a phone */
+.sjmr-petty-stack .sjmr-calculator-amount { width:100%; }
+.sjmr-petty-stack .sjmr-calculator-amount input { width:100% !important; }
+
+@media (min-width: 700px) {
+  .sjmr-form-dialog-overlay:has([data-petty-entry]) {
+    justify-items: end;
+    padding: 0;
+  }
+  .sjmr-form-dialog:has([data-petty-entry]) {
+    width: min(100%, 34rem);
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+}
+
+/* Fix 853: the dark design of the phone app (screen only; paper stays paper). */
+@media screen {
+  html[data-sjmr-dark] :focus-visible { outline-color:var(--color-primary) }
+  html[data-sjmr-dark] :is(input, select, textarea):not([type=checkbox], [type=radio], [type=range], [data-light-screen] *) { background-color:#131c25 }
+  html[data-sjmr-dark] :is(input, textarea)::placeholder { color:var(--color-subtle); opacity:1 }
+  html[data-sjmr-dark] :is(input, select, textarea):focus { border-color:var(--color-primary) }
+  html[data-sjmr-dark] .bg-ink { background-color:#121b24 }
+  html[data-sjmr-dark] header .rounded-full.bg-ink { background-color:#2b4a5a }
+
+  /* black currency pictures (dirham, rupee) follow the text; dark on a filled button */
+  html[data-sjmr-dark] :is(.money-mark, img[src="/dirham.svg"], img[src="/rupee.svg"]) { filter:brightness(0) invert(.93) }
+  html[data-sjmr-dark] .bg-primary :is(.money-mark, img[src="/dirham.svg"], img[src="/rupee.svg"]) { filter:none }
+
+  /* fixed light colours of the entry forms and lists */
+  html[data-sjmr-dark] [class~="bg-[#F5F7FA]"] { background-color:transparent }
+  html[data-sjmr-dark] [class~="bg-[#F5F7FA]/95"] { background-color:color-mix(in oklab, var(--color-bg) 95%, transparent) }
+  html[data-sjmr-dark] [class~="hover:bg-[#F5F7FA]"]:hover { background-color:var(--color-sunken) }
+  html[data-sjmr-dark] :is([data-sales-entry], [data-money-entry], .sjmr-main) .bg-white:not(.invoice-a4 *, [data-light-screen] *) { background-color:var(--color-sunken) }
+  html[data-sjmr-dark] :is([class~="bg-white/70"], [class~="bg-white/80"]) { background-color:var(--color-surface) }
+  html[data-sjmr-dark] :is([class~="text-[#111827]"], [class~="text-[#1c2430]"]) { color:var(--color-fg) }
+  html[data-sjmr-dark] [class~="text-[#6B7280]"] { color:var(--color-muted) }
+  html[data-sjmr-dark] [class~="bg-[#f4f6f8]"] { background-color:var(--color-sunken) }
+  html[data-sjmr-dark] [class~="border-[#8b97a3]"] { border-color:var(--color-border-strong) }
+  html[data-sjmr-dark] [class~="bg-[#e1f2f0]"] { background-color:#173a3a }
+  html[data-sjmr-dark] [class~="text-[#07564f]"] { color:var(--color-primary) }
+  html[data-sjmr-dark] [class~="bg-[#efeae2]"] { background-color:#0c1319 }
+  html[data-sjmr-dark] [class~="bg-[#dff4ec]"] { background-color:#17413a; color:var(--color-fg) }
+  html[data-sjmr-dark] .doc-lines.doc-new .doc-incl { background:var(--color-sunken) }
+  html[data-sjmr-dark] .doc-lines.doc-new .doc-incl:has(input:checked) { background:#173a3a; border-color:var(--color-primary) }
+  html[data-sjmr-dark] .doc-lines.doc-new > tbody > tr:not(.doc-detail) > td :is(input:not([type="checkbox"]), select) { background-color:#131c25 }
+  html[data-sjmr-dark] .doc-lines.doc-new > tbody > tr:not(.doc-detail) > td input[readonly] { background-color:var(--color-sunken) }
+  html[data-sjmr-dark] .sjmr-history-table th { background:var(--color-sunken) }
+  html[data-sjmr-dark] :is(.sjmr-history-table .history-selected, .sjmr-history-table tbody tr:hover) { background:#173a3a }
+  html[data-sjmr-dark] .sjmr-history-footer { background:var(--color-surface) }
+  html[data-sjmr-dark] :is([class~="text-red-600"], [class~="text-red-700"]) { color:var(--color-danger) }
+  html[data-sjmr-dark] :is([class~="text-green-700"], [class~="text-emerald-800"]) { color:var(--color-success) }
+  html[data-sjmr-dark] :is([class~="text-amber-700"], [class~="text-amber-800"]) { color:var(--color-warn) }
+
+  /* the bars of the Android app: older apps draw their menu with a dark text */
+  html[data-sjmr-dark] .sjmr-android-tools nav { background:#22303d; color:var(--color-fg); box-shadow:0 12px 32px #0009 }
+  html[data-sjmr-dark] .sjmr-android-tools nav button:active { background:#ffffff14; border-radius:8px }
+  html[data-sjmr-dark] .sjmr-android-modes [data-active=true] { color:var(--color-primary) }
+  html[data-sjmr-dark] .sjmr-android-modes [data-active=false] { color:var(--color-subtle) }
+
+  /* a document or report preview is white paper with the normal light colours */
+  html[data-sjmr-dark] :is(.invoice-a4, .print-stage, .invoice-preview-wrap .invoice-a4, [data-light-screen]) {
+    color-scheme:light;
+    --color-bg:#f3efe6; --color-surface:#fffcf7; --color-sunken:#e8e2d4; --color-fg:#14202b; --color-muted:#5c6b75; --color-subtle:#8a959c;
+    --color-primary:#0e7c7b; --color-primary-fg:#f4fffe; --color-border:color-mix(in oklab, #0c1f2e 12%, transparent); --color-border-strong:color-mix(in oklab, #0c1f2e 22%, transparent);
+    --color-danger:#b42318; --color-danger-bg:#fde8e6; --color-success:#1b7a4e; --color-success-bg:#e4f5ec; --color-warn:#9a6b12; --color-warn-bg:#f8efd6
+  }
+  html[data-sjmr-dark] :is(.invoice-a4, [data-light-screen]) :is(.money-mark, img[src="/dirham.svg"], img[src="/rupee.svg"]) { filter:none }
+}
+
+/* Fix 855: the compact sales and purchase forms of the PC; stock and last price sit under the item box, so a line starts at the top */
+@media (min-width: 640px) {
+  [data-compact] { max-width:80rem }
+  [data-compact] > :not([hidden]) ~ :not([hidden]) { margin-top:.75rem }
+  [data-compact] > .doc-head.doc-head { margin-top:0 }
+  [data-compact] .doc-lines.doc-new td { padding:4px 6px }
+  [data-compact] .doc-lines.doc-new > tbody > tr:not(.doc-detail) > td :is(input:not([type="checkbox"]), select) { height:2.25rem; min-height:2.25rem }
+  [data-compact] .doc-lines.doc-new .doc-rate-row { min-height:2.25rem }
+  [data-compact] .doc-lines.doc-new th { padding-bottom:5px }
+  /* Fix 858: credit and debit notes */
+  [data-compact][data-wide] { max-width:none }
+  [data-compact] [data-inline-fields] label { display:flex; align-items:center; gap:.5rem }
+  [data-compact] [data-inline-fields] label > span:first-child { margin:0; white-space:nowrap }
+  [data-compact] [data-inline-fields] :is(select, input) { width:13rem; height:2.25rem; min-height:2.25rem; padding-block:0 }
+  [data-compact] fieldset > :not([hidden]) ~ :not([hidden]) { margin-top:.75rem }
+  [data-compact] .sjmr-credit-table th { padding:6px 10px }
+  [data-compact] .sjmr-credit-table td { padding:4px 10px; vertical-align:middle }
+  [data-compact] .sjmr-credit-table td input[type=number] { height:2.25rem; min-height:2.25rem }
+  [data-compact] .doc-lines.doc-new > tbody > tr:not(.doc-detail) > td { vertical-align:top }
+  /* Fix 863: receipts and payments */
+  [data-money-compact] :is([data-money-head], [data-money-description]) :is(input:not([type=checkbox]), select) { height:2.5rem; min-height:2.5rem }
+  [data-compact] .doc-lines.doc-new > tbody > tr:not(.doc-detail) > td:is([data-cell="n"], [data-cell="amt"], [data-cell="details"], [data-cell="del"]) { line-height:2.25rem }
+}
+
+/* Fix 863: the amount is the first thing to read and type on a receipt or payment */
+[data-money-amount] input { text-align:right; font-weight:700; font-size:1.125rem; font-variant-numeric:tabular-nums; border-color:var(--color-primary) }
+[data-money-phone] [data-money-amount] input { font-size:1.5rem; min-height:3rem }
+
+/* Fix 859: the list screens (invoices, bills, notes, receipts, payments, customers, vendors, items). One line above the list for the
+   search box, the filter buttons and Columns; headings in normal letters, in line with the data; rows of 44 px; the three-dot menu
+   always in view; a total line with a double rule. The phone cards (below 640 px) are not touched. */
+.sjmr-list-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.sjmr-list-search {
+  position: relative;
+  flex: 1 1 14rem;
+  width: auto;
+  max-width: 24rem;
+}
+.sjmr-list-columns {
+  margin-inline-start: auto;
+}
+.sjmr-list-bar .sjmr-columns-button {
+  min-height: 2.5rem;
+  border-color: var(--color-border);
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+.sjmr-list-bar .sjmr-columns-button:hover,
+.sjmr-list-bar .sjmr-columns-button[aria-expanded="true"] {
+  background: var(--color-surface);
+  color: var(--color-fg);
+}
+.sjmr-list-filter {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--color-sunken);
+}
+.sjmr-list-filter > button {
+  min-height: 2.125rem;
+  padding-inline: 0.75rem;
+  border-radius: 7px;
+  color: color-mix(in oklab, var(--color-fg) 78%, var(--color-sunken));
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.sjmr-list-filter > button small {
+  margin-inline-start: 0.4rem;
+  font-size: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.sjmr-list-filter > button[data-late] small {
+  color: var(--color-danger);
+}
+.sjmr-list-filter > button:hover {
+  color: var(--color-fg);
+}
+.sjmr-list-filter > button[aria-pressed="true"] {
+  background: var(--color-surface);
+  color: var(--color-fg);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+.sjmr-list-filter > button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+.sjmr-list-status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+.sjmr-list-status > [data-tone] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.375rem;
+  padding-inline: 0.5rem;
+  border-radius: 6px;
+  background: var(--color-sunken);
+  color: var(--color-fg);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.sjmr-list-status > [data-tone="warn"] {
+  background: var(--color-warn-bg);
+  color: var(--color-warn);
+}
+.sjmr-list-status > [data-tone="danger"] {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+.sjmr-list-status > [data-tone="success"] {
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+.sjmr-list-status > [data-tone="success"]::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-success);
+}
+.sjmr-list-late {
+  color: var(--color-danger);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sjmr-list-act {
+  display: flex;
+  justify-content: flex-end;
+}
+.sjmr-list-act > div {
+  flex: none;
+}
+.sjmr-list-total {
+  display: inline-block;
+  padding-bottom: 2px;
+  border-bottom: 3px double currentColor;
+  font-weight: 600;
+}
+@keyframes sjmr-list-edge {
+  0%, 96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (min-width: 641px) {
+  .sjmr-list-bar input:not([type="checkbox"]) {
+    min-height: 2.5rem;
+    height: 2.5rem;
+  }
+  .sjmr-list.sjmr-cols input[type="checkbox"] {
+    display: block;
+  }
+  .sjmr-list.sjmr-cols > table > thead > tr > th {
+    height: 2.5rem;
+    padding: 0 0.75rem;
+    vertical-align: middle;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .sjmr-list.sjmr-cols > table > thead .sjmr-sort {
+    margin-inline: -0.35rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .sjmr-list.sjmr-cols > table > thead .sjmr-sort[aria-pressed="true"] {
+    color: var(--color-fg);
+  }
+  .sjmr-list.sjmr-cols > table > thead:not(:hover, :focus-within) .sjmr-column-grip::before {
+    border-color: transparent;
+  }
+}
+@media (min-width: 861px) {
+  .sjmr-list.sjmr-cols > table > tbody > tr > td {
+    height: 2.75rem;
+    padding: 0.25rem 0.75rem;
+    vertical-align: middle;
+  }
+  .sjmr-list.sjmr-cols > table > tfoot > tr > td {
+    height: 3rem;
+    padding: 0.25rem 0.75rem;
+    border-top: 1px solid var(--color-border-strong);
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    vertical-align: middle;
+  }
+  .sjmr-list.sjmr-cols > table > tfoot > tr > td.is-money {
+    color: var(--color-fg);
+    font-size: 0.875rem;
+  }
+  .sjmr-list.sjmr-cols > table > * > tr > .is-actions {
+    position: sticky;
+    inset-inline-end: 0;
+    z-index: 1;
+    padding-inline: 0.625rem;
+    background: var(--color-surface);
+  }
+  /* A soft edge beside the menu column while more columns are hidden behind it. */
+  @supports (animation-timeline: scroll()) {
+    .sjmr-list.sjmr-cols > table > * > tr > .is-actions::before {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 100%;
+      width: 10px;
+      background: linear-gradient(to right, transparent, color-mix(in oklab, var(--color-ink) 16%, transparent));
+      opacity: 0;
+      pointer-events: none;
+      animation: sjmr-list-edge linear both;
+      animation-timeline: scroll(nearest inline);
+    }
+  }
+  .sjmr-list.sjmr-cols .is-actions .sjmr-list-act-note {
+    position: absolute;
+    inset-inline-end: 100%;
+    padding-inline: 0.5rem;
+    background: var(--color-surface);
+  }
+  .sjmr-list.sjmr-cols > table > tbody > tr:hover > .is-actions {
+    background: color-mix(in oklab, var(--color-sunken) 60%, var(--color-surface));
+  }
+}
+@media (max-width: 860px) {
+  html:not(.sjmr-hscroll) .sjmr-list.sjmr-cols > table > tfoot {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .sjmr-list-search {
+    max-width: none;
+  }
+}
+@media print {
+  .sjmr-list-bar {
+    display: none;
+  }
+  .sjmr-list.sjmr-cols > table > tfoot {
+    display: table-row-group;
+  }
+}
+
+/* Fix 885: iPhone and iPad only (no other browser knows this property). A box with letters under 16px makes Safari zoom the whole page in and leave it there. */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 820px) {
+    input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea { font-size: 16px !important; }
+    input[type="date"], input[type="time"], input[type="month"] { min-width: 0; }
+    input::-webkit-date-and-time-value { text-align: start; min-height: 1.4em; }
+  }
+}

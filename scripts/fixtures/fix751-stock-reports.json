@@ -1,0 +1,3828 @@
+{
+ "FIFO summary 2026-01-01>2026-12-31 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Category",
+   "Qty",
+   "Value",
+   "Carrying cost"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "Parts",
+    "10",
+    "133.49",
+    "13.3490"
+   ],
+   [
+    "B1",
+    "Pump",
+    "Parts",
+    "4",
+    "18.00",
+    "4.5000"
+   ],
+   [
+    "C1",
+    "Later only",
+    "Parts",
+    "3",
+    "12.00",
+    "4.0000"
+   ],
+   [
+    "D1",
+    "Untouched",
+    "Parts",
+    "5",
+    "10.00",
+    "2.0000"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post."
+ },
+ "FIFO summary 2026-02-01>2026-04-30 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Category",
+   "Qty",
+   "Value",
+   "Carrying cost"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "Parts",
+    "12",
+    "138.00",
+    "11.5000"
+   ],
+   [
+    "B1",
+    "Pump",
+    "Parts",
+    "4",
+    "20.00",
+    "5.0000"
+   ],
+   [
+    "C1",
+    "Later only",
+    "Parts",
+    "0",
+    "0.00",
+    "0.0000"
+   ],
+   [
+    "D1",
+    "Untouched",
+    "Parts",
+    "5",
+    "10.00",
+    "2.0000"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post."
+ },
+ "FIFO summary 2025-01-01>2025-12-31 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Category",
+   "Qty",
+   "Value",
+   "Carrying cost"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "Parts",
+    "0",
+    "0.00",
+    "0.0000"
+   ],
+   [
+    "B1",
+    "Pump",
+    "Parts",
+    "6",
+    "30.00",
+    "5.0000"
+   ],
+   [
+    "C1",
+    "Later only",
+    "Parts",
+    "0",
+    "0.00",
+    "0.0000"
+   ],
+   [
+    "D1",
+    "Untouched",
+    "Parts",
+    "5",
+    "10.00",
+    "2.0000"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post."
+ },
+ "FIFO summary 2026-03-15>2026-03-15 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Category",
+   "Qty",
+   "Value",
+   "Carrying cost"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "Parts",
+    "12",
+    "133.00",
+    "11.0833"
+   ],
+   [
+    "B1",
+    "Pump",
+    "Parts",
+    "4",
+    "20.00",
+    "5.0000"
+   ],
+   [
+    "C1",
+    "Later only",
+    "Parts",
+    "0",
+    "0.00",
+    "0.0000"
+   ],
+   [
+    "D1",
+    "Untouched",
+    "Parts",
+    "5",
+    "10.00",
+    "2.0000"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post."
+ },
+ "FIFO valuation 2026-01-01>2026-12-31 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Category",
+   "Qty",
+   "Value",
+   "Carrying cost"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "Parts",
+    "10",
+    "133.49",
+    "13.3490"
+   ],
+   [
+    "B1",
+    "Pump",
+    "Parts",
+    "4",
+    "18.00",
+    "4.5000"
+   ],
+   [
+    "C1",
+    "Later only",
+    "Parts",
+    "3",
+    "12.00",
+    "4.0000"
+   ],
+   [
+    "D1",
+    "Untouched",
+    "Parts",
+    "5",
+    "10.00",
+    "2.0000"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post."
+ },
+ "FIFO valuation 2026-02-01>2026-04-30 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Category",
+   "Qty",
+   "Value",
+   "Carrying cost"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "Parts",
+    "12",
+    "138.00",
+    "11.5000"
+   ],
+   [
+    "B1",
+    "Pump",
+    "Parts",
+    "4",
+    "20.00",
+    "5.0000"
+   ],
+   [
+    "C1",
+    "Later only",
+    "Parts",
+    "0",
+    "0.00",
+    "0.0000"
+   ],
+   [
+    "D1",
+    "Untouched",
+    "Parts",
+    "5",
+    "10.00",
+    "2.0000"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post."
+ },
+ "FIFO valuation 2025-01-01>2025-12-31 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Category",
+   "Qty",
+   "Value",
+   "Carrying cost"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "Parts",
+    "0",
+    "0.00",
+    "0.0000"
+   ],
+   [
+    "B1",
+    "Pump",
+    "Parts",
+    "6",
+    "30.00",
+    "5.0000"
+   ],
+   [
+    "C1",
+    "Later only",
+    "Parts",
+    "0",
+    "0.00",
+    "0.0000"
+   ],
+   [
+    "D1",
+    "Untouched",
+    "Parts",
+    "5",
+    "10.00",
+    "2.0000"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post."
+ },
+ "FIFO valuation 2026-03-15>2026-03-15 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Category",
+   "Qty",
+   "Value",
+   "Carrying cost"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "Parts",
+    "12",
+    "133.00",
+    "11.0833"
+   ],
+   [
+    "B1",
+    "Pump",
+    "Parts",
+    "4",
+    "20.00",
+    "5.0000"
+   ],
+   [
+    "C1",
+    "Later only",
+    "Parts",
+    "0",
+    "0.00",
+    "0.0000"
+   ],
+   [
+    "D1",
+    "Untouched",
+    "Parts",
+    "5",
+    "10.00",
+    "2.0000"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post."
+ },
+ "FIFO ledger 2026-01-01>2026-12-31 a": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [
+   [
+    "2026-01-01",
+    "Opening",
+    "",
+    "",
+    "",
+    "0",
+    "0.00"
+   ],
+   [
+    "2026-01-05",
+    "Purchase SUP-1",
+    "10",
+    "",
+    "100.00",
+    "10",
+    "100.00"
+   ],
+   [
+    "2026-02-10",
+    "Invoice I-1",
+    "",
+    "4",
+    "40.00",
+    "6",
+    "60.00"
+   ],
+   [
+    "2026-03-15",
+    "Purchase SUP-2",
+    "5",
+    "",
+    "60.00",
+    "11",
+    "120.00"
+   ],
+   [
+    "2026-03-15",
+    "Purchase",
+    "1",
+    "",
+    "13.00",
+    "12",
+    "133.00"
+   ],
+   [
+    "2026-04-01",
+    "Value adjustment",
+    "",
+    "",
+    "5.00",
+    "12",
+    "138.00"
+   ],
+   [
+    "2026-05-01",
+    "Invoice I-2",
+    "",
+    "4",
+    "44.00",
+    "8",
+    "94.00"
+   ],
+   [
+    "2026-11-20",
+    "Purchase",
+    "2",
+    "",
+    "28.00",
+    "10",
+    "122.00"
+   ],
+   [
+    "2026-12-05",
+    "Value adjustment",
+    "",
+    "",
+    "9.00",
+    "10",
+    "131.00"
+   ]
+  ],
+  "note": "A1 Filter · NOS · FIFO. Posted movement cost, not today's master cost. A value row changes carrying value only."
+ },
+ "FIFO ledger 2026-01-01>2026-12-31 b": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [
+   [
+    "2026-01-01",
+    "Opening",
+    "",
+    "",
+    "",
+    "6",
+    "30.00"
+   ],
+   [
+    "2026-03-03",
+    "Invoice I-3",
+    "",
+    "2",
+    "10.00",
+    "4",
+    "20.00"
+   ],
+   [
+    "2026-06-01",
+    "Value adjustment",
+    "",
+    "",
+    "-2.00",
+    "4",
+    "18.00"
+   ]
+  ],
+  "note": "B1 Pump · NOS · FIFO. Posted movement cost, not today's master cost. A value row changes carrying value only."
+ },
+ "FIFO ledger 2026-01-01>2026-12-31 ": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [],
+  "note": "Choose an item. The inventory list opens this ledger for the item you click."
+ },
+ "FIFO ledger 2026-02-01>2026-04-30 a": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [
+   [
+    "2026-02-01",
+    "Opening",
+    "",
+    "",
+    "",
+    "10",
+    "100.00"
+   ],
+   [
+    "2026-02-10",
+    "Invoice I-1",
+    "",
+    "4",
+    "40.00",
+    "6",
+    "60.00"
+   ],
+   [
+    "2026-03-15",
+    "Purchase SUP-2",
+    "5",
+    "",
+    "60.00",
+    "11",
+    "120.00"
+   ],
+   [
+    "2026-03-15",
+    "Purchase",
+    "1",
+    "",
+    "13.00",
+    "12",
+    "133.00"
+   ],
+   [
+    "2026-04-01",
+    "Value adjustment",
+    "",
+    "",
+    "5.00",
+    "12",
+    "138.00"
+   ]
+  ],
+  "note": "A1 Filter · NOS · FIFO. Posted movement cost, not today's master cost. A value row changes carrying value only."
+ },
+ "FIFO ledger 2026-02-01>2026-04-30 b": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [
+   [
+    "2026-02-01",
+    "Opening",
+    "",
+    "",
+    "",
+    "6",
+    "30.00"
+   ],
+   [
+    "2026-03-03",
+    "Invoice I-3",
+    "",
+    "2",
+    "10.00",
+    "4",
+    "20.00"
+   ]
+  ],
+  "note": "B1 Pump · NOS · FIFO. Posted movement cost, not today's master cost. A value row changes carrying value only."
+ },
+ "FIFO ledger 2026-02-01>2026-04-30 ": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [],
+  "note": "Choose an item. The inventory list opens this ledger for the item you click."
+ },
+ "FIFO ledger 2025-01-01>2025-12-31 a": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [
+   [
+    "2025-01-01",
+    "Opening",
+    "",
+    "",
+    "",
+    "0",
+    "0.00"
+   ]
+  ],
+  "note": "A1 Filter · NOS · FIFO. Posted movement cost, not today's master cost. A value row changes carrying value only."
+ },
+ "FIFO ledger 2025-01-01>2025-12-31 b": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [
+   [
+    "2025-01-01",
+    "Opening",
+    "",
+    "",
+    "",
+    "0",
+    "0.00"
+   ],
+   [
+    "2025-12-30",
+    "Purchase",
+    "6",
+    "",
+    "30.00",
+    "6",
+    "30.00"
+   ]
+  ],
+  "note": "B1 Pump · NOS · FIFO. Posted movement cost, not today's master cost. A value row changes carrying value only."
+ },
+ "FIFO ledger 2025-01-01>2025-12-31 ": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [],
+  "note": "Choose an item. The inventory list opens this ledger for the item you click."
+ },
+ "FIFO ledger 2026-03-15>2026-03-15 a": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [
+   [
+    "2026-03-15",
+    "Opening",
+    "",
+    "",
+    "",
+    "6",
+    "60.00"
+   ],
+   [
+    "2026-03-15",
+    "Purchase SUP-2",
+    "5",
+    "",
+    "60.00",
+    "11",
+    "120.00"
+   ],
+   [
+    "2026-03-15",
+    "Purchase",
+    "1",
+    "",
+    "13.00",
+    "12",
+    "133.00"
+   ]
+  ],
+  "note": "A1 Filter · NOS · FIFO. Posted movement cost, not today's master cost. A value row changes carrying value only."
+ },
+ "FIFO ledger 2026-03-15>2026-03-15 b": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [
+   [
+    "2026-03-15",
+    "Opening",
+    "",
+    "",
+    "",
+    "4",
+    "20.00"
+   ]
+  ],
+  "note": "B1 Pump · NOS · FIFO. Posted movement cost, not today's master cost. A value row changes carrying value only."
+ },
+ "FIFO ledger 2026-03-15>2026-03-15 ": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [],
+  "note": "Choose an item. The inventory list opens this ledger for the item you click."
+ },
+ "FIFO average 2026-01-01>2026-12-31 ": {
+  "headers": [
+   "Date",
+   "Item",
+   "Quantity",
+   "Average",
+   "Source"
+  ],
+  "rows": [
+   [
+    "2026-01-05",
+    "A1",
+    "10",
+    "10.0000",
+    "SUP-1"
+   ],
+   [
+    "2026-02-10",
+    "A1",
+    "6",
+    "10.0000",
+    "I-1"
+   ],
+   [
+    "2026-03-15",
+    "A1",
+    "11",
+    "10.9091",
+    "SUP-2"
+   ],
+   [
+    "2026-03-15",
+    "A1",
+    "12",
+    "11.0833",
+    ""
+   ],
+   [
+    "2026-04-01",
+    "A1",
+    "12",
+    "11.5000",
+    "Value adjustment"
+   ],
+   [
+    "2026-05-01",
+    "A1",
+    "8",
+    "11.5000",
+    "I-2"
+   ],
+   [
+    "2026-11-20",
+    "A1",
+    "10",
+    "12.0000",
+    ""
+   ],
+   [
+    "2026-12-05",
+    "A1",
+    "10",
+    "12.9000",
+    "Value adjustment"
+   ],
+   [
+    "2026-03-03",
+    "B1",
+    "4",
+    "5.0000",
+    "I-3"
+   ],
+   [
+    "2026-06-01",
+    "B1",
+    "4",
+    "4.5000",
+    "Value adjustment"
+   ],
+   [
+    "2026-12-01",
+    "C1",
+    "3",
+    "4.0000",
+    ""
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Moving-average history is not the posting method. FIFO layers are on the layer report."
+ },
+ "FIFO average 2026-02-01>2026-04-30 ": {
+  "headers": [
+   "Date",
+   "Item",
+   "Quantity",
+   "Average",
+   "Source"
+  ],
+  "rows": [
+   [
+    "2026-02-10",
+    "A1",
+    "6",
+    "10.0000",
+    "I-1"
+   ],
+   [
+    "2026-03-15",
+    "A1",
+    "11",
+    "10.9091",
+    "SUP-2"
+   ],
+   [
+    "2026-03-15",
+    "A1",
+    "12",
+    "11.0833",
+    ""
+   ],
+   [
+    "2026-04-01",
+    "A1",
+    "12",
+    "11.5000",
+    "Value adjustment"
+   ],
+   [
+    "2026-03-03",
+    "B1",
+    "4",
+    "5.0000",
+    "I-3"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Moving-average history is not the posting method. FIFO layers are on the layer report."
+ },
+ "FIFO average 2025-01-01>2025-12-31 ": {
+  "headers": [
+   "Date",
+   "Item",
+   "Quantity",
+   "Average",
+   "Source"
+  ],
+  "rows": [
+   [
+    "2025-12-30",
+    "B1",
+    "6",
+    "5.0000",
+    ""
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Moving-average history is not the posting method. FIFO layers are on the layer report."
+ },
+ "FIFO average 2026-03-15>2026-03-15 ": {
+  "headers": [
+   "Date",
+   "Item",
+   "Quantity",
+   "Average",
+   "Source"
+  ],
+  "rows": [
+   [
+    "2026-03-15",
+    "A1",
+    "11",
+    "10.9091",
+    "SUP-2"
+   ],
+   [
+    "2026-03-15",
+    "A1",
+    "12",
+    "11.0833",
+    ""
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Moving-average history is not the posting method. FIFO layers are on the layer report."
+ },
+ "FIFO profit 2026-01-01>2026-12-31 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Sold qty",
+   "Net sales",
+   "COGS",
+   "Gross profit"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "17",
+    "1169.00",
+    "84.00",
+    "1085.00"
+   ],
+   [
+    "B1",
+    "Pump",
+    "3",
+    "37.00",
+    "10.00",
+    "27.00"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Sales exclude VAT. COGS is the cost posted on stock issues in the period."
+ },
+ "FIFO profit 2026-02-01>2026-04-30 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Sold qty",
+   "Net sales",
+   "COGS",
+   "Gross profit"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "13",
+    "1079.00",
+    "40.00",
+    "1039.00"
+   ],
+   [
+    "B1",
+    "Pump",
+    "2",
+    "25.00",
+    "10.00",
+    "15.00"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Sales exclude VAT. COGS is the cost posted on stock issues in the period."
+ },
+ "FIFO profit 2025-01-01>2025-12-31 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Sold qty",
+   "Net sales",
+   "COGS",
+   "Gross profit"
+  ],
+  "rows": [],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Sales exclude VAT. COGS is the cost posted on stock issues in the period."
+ },
+ "FIFO profit 2026-03-15>2026-03-15 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Sold qty",
+   "Net sales",
+   "COGS",
+   "Gross profit"
+  ],
+  "rows": [],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Sales exclude VAT. COGS is the cost posted on stock issues in the period."
+ },
+ "FIFO moves 2026-01-01>2026-12-31 ": {
+  "headers": [
+   "Date",
+   "Item",
+   "Type",
+   "Quantity",
+   "Cost",
+   "Reference"
+  ],
+  "rows": [
+   [
+    "2026-01-05",
+    "A1 Filter",
+    "IN",
+    "10",
+    "100.00",
+    "SUP-1"
+   ],
+   [
+    "2026-02-10",
+    "A1 Filter",
+    "OUT",
+    "4",
+    "40.00",
+    "I-1"
+   ],
+   [
+    "2026-03-03",
+    "B1 Pump",
+    "OUT",
+    "2",
+    "10.00",
+    "I-3"
+   ],
+   [
+    "2026-03-15",
+    "A1 Filter",
+    "IN",
+    "5",
+    "60.00",
+    "SUP-2"
+   ],
+   [
+    "2026-03-15",
+    "A1 Filter",
+    "IN",
+    "1",
+    "13.00",
+    ""
+   ],
+   [
+    "2026-05-01",
+    "A1 Filter",
+    "OUT",
+    "4",
+    "44.00",
+    "I-2"
+   ],
+   [
+    "2026-11-20",
+    "A1 Filter",
+    "IN",
+    "2",
+    "28.00",
+    ""
+   ],
+   [
+    "2026-12-01",
+    "C1 Later only",
+    "IN",
+    "3",
+    "12.00",
+    ""
+   ],
+   [
+    "2026-04-01",
+    "A1 Filter",
+    "VALUE",
+    "",
+    "5.00",
+    "Value adjustment"
+   ],
+   [
+    "2026-06-01",
+    "B1 Pump",
+    "VALUE",
+    "",
+    "-2.00",
+    "Value adjustment"
+   ],
+   [
+    "2026-12-05",
+    "A1 Filter",
+    "VALUE",
+    "",
+    "9.00",
+    "Value adjustment"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post."
+ },
+ "FIFO moves 2026-02-01>2026-04-30 ": {
+  "headers": [
+   "Date",
+   "Item",
+   "Type",
+   "Quantity",
+   "Cost",
+   "Reference"
+  ],
+  "rows": [
+   [
+    "2026-02-10",
+    "A1 Filter",
+    "OUT",
+    "4",
+    "40.00",
+    "I-1"
+   ],
+   [
+    "2026-03-03",
+    "B1 Pump",
+    "OUT",
+    "2",
+    "10.00",
+    "I-3"
+   ],
+   [
+    "2026-03-15",
+    "A1 Filter",
+    "IN",
+    "5",
+    "60.00",
+    "SUP-2"
+   ],
+   [
+    "2026-03-15",
+    "A1 Filter",
+    "IN",
+    "1",
+    "13.00",
+    ""
+   ],
+   [
+    "2026-04-01",
+    "A1 Filter",
+    "VALUE",
+    "",
+    "5.00",
+    "Value adjustment"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post."
+ },
+ "FIFO moves 2025-01-01>2025-12-31 ": {
+  "headers": [
+   "Date",
+   "Item",
+   "Type",
+   "Quantity",
+   "Cost",
+   "Reference"
+  ],
+  "rows": [
+   [
+    "2025-12-30",
+    "B1 Pump",
+    "IN",
+    "6",
+    "30.00",
+    ""
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post."
+ },
+ "FIFO moves 2026-03-15>2026-03-15 ": {
+  "headers": [
+   "Date",
+   "Item",
+   "Type",
+   "Quantity",
+   "Cost",
+   "Reference"
+  ],
+  "rows": [
+   [
+    "2026-03-15",
+    "A1 Filter",
+    "IN",
+    "5",
+    "60.00",
+    "SUP-2"
+   ],
+   [
+    "2026-03-15",
+    "A1 Filter",
+    "IN",
+    "1",
+    "13.00",
+    ""
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post."
+ },
+ "FIFO age 2026-01-01>2026-12-31 ": {
+  "headers": [
+   "Item",
+   "Bucket",
+   "Quantity",
+   "Value",
+   "Basis"
+  ],
+  "rows": [
+   [
+    "A1 Filter",
+    "0–30",
+    "5",
+    "60.00",
+    "FIFO receipt age"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post."
+ },
+ "FIFO age 2026-02-01>2026-04-30 ": {
+  "headers": [
+   "Item",
+   "Bucket",
+   "Quantity",
+   "Value",
+   "Basis"
+  ],
+  "rows": [
+   [
+    "A1 Filter",
+    "0–30",
+    "5",
+    "60.00",
+    "FIFO receipt age"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post."
+ },
+ "FIFO age 2025-01-01>2025-12-31 ": {
+  "headers": [
+   "Item",
+   "Bucket",
+   "Quantity",
+   "Value",
+   "Basis"
+  ],
+  "rows": [
+   [
+    "A1 Filter",
+    "0–30",
+    "5",
+    "60.00",
+    "FIFO receipt age"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post."
+ },
+ "FIFO age 2026-03-15>2026-03-15 ": {
+  "headers": [
+   "Item",
+   "Bucket",
+   "Quantity",
+   "Value",
+   "Basis"
+  ],
+  "rows": [
+   [
+    "A1 Filter",
+    "0–30",
+    "5",
+    "60.00",
+    "FIFO receipt age"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post."
+ },
+ "FIFO low 2026-01-01>2026-12-31 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "On hand",
+   "Minimum",
+   "Short"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "7",
+    "10",
+    "3"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post."
+ },
+ "FIFO low 2026-02-01>2026-04-30 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "On hand",
+   "Minimum",
+   "Short"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "7",
+    "10",
+    "3"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post."
+ },
+ "FIFO low 2025-01-01>2025-12-31 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "On hand",
+   "Minimum",
+   "Short"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "7",
+    "10",
+    "3"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post."
+ },
+ "FIFO low 2026-03-15>2026-03-15 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "On hand",
+   "Minimum",
+   "Short"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "7",
+    "10",
+    "3"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post."
+ },
+ "FIFO detail 2026-01-01>2026-12-31 ": {
+  "headers": [
+   "Code",
+   "Item",
+   "Unit",
+   "Opening qty",
+   "Qty in",
+   "Purchase amount",
+   "Qty out",
+   "Sale amount",
+   "Closing qty"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "NOS",
+    "0",
+    "18",
+    "160.00",
+    "8",
+    "150.00",
+    "10"
+   ],
+   [
+    "B1",
+    "Pump",
+    "NOS",
+    "6",
+    "0",
+    "0.00",
+    "2",
+    "37.00",
+    "4"
+   ],
+   [
+    "C1",
+    "Later only",
+    "NOS",
+    "0",
+    "3",
+    "0.00",
+    "0",
+    "0.00",
+    "3"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Quantities are stock movements (sales, purchases, returns, adjustments). Amounts are invoice and bill lines without tax, sale amount net of credit note item lines (sales returns); cancelled documents are left out."
+ },
+ "FIFO detail 2026-02-01>2026-04-30 ": {
+  "headers": [
+   "Code",
+   "Item",
+   "Unit",
+   "Opening qty",
+   "Qty in",
+   "Purchase amount",
+   "Qty out",
+   "Sale amount",
+   "Closing qty"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "NOS",
+    "10",
+    "6",
+    "60.00",
+    "4",
+    "60.00",
+    "12"
+   ],
+   [
+    "B1",
+    "Pump",
+    "NOS",
+    "6",
+    "0",
+    "0.00",
+    "2",
+    "25.00",
+    "4"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Quantities are stock movements (sales, purchases, returns, adjustments). Amounts are invoice and bill lines without tax, sale amount net of credit note item lines (sales returns); cancelled documents are left out."
+ },
+ "FIFO detail 2025-01-01>2025-12-31 ": {
+  "headers": [
+   "Code",
+   "Item",
+   "Unit",
+   "Opening qty",
+   "Qty in",
+   "Purchase amount",
+   "Qty out",
+   "Sale amount",
+   "Closing qty"
+  ],
+  "rows": [
+   [
+    "B1",
+    "Pump",
+    "NOS",
+    "0",
+    "6",
+    "0.00",
+    "0",
+    "0.00",
+    "6"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Quantities are stock movements (sales, purchases, returns, adjustments). Amounts are invoice and bill lines without tax, sale amount net of credit note item lines (sales returns); cancelled documents are left out."
+ },
+ "FIFO detail 2026-03-15>2026-03-15 ": {
+  "headers": [
+   "Code",
+   "Item",
+   "Unit",
+   "Opening qty",
+   "Qty in",
+   "Purchase amount",
+   "Qty out",
+   "Sale amount",
+   "Closing qty"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "NOS",
+    "6",
+    "6",
+    "60.00",
+    "0",
+    "0.00",
+    "12"
+   ],
+   [
+    "B1",
+    "Pump",
+    "NOS",
+    "4",
+    "0",
+    "0.00",
+    "0",
+    "0.00",
+    "4"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Quantities are stock movements (sales, purchases, returns, adjustments). Amounts are invoice and bill lines without tax, sale amount net of credit note item lines (sales returns); cancelled documents are left out."
+ },
+ "FIFO party 2026-01-01>2026-12-31 a": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [
+   [
+    "Alpha",
+    "Customer",
+    "A1",
+    "Filter",
+    "3",
+    "60.00",
+    "",
+    ""
+   ],
+   [
+    "Beta",
+    "Customer",
+    "A1",
+    "Filter",
+    "4",
+    "90.00",
+    "",
+    ""
+   ],
+   [
+    "Gamma",
+    "Vendor",
+    "A1",
+    "Filter",
+    "",
+    "",
+    "15",
+    "160.00"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ },
+ "FIFO party 2026-01-01>2026-12-31 b": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [
+   [
+    "Alpha",
+    "Customer",
+    "B1",
+    "Pump",
+    "2",
+    "25.00",
+    "",
+    ""
+   ],
+   [
+    "Beta",
+    "Customer",
+    "B1",
+    "Pump",
+    "1",
+    "12.00",
+    "",
+    ""
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ },
+ "FIFO party 2026-01-01>2026-12-31 ": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [
+   [
+    "Alpha",
+    "Customer",
+    "A1",
+    "Filter",
+    "3",
+    "60.00",
+    "",
+    ""
+   ],
+   [
+    "Alpha",
+    "Customer",
+    "B1",
+    "Pump",
+    "2",
+    "25.00",
+    "",
+    ""
+   ],
+   [
+    "Beta",
+    "Customer",
+    "A1",
+    "Filter",
+    "4",
+    "90.00",
+    "",
+    ""
+   ],
+   [
+    "Beta",
+    "Customer",
+    "B1",
+    "Pump",
+    "1",
+    "12.00",
+    "",
+    ""
+   ],
+   [
+    "Gamma",
+    "Vendor",
+    "A1",
+    "Filter",
+    "",
+    "",
+    "15",
+    "160.00"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ },
+ "FIFO party 2026-02-01>2026-04-30 a": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [
+   [
+    "Alpha",
+    "Customer",
+    "A1",
+    "Filter",
+    "3",
+    "60.00",
+    "",
+    ""
+   ],
+   [
+    "Gamma",
+    "Vendor",
+    "A1",
+    "Filter",
+    "",
+    "",
+    "5",
+    "60.00"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ },
+ "FIFO party 2026-02-01>2026-04-30 b": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [
+   [
+    "Alpha",
+    "Customer",
+    "B1",
+    "Pump",
+    "2",
+    "25.00",
+    "",
+    ""
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ },
+ "FIFO party 2026-02-01>2026-04-30 ": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [
+   [
+    "Alpha",
+    "Customer",
+    "A1",
+    "Filter",
+    "3",
+    "60.00",
+    "",
+    ""
+   ],
+   [
+    "Alpha",
+    "Customer",
+    "B1",
+    "Pump",
+    "2",
+    "25.00",
+    "",
+    ""
+   ],
+   [
+    "Gamma",
+    "Vendor",
+    "A1",
+    "Filter",
+    "",
+    "",
+    "5",
+    "60.00"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ },
+ "FIFO party 2025-01-01>2025-12-31 a": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ },
+ "FIFO party 2025-01-01>2025-12-31 b": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ },
+ "FIFO party 2025-01-01>2025-12-31 ": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ },
+ "FIFO party 2026-03-15>2026-03-15 a": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [
+   [
+    "Gamma",
+    "Vendor",
+    "A1",
+    "Filter",
+    "",
+    "",
+    "5",
+    "60.00"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ },
+ "FIFO party 2026-03-15>2026-03-15 b": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ },
+ "FIFO party 2026-03-15>2026-03-15 ": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [
+   [
+    "Gamma",
+    "Vendor",
+    "A1",
+    "Filter",
+    "",
+    "",
+    "5",
+    "60.00"
+   ]
+  ],
+  "note": "Method FIFO · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ },
+ "MOVING_AVERAGE summary 2026-01-01>2026-12-31 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Category",
+   "Qty",
+   "Value",
+   "Carrying cost"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "Parts",
+    "10",
+    "129.00",
+    "12.9000"
+   ],
+   [
+    "B1",
+    "Pump",
+    "Parts",
+    "4",
+    "18.00",
+    "4.5000"
+   ],
+   [
+    "C1",
+    "Later only",
+    "Parts",
+    "3",
+    "12.00",
+    "4.0000"
+   ],
+   [
+    "D1",
+    "Untouched",
+    "Parts",
+    "5",
+    "10.00",
+    "2.0000"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post."
+ },
+ "MOVING_AVERAGE summary 2026-02-01>2026-04-30 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Category",
+   "Qty",
+   "Value",
+   "Carrying cost"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "Parts",
+    "12",
+    "138.00",
+    "11.5000"
+   ],
+   [
+    "B1",
+    "Pump",
+    "Parts",
+    "4",
+    "20.00",
+    "5.0000"
+   ],
+   [
+    "C1",
+    "Later only",
+    "Parts",
+    "0",
+    "0.00",
+    "0.0000"
+   ],
+   [
+    "D1",
+    "Untouched",
+    "Parts",
+    "5",
+    "10.00",
+    "2.0000"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post."
+ },
+ "MOVING_AVERAGE summary 2025-01-01>2025-12-31 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Category",
+   "Qty",
+   "Value",
+   "Carrying cost"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "Parts",
+    "0",
+    "0.00",
+    "0.0000"
+   ],
+   [
+    "B1",
+    "Pump",
+    "Parts",
+    "6",
+    "30.00",
+    "5.0000"
+   ],
+   [
+    "C1",
+    "Later only",
+    "Parts",
+    "0",
+    "0.00",
+    "0.0000"
+   ],
+   [
+    "D1",
+    "Untouched",
+    "Parts",
+    "5",
+    "10.00",
+    "2.0000"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post."
+ },
+ "MOVING_AVERAGE summary 2026-03-15>2026-03-15 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Category",
+   "Qty",
+   "Value",
+   "Carrying cost"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "Parts",
+    "12",
+    "133.00",
+    "11.0833"
+   ],
+   [
+    "B1",
+    "Pump",
+    "Parts",
+    "4",
+    "20.00",
+    "5.0000"
+   ],
+   [
+    "C1",
+    "Later only",
+    "Parts",
+    "0",
+    "0.00",
+    "0.0000"
+   ],
+   [
+    "D1",
+    "Untouched",
+    "Parts",
+    "5",
+    "10.00",
+    "2.0000"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post."
+ },
+ "MOVING_AVERAGE valuation 2026-01-01>2026-12-31 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Category",
+   "Qty",
+   "Value",
+   "Carrying cost"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "Parts",
+    "10",
+    "129.00",
+    "12.9000"
+   ],
+   [
+    "B1",
+    "Pump",
+    "Parts",
+    "4",
+    "18.00",
+    "4.5000"
+   ],
+   [
+    "C1",
+    "Later only",
+    "Parts",
+    "3",
+    "12.00",
+    "4.0000"
+   ],
+   [
+    "D1",
+    "Untouched",
+    "Parts",
+    "5",
+    "10.00",
+    "2.0000"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post."
+ },
+ "MOVING_AVERAGE valuation 2026-02-01>2026-04-30 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Category",
+   "Qty",
+   "Value",
+   "Carrying cost"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "Parts",
+    "12",
+    "138.00",
+    "11.5000"
+   ],
+   [
+    "B1",
+    "Pump",
+    "Parts",
+    "4",
+    "20.00",
+    "5.0000"
+   ],
+   [
+    "C1",
+    "Later only",
+    "Parts",
+    "0",
+    "0.00",
+    "0.0000"
+   ],
+   [
+    "D1",
+    "Untouched",
+    "Parts",
+    "5",
+    "10.00",
+    "2.0000"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post."
+ },
+ "MOVING_AVERAGE valuation 2025-01-01>2025-12-31 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Category",
+   "Qty",
+   "Value",
+   "Carrying cost"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "Parts",
+    "0",
+    "0.00",
+    "0.0000"
+   ],
+   [
+    "B1",
+    "Pump",
+    "Parts",
+    "6",
+    "30.00",
+    "5.0000"
+   ],
+   [
+    "C1",
+    "Later only",
+    "Parts",
+    "0",
+    "0.00",
+    "0.0000"
+   ],
+   [
+    "D1",
+    "Untouched",
+    "Parts",
+    "5",
+    "10.00",
+    "2.0000"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post."
+ },
+ "MOVING_AVERAGE valuation 2026-03-15>2026-03-15 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Category",
+   "Qty",
+   "Value",
+   "Carrying cost"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "Parts",
+    "12",
+    "133.00",
+    "11.0833"
+   ],
+   [
+    "B1",
+    "Pump",
+    "Parts",
+    "4",
+    "20.00",
+    "5.0000"
+   ],
+   [
+    "C1",
+    "Later only",
+    "Parts",
+    "0",
+    "0.00",
+    "0.0000"
+   ],
+   [
+    "D1",
+    "Untouched",
+    "Parts",
+    "5",
+    "10.00",
+    "2.0000"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post."
+ },
+ "MOVING_AVERAGE ledger 2026-01-01>2026-12-31 a": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [
+   [
+    "2026-01-01",
+    "Opening",
+    "",
+    "",
+    "",
+    "0",
+    "0.00"
+   ],
+   [
+    "2026-01-05",
+    "Purchase SUP-1",
+    "10",
+    "",
+    "100.00",
+    "10",
+    "100.00"
+   ],
+   [
+    "2026-02-10",
+    "Invoice I-1",
+    "",
+    "4",
+    "40.00",
+    "6",
+    "60.00"
+   ],
+   [
+    "2026-03-15",
+    "Purchase SUP-2",
+    "5",
+    "",
+    "60.00",
+    "11",
+    "120.00"
+   ],
+   [
+    "2026-03-15",
+    "Purchase",
+    "1",
+    "",
+    "13.00",
+    "12",
+    "133.00"
+   ],
+   [
+    "2026-04-01",
+    "Value adjustment",
+    "",
+    "",
+    "5.00",
+    "12",
+    "138.00"
+   ],
+   [
+    "2026-05-01",
+    "Invoice I-2",
+    "",
+    "4",
+    "44.00",
+    "8",
+    "94.00"
+   ],
+   [
+    "2026-11-20",
+    "Purchase",
+    "2",
+    "",
+    "28.00",
+    "10",
+    "122.00"
+   ],
+   [
+    "2026-12-05",
+    "Value adjustment",
+    "",
+    "",
+    "9.00",
+    "10",
+    "131.00"
+   ]
+  ],
+  "note": "A1 Filter · NOS · MOVING_AVERAGE. Posted movement cost, not today's master cost. A value row changes carrying value only."
+ },
+ "MOVING_AVERAGE ledger 2026-01-01>2026-12-31 b": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [
+   [
+    "2026-01-01",
+    "Opening",
+    "",
+    "",
+    "",
+    "6",
+    "30.00"
+   ],
+   [
+    "2026-03-03",
+    "Invoice I-3",
+    "",
+    "2",
+    "10.00",
+    "4",
+    "20.00"
+   ],
+   [
+    "2026-06-01",
+    "Value adjustment",
+    "",
+    "",
+    "-2.00",
+    "4",
+    "18.00"
+   ]
+  ],
+  "note": "B1 Pump · NOS · MOVING_AVERAGE. Posted movement cost, not today's master cost. A value row changes carrying value only."
+ },
+ "MOVING_AVERAGE ledger 2026-01-01>2026-12-31 ": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [],
+  "note": "Choose an item. The inventory list opens this ledger for the item you click."
+ },
+ "MOVING_AVERAGE ledger 2026-02-01>2026-04-30 a": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [
+   [
+    "2026-02-01",
+    "Opening",
+    "",
+    "",
+    "",
+    "10",
+    "100.00"
+   ],
+   [
+    "2026-02-10",
+    "Invoice I-1",
+    "",
+    "4",
+    "40.00",
+    "6",
+    "60.00"
+   ],
+   [
+    "2026-03-15",
+    "Purchase SUP-2",
+    "5",
+    "",
+    "60.00",
+    "11",
+    "120.00"
+   ],
+   [
+    "2026-03-15",
+    "Purchase",
+    "1",
+    "",
+    "13.00",
+    "12",
+    "133.00"
+   ],
+   [
+    "2026-04-01",
+    "Value adjustment",
+    "",
+    "",
+    "5.00",
+    "12",
+    "138.00"
+   ]
+  ],
+  "note": "A1 Filter · NOS · MOVING_AVERAGE. Posted movement cost, not today's master cost. A value row changes carrying value only."
+ },
+ "MOVING_AVERAGE ledger 2026-02-01>2026-04-30 b": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [
+   [
+    "2026-02-01",
+    "Opening",
+    "",
+    "",
+    "",
+    "6",
+    "30.00"
+   ],
+   [
+    "2026-03-03",
+    "Invoice I-3",
+    "",
+    "2",
+    "10.00",
+    "4",
+    "20.00"
+   ]
+  ],
+  "note": "B1 Pump · NOS · MOVING_AVERAGE. Posted movement cost, not today's master cost. A value row changes carrying value only."
+ },
+ "MOVING_AVERAGE ledger 2026-02-01>2026-04-30 ": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [],
+  "note": "Choose an item. The inventory list opens this ledger for the item you click."
+ },
+ "MOVING_AVERAGE ledger 2025-01-01>2025-12-31 a": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [
+   [
+    "2025-01-01",
+    "Opening",
+    "",
+    "",
+    "",
+    "0",
+    "0.00"
+   ]
+  ],
+  "note": "A1 Filter · NOS · MOVING_AVERAGE. Posted movement cost, not today's master cost. A value row changes carrying value only."
+ },
+ "MOVING_AVERAGE ledger 2025-01-01>2025-12-31 b": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [
+   [
+    "2025-01-01",
+    "Opening",
+    "",
+    "",
+    "",
+    "0",
+    "0.00"
+   ],
+   [
+    "2025-12-30",
+    "Purchase",
+    "6",
+    "",
+    "30.00",
+    "6",
+    "30.00"
+   ]
+  ],
+  "note": "B1 Pump · NOS · MOVING_AVERAGE. Posted movement cost, not today's master cost. A value row changes carrying value only."
+ },
+ "MOVING_AVERAGE ledger 2025-01-01>2025-12-31 ": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [],
+  "note": "Choose an item. The inventory list opens this ledger for the item you click."
+ },
+ "MOVING_AVERAGE ledger 2026-03-15>2026-03-15 a": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [
+   [
+    "2026-03-15",
+    "Opening",
+    "",
+    "",
+    "",
+    "6",
+    "60.00"
+   ],
+   [
+    "2026-03-15",
+    "Purchase SUP-2",
+    "5",
+    "",
+    "60.00",
+    "11",
+    "120.00"
+   ],
+   [
+    "2026-03-15",
+    "Purchase",
+    "1",
+    "",
+    "13.00",
+    "12",
+    "133.00"
+   ]
+  ],
+  "note": "A1 Filter · NOS · MOVING_AVERAGE. Posted movement cost, not today's master cost. A value row changes carrying value only."
+ },
+ "MOVING_AVERAGE ledger 2026-03-15>2026-03-15 b": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [
+   [
+    "2026-03-15",
+    "Opening",
+    "",
+    "",
+    "",
+    "4",
+    "20.00"
+   ]
+  ],
+  "note": "B1 Pump · NOS · MOVING_AVERAGE. Posted movement cost, not today's master cost. A value row changes carrying value only."
+ },
+ "MOVING_AVERAGE ledger 2026-03-15>2026-03-15 ": {
+  "headers": [
+   "Date",
+   "Source",
+   "In",
+   "Out",
+   "Cost",
+   "Balance qty",
+   "Balance value"
+  ],
+  "rows": [],
+  "note": "Choose an item. The inventory list opens this ledger for the item you click."
+ },
+ "MOVING_AVERAGE average 2026-01-01>2026-12-31 ": {
+  "headers": [
+   "Date",
+   "Item",
+   "Quantity",
+   "Average",
+   "Source"
+  ],
+  "rows": [
+   [
+    "2026-01-05",
+    "A1",
+    "10",
+    "10.0000",
+    "SUP-1"
+   ],
+   [
+    "2026-02-10",
+    "A1",
+    "6",
+    "10.0000",
+    "I-1"
+   ],
+   [
+    "2026-03-15",
+    "A1",
+    "11",
+    "10.9091",
+    "SUP-2"
+   ],
+   [
+    "2026-03-15",
+    "A1",
+    "12",
+    "11.0833",
+    ""
+   ],
+   [
+    "2026-04-01",
+    "A1",
+    "12",
+    "11.5000",
+    "Value adjustment"
+   ],
+   [
+    "2026-05-01",
+    "A1",
+    "8",
+    "11.5000",
+    "I-2"
+   ],
+   [
+    "2026-11-20",
+    "A1",
+    "10",
+    "12.0000",
+    ""
+   ],
+   [
+    "2026-12-05",
+    "A1",
+    "10",
+    "12.9000",
+    "Value adjustment"
+   ],
+   [
+    "2026-03-03",
+    "B1",
+    "4",
+    "5.0000",
+    "I-3"
+   ],
+   [
+    "2026-06-01",
+    "B1",
+    "4",
+    "4.5000",
+    "Value adjustment"
+   ],
+   [
+    "2026-12-01",
+    "C1",
+    "3",
+    "4.0000",
+    ""
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post."
+ },
+ "MOVING_AVERAGE average 2026-02-01>2026-04-30 ": {
+  "headers": [
+   "Date",
+   "Item",
+   "Quantity",
+   "Average",
+   "Source"
+  ],
+  "rows": [
+   [
+    "2026-02-10",
+    "A1",
+    "6",
+    "10.0000",
+    "I-1"
+   ],
+   [
+    "2026-03-15",
+    "A1",
+    "11",
+    "10.9091",
+    "SUP-2"
+   ],
+   [
+    "2026-03-15",
+    "A1",
+    "12",
+    "11.0833",
+    ""
+   ],
+   [
+    "2026-04-01",
+    "A1",
+    "12",
+    "11.5000",
+    "Value adjustment"
+   ],
+   [
+    "2026-03-03",
+    "B1",
+    "4",
+    "5.0000",
+    "I-3"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post."
+ },
+ "MOVING_AVERAGE average 2025-01-01>2025-12-31 ": {
+  "headers": [
+   "Date",
+   "Item",
+   "Quantity",
+   "Average",
+   "Source"
+  ],
+  "rows": [
+   [
+    "2025-12-30",
+    "B1",
+    "6",
+    "5.0000",
+    ""
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post."
+ },
+ "MOVING_AVERAGE average 2026-03-15>2026-03-15 ": {
+  "headers": [
+   "Date",
+   "Item",
+   "Quantity",
+   "Average",
+   "Source"
+  ],
+  "rows": [
+   [
+    "2026-03-15",
+    "A1",
+    "11",
+    "10.9091",
+    "SUP-2"
+   ],
+   [
+    "2026-03-15",
+    "A1",
+    "12",
+    "11.0833",
+    ""
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post."
+ },
+ "MOVING_AVERAGE profit 2026-01-01>2026-12-31 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Sold qty",
+   "Net sales",
+   "COGS",
+   "Gross profit"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "17",
+    "1169.00",
+    "84.00",
+    "1085.00"
+   ],
+   [
+    "B1",
+    "Pump",
+    "3",
+    "37.00",
+    "10.00",
+    "27.00"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Sales exclude VAT. COGS is the cost posted on stock issues in the period."
+ },
+ "MOVING_AVERAGE profit 2026-02-01>2026-04-30 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Sold qty",
+   "Net sales",
+   "COGS",
+   "Gross profit"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "13",
+    "1079.00",
+    "40.00",
+    "1039.00"
+   ],
+   [
+    "B1",
+    "Pump",
+    "2",
+    "25.00",
+    "10.00",
+    "15.00"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Sales exclude VAT. COGS is the cost posted on stock issues in the period."
+ },
+ "MOVING_AVERAGE profit 2025-01-01>2025-12-31 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Sold qty",
+   "Net sales",
+   "COGS",
+   "Gross profit"
+  ],
+  "rows": [],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Sales exclude VAT. COGS is the cost posted on stock issues in the period."
+ },
+ "MOVING_AVERAGE profit 2026-03-15>2026-03-15 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "Sold qty",
+   "Net sales",
+   "COGS",
+   "Gross profit"
+  ],
+  "rows": [],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Sales exclude VAT. COGS is the cost posted on stock issues in the period."
+ },
+ "MOVING_AVERAGE moves 2026-01-01>2026-12-31 ": {
+  "headers": [
+   "Date",
+   "Item",
+   "Type",
+   "Quantity",
+   "Cost",
+   "Reference"
+  ],
+  "rows": [
+   [
+    "2026-01-05",
+    "A1 Filter",
+    "IN",
+    "10",
+    "100.00",
+    "SUP-1"
+   ],
+   [
+    "2026-02-10",
+    "A1 Filter",
+    "OUT",
+    "4",
+    "40.00",
+    "I-1"
+   ],
+   [
+    "2026-03-03",
+    "B1 Pump",
+    "OUT",
+    "2",
+    "10.00",
+    "I-3"
+   ],
+   [
+    "2026-03-15",
+    "A1 Filter",
+    "IN",
+    "5",
+    "60.00",
+    "SUP-2"
+   ],
+   [
+    "2026-03-15",
+    "A1 Filter",
+    "IN",
+    "1",
+    "13.00",
+    ""
+   ],
+   [
+    "2026-05-01",
+    "A1 Filter",
+    "OUT",
+    "4",
+    "44.00",
+    "I-2"
+   ],
+   [
+    "2026-11-20",
+    "A1 Filter",
+    "IN",
+    "2",
+    "28.00",
+    ""
+   ],
+   [
+    "2026-12-01",
+    "C1 Later only",
+    "IN",
+    "3",
+    "12.00",
+    ""
+   ],
+   [
+    "2026-04-01",
+    "A1 Filter",
+    "VALUE",
+    "",
+    "5.00",
+    "Value adjustment"
+   ],
+   [
+    "2026-06-01",
+    "B1 Pump",
+    "VALUE",
+    "",
+    "-2.00",
+    "Value adjustment"
+   ],
+   [
+    "2026-12-05",
+    "A1 Filter",
+    "VALUE",
+    "",
+    "9.00",
+    "Value adjustment"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post."
+ },
+ "MOVING_AVERAGE moves 2026-02-01>2026-04-30 ": {
+  "headers": [
+   "Date",
+   "Item",
+   "Type",
+   "Quantity",
+   "Cost",
+   "Reference"
+  ],
+  "rows": [
+   [
+    "2026-02-10",
+    "A1 Filter",
+    "OUT",
+    "4",
+    "40.00",
+    "I-1"
+   ],
+   [
+    "2026-03-03",
+    "B1 Pump",
+    "OUT",
+    "2",
+    "10.00",
+    "I-3"
+   ],
+   [
+    "2026-03-15",
+    "A1 Filter",
+    "IN",
+    "5",
+    "60.00",
+    "SUP-2"
+   ],
+   [
+    "2026-03-15",
+    "A1 Filter",
+    "IN",
+    "1",
+    "13.00",
+    ""
+   ],
+   [
+    "2026-04-01",
+    "A1 Filter",
+    "VALUE",
+    "",
+    "5.00",
+    "Value adjustment"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post."
+ },
+ "MOVING_AVERAGE moves 2025-01-01>2025-12-31 ": {
+  "headers": [
+   "Date",
+   "Item",
+   "Type",
+   "Quantity",
+   "Cost",
+   "Reference"
+  ],
+  "rows": [
+   [
+    "2025-12-30",
+    "B1 Pump",
+    "IN",
+    "6",
+    "30.00",
+    ""
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post."
+ },
+ "MOVING_AVERAGE moves 2026-03-15>2026-03-15 ": {
+  "headers": [
+   "Date",
+   "Item",
+   "Type",
+   "Quantity",
+   "Cost",
+   "Reference"
+  ],
+  "rows": [
+   [
+    "2026-03-15",
+    "A1 Filter",
+    "IN",
+    "5",
+    "60.00",
+    "SUP-2"
+   ],
+   [
+    "2026-03-15",
+    "A1 Filter",
+    "IN",
+    "1",
+    "13.00",
+    ""
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post."
+ },
+ "MOVING_AVERAGE age 2026-01-01>2026-12-31 ": {
+  "headers": [
+   "Item",
+   "Bucket",
+   "Quantity",
+   "Value",
+   "Basis"
+  ],
+  "rows": [
+   [
+    "A1 Filter",
+    "31–60",
+    "7",
+    "70.00",
+    "Average, last receipt"
+   ],
+   [
+    "C1 Later only",
+    "0–30",
+    "3",
+    "12.00",
+    "Average, last receipt"
+   ],
+   [
+    "D1 Untouched",
+    "0–30",
+    "5",
+    "10.00",
+    "Average, last receipt"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Age under moving average uses the last receipt date for the whole quantity. It is not a FIFO valuation."
+ },
+ "MOVING_AVERAGE age 2026-02-01>2026-04-30 ": {
+  "headers": [
+   "Item",
+   "Bucket",
+   "Quantity",
+   "Value",
+   "Basis"
+  ],
+  "rows": [
+   [
+    "A1 Filter",
+    "0–30",
+    "7",
+    "70.00",
+    "Average, last receipt"
+   ],
+   [
+    "C1 Later only",
+    "0–30",
+    "3",
+    "12.00",
+    "Average, last receipt"
+   ],
+   [
+    "D1 Untouched",
+    "0–30",
+    "5",
+    "10.00",
+    "Average, last receipt"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Age under moving average uses the last receipt date for the whole quantity. It is not a FIFO valuation."
+ },
+ "MOVING_AVERAGE age 2025-01-01>2025-12-31 ": {
+  "headers": [
+   "Item",
+   "Bucket",
+   "Quantity",
+   "Value",
+   "Basis"
+  ],
+  "rows": [
+   [
+    "A1 Filter",
+    "0–30",
+    "7",
+    "70.00",
+    "Average, last receipt"
+   ],
+   [
+    "C1 Later only",
+    "0–30",
+    "3",
+    "12.00",
+    "Average, last receipt"
+   ],
+   [
+    "D1 Untouched",
+    "0–30",
+    "5",
+    "10.00",
+    "Average, last receipt"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Age under moving average uses the last receipt date for the whole quantity. It is not a FIFO valuation."
+ },
+ "MOVING_AVERAGE age 2026-03-15>2026-03-15 ": {
+  "headers": [
+   "Item",
+   "Bucket",
+   "Quantity",
+   "Value",
+   "Basis"
+  ],
+  "rows": [
+   [
+    "A1 Filter",
+    "0–30",
+    "7",
+    "70.00",
+    "Average, last receipt"
+   ],
+   [
+    "C1 Later only",
+    "0–30",
+    "3",
+    "12.00",
+    "Average, last receipt"
+   ],
+   [
+    "D1 Untouched",
+    "0–30",
+    "5",
+    "10.00",
+    "Average, last receipt"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Age under moving average uses the last receipt date for the whole quantity. It is not a FIFO valuation."
+ },
+ "MOVING_AVERAGE low 2026-01-01>2026-12-31 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "On hand",
+   "Minimum",
+   "Short"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "7",
+    "10",
+    "3"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post."
+ },
+ "MOVING_AVERAGE low 2026-02-01>2026-04-30 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "On hand",
+   "Minimum",
+   "Short"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "7",
+    "10",
+    "3"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post."
+ },
+ "MOVING_AVERAGE low 2025-01-01>2025-12-31 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "On hand",
+   "Minimum",
+   "Short"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "7",
+    "10",
+    "3"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post."
+ },
+ "MOVING_AVERAGE low 2026-03-15>2026-03-15 ": {
+  "headers": [
+   "Code",
+   "Name",
+   "On hand",
+   "Minimum",
+   "Short"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "7",
+    "10",
+    "3"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post."
+ },
+ "MOVING_AVERAGE detail 2026-01-01>2026-12-31 ": {
+  "headers": [
+   "Code",
+   "Item",
+   "Unit",
+   "Opening qty",
+   "Qty in",
+   "Purchase amount",
+   "Qty out",
+   "Sale amount",
+   "Closing qty"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "NOS",
+    "0",
+    "18",
+    "160.00",
+    "8",
+    "150.00",
+    "10"
+   ],
+   [
+    "B1",
+    "Pump",
+    "NOS",
+    "6",
+    "0",
+    "0.00",
+    "2",
+    "37.00",
+    "4"
+   ],
+   [
+    "C1",
+    "Later only",
+    "NOS",
+    "0",
+    "3",
+    "0.00",
+    "0",
+    "0.00",
+    "3"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Quantities are stock movements (sales, purchases, returns, adjustments). Amounts are invoice and bill lines without tax, sale amount net of credit note item lines (sales returns); cancelled documents are left out."
+ },
+ "MOVING_AVERAGE detail 2026-02-01>2026-04-30 ": {
+  "headers": [
+   "Code",
+   "Item",
+   "Unit",
+   "Opening qty",
+   "Qty in",
+   "Purchase amount",
+   "Qty out",
+   "Sale amount",
+   "Closing qty"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "NOS",
+    "10",
+    "6",
+    "60.00",
+    "4",
+    "60.00",
+    "12"
+   ],
+   [
+    "B1",
+    "Pump",
+    "NOS",
+    "6",
+    "0",
+    "0.00",
+    "2",
+    "25.00",
+    "4"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Quantities are stock movements (sales, purchases, returns, adjustments). Amounts are invoice and bill lines without tax, sale amount net of credit note item lines (sales returns); cancelled documents are left out."
+ },
+ "MOVING_AVERAGE detail 2025-01-01>2025-12-31 ": {
+  "headers": [
+   "Code",
+   "Item",
+   "Unit",
+   "Opening qty",
+   "Qty in",
+   "Purchase amount",
+   "Qty out",
+   "Sale amount",
+   "Closing qty"
+  ],
+  "rows": [
+   [
+    "B1",
+    "Pump",
+    "NOS",
+    "0",
+    "6",
+    "0.00",
+    "0",
+    "0.00",
+    "6"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Quantities are stock movements (sales, purchases, returns, adjustments). Amounts are invoice and bill lines without tax, sale amount net of credit note item lines (sales returns); cancelled documents are left out."
+ },
+ "MOVING_AVERAGE detail 2026-03-15>2026-03-15 ": {
+  "headers": [
+   "Code",
+   "Item",
+   "Unit",
+   "Opening qty",
+   "Qty in",
+   "Purchase amount",
+   "Qty out",
+   "Sale amount",
+   "Closing qty"
+  ],
+  "rows": [
+   [
+    "A1",
+    "Filter",
+    "NOS",
+    "6",
+    "6",
+    "60.00",
+    "0",
+    "0.00",
+    "12"
+   ],
+   [
+    "B1",
+    "Pump",
+    "NOS",
+    "4",
+    "0",
+    "0.00",
+    "0",
+    "0.00",
+    "4"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Quantities are stock movements (sales, purchases, returns, adjustments). Amounts are invoice and bill lines without tax, sale amount net of credit note item lines (sales returns); cancelled documents are left out."
+ },
+ "MOVING_AVERAGE party 2026-01-01>2026-12-31 a": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [
+   [
+    "Alpha",
+    "Customer",
+    "A1",
+    "Filter",
+    "3",
+    "60.00",
+    "",
+    ""
+   ],
+   [
+    "Beta",
+    "Customer",
+    "A1",
+    "Filter",
+    "4",
+    "90.00",
+    "",
+    ""
+   ],
+   [
+    "Gamma",
+    "Vendor",
+    "A1",
+    "Filter",
+    "",
+    "",
+    "15",
+    "160.00"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ },
+ "MOVING_AVERAGE party 2026-01-01>2026-12-31 b": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [
+   [
+    "Alpha",
+    "Customer",
+    "B1",
+    "Pump",
+    "2",
+    "25.00",
+    "",
+    ""
+   ],
+   [
+    "Beta",
+    "Customer",
+    "B1",
+    "Pump",
+    "1",
+    "12.00",
+    "",
+    ""
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ },
+ "MOVING_AVERAGE party 2026-01-01>2026-12-31 ": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [
+   [
+    "Alpha",
+    "Customer",
+    "A1",
+    "Filter",
+    "3",
+    "60.00",
+    "",
+    ""
+   ],
+   [
+    "Alpha",
+    "Customer",
+    "B1",
+    "Pump",
+    "2",
+    "25.00",
+    "",
+    ""
+   ],
+   [
+    "Beta",
+    "Customer",
+    "A1",
+    "Filter",
+    "4",
+    "90.00",
+    "",
+    ""
+   ],
+   [
+    "Beta",
+    "Customer",
+    "B1",
+    "Pump",
+    "1",
+    "12.00",
+    "",
+    ""
+   ],
+   [
+    "Gamma",
+    "Vendor",
+    "A1",
+    "Filter",
+    "",
+    "",
+    "15",
+    "160.00"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ },
+ "MOVING_AVERAGE party 2026-02-01>2026-04-30 a": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [
+   [
+    "Alpha",
+    "Customer",
+    "A1",
+    "Filter",
+    "3",
+    "60.00",
+    "",
+    ""
+   ],
+   [
+    "Gamma",
+    "Vendor",
+    "A1",
+    "Filter",
+    "",
+    "",
+    "5",
+    "60.00"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ },
+ "MOVING_AVERAGE party 2026-02-01>2026-04-30 b": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [
+   [
+    "Alpha",
+    "Customer",
+    "B1",
+    "Pump",
+    "2",
+    "25.00",
+    "",
+    ""
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ },
+ "MOVING_AVERAGE party 2026-02-01>2026-04-30 ": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [
+   [
+    "Alpha",
+    "Customer",
+    "A1",
+    "Filter",
+    "3",
+    "60.00",
+    "",
+    ""
+   ],
+   [
+    "Alpha",
+    "Customer",
+    "B1",
+    "Pump",
+    "2",
+    "25.00",
+    "",
+    ""
+   ],
+   [
+    "Gamma",
+    "Vendor",
+    "A1",
+    "Filter",
+    "",
+    "",
+    "5",
+    "60.00"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ },
+ "MOVING_AVERAGE party 2025-01-01>2025-12-31 a": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ },
+ "MOVING_AVERAGE party 2025-01-01>2025-12-31 b": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ },
+ "MOVING_AVERAGE party 2025-01-01>2025-12-31 ": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ },
+ "MOVING_AVERAGE party 2026-03-15>2026-03-15 a": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [
+   [
+    "Gamma",
+    "Vendor",
+    "A1",
+    "Filter",
+    "",
+    "",
+    "5",
+    "60.00"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ },
+ "MOVING_AVERAGE party 2026-03-15>2026-03-15 b": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ },
+ "MOVING_AVERAGE party 2026-03-15>2026-03-15 ": {
+  "headers": [
+   "Party",
+   "Type",
+   "Code",
+   "Item",
+   "Sold qty",
+   "Sale amount",
+   "Purchased qty",
+   "Purchase amount"
+  ],
+  "rows": [
+   [
+    "Gamma",
+    "Vendor",
+    "A1",
+    "Filter",
+    "",
+    "",
+    "5",
+    "60.00"
+   ]
+  ],
+  "note": "Method Moving average · stock-cost-1. This report does not post. Amounts are invoice and bill lines without tax; sold quantity and amount are net of credit note item lines (sales returns); cancelled documents are left out. Choose an item to see only that item."
+ }
+}

@@ -1,0 +1,96 @@
+<section class="chapter" id="c14">
+<h1><span class="num">14</span> Backup and companies</h1>
+<p class="lead">Protect your books and work with more than one company on this PC.</p>
+
+<h2>14.1 Backup</h2>
+<p>Open <b>Settings → PC &amp; backup → Backup</b> (you need the Backup right). Any SJMR copy can open a backup file, so keep the files where only you can reach them, or set your own <b>Backup password</b> on the same page. Older plain backups still restore.</p>
+<table class="f">
+<tr><th>Task</th><th>How</th></tr>
+<tr><td>Make a backup now</td><td>Press <b>Backup now</b> (needs the Backup add right). The file appears in <b>Available backups</b> (name, size, time) with a <b>Download</b> button. If you set a Backup folder in Settings, the copy is saved there too.</td></tr>
+<tr><td>Backup password <span class="opt">OPTIONAL</span></td><td>Off at the start. An administrator presses <b>Set a password</b>, types at least 10 characters twice and enters the Hi-Sec PIN. From then on every new backup of this company, also the automatic one, opens only with that password. Set it before you keep backups on a USB stick, in an e-mail or in a cloud folder. <b>Write the password down in a safe place: nobody can open a locked backup without it.</b> Backups made earlier keep the password they were made with. Safety copies stay on this PC and do not use it.</td></tr>
+<tr><td>Automatic backup <span class="opt">OPTIONAL</span></td><td>Tick <b>Enable auto-backup</b>, set <b>Every (hours)</b> (default 24) and press <b>Save schedule</b>. It runs only while the program is open, and the schedule is kept on this PC and window. A first-of-the-day backup is also made a couple of minutes after you sign in (skipped if one was already made today or the PC is busy).</td></tr>
+<tr><td>Restore a backup</td><td>Press <b>Restore from file</b> (needs the Backup edit right) and choose the <code>.sjmr.bak</code>, <code>.bak</code> or <code>.json</code> file. A locked backup asks for its backup password first. A box then says “Restoring the database replaces all current books. Enter the Hi-Sec PIN.” A safety copy of the current books is made first, then the books are replaced.</td></tr>
+</table>
+<div class="warn"><b>Restoring replaces all current books.</b> A backup from a different company asks for your confirmation, and a backup from a different country is refused. To bring a backup in as a separate company use <b>Companies → Create from a backup file</b> (14.3).</div>
+<h3>Program source backup for maintainers <span class="opt">OPTIONAL</span></h3>
+<p>A source-code archive is not a company backup. Use the Backup screen for your books and keep a verified copy outside this PC.</p>
+<h3>Protect your books</h3>
+<p>Three safeguards, all <b>on by default</b>; only an administrator can change them.</p>
+<ol class="steps">
+<li><b>Windows lock on the books folder</b> (Windows only) – only this Windows user, Administrators and the system can open the folder. It is applied about a minute after the program starts. Turn it off only if another Windows account must run SJMR here.</li>
+<li><b>Automatic safety copies</b> – a full, checked copy of the open company every 6 hours (<i>Every (hours)</i>, 1 to 168) keeping the last 14 (<i>Keep last</i>, 1 to 100). Choose a <i>Folder</i> on another drive if you can, press <b>Save</b>, or use <b>Make a safety copy now</b> at any time.</li>
+<li><b>Missing-books guard</b> – if the books folder vanishes, the program stops and tells you, instead of silently starting empty books. You can then restore the latest safety copy.</li>
+</ol>
+<div class="tip"><b>Good habit.</b> Keep at least one backup on a different drive, and test a restore on a spare company once.</div>
+
+<h2>14.2 Switch between companies</h2>
+<p>One company is open at a time. This edition keeps up to 5 companies (shown as “N of M companies used”).</p>
+<ol class="steps">
+<li>Open <b>Settings → Company → Companies</b> (administrators only).</li>
+<li>Press <b>Open</b> on a company card.</li>
+<li>Sign in to the new company with one of its own users.</li>
+</ol>
+<p>Child windows (print previews and so on) close at the switch; only the main window stays. The open company's card shows <b>Open</b> and its button reads <b>Currently open</b>. Pressing <b>Open</b> on the company that is already open does nothing.</p>
+
+<h3>Remember your sign-in when switching <span class="opt">OPTIONAL</span></h3>
+<p>Normally every switch asks you to sign in again. If you move between companies often, an administrator can switch on <b>Settings → People → Users &amp; access → Sign-in &amp; PIN → Remember sign-in when switching companies</b>: tick <b>Enable</b>, type the <b>Hours</b> (1 to 12) and save. It is <b>off</b> by default.</p>
+<ol class="steps">
+<li>Sign in to company A. Switch to company B and sign in there. From now on, switching back to A or B opens it <b>without a login</b> for the hours you set.</li>
+<li>Each company card shows where you stand: <b>Open</b>, <b>Signed in, 8 h 10 min left</b>, or <b>Login needed</b>. Press <b>Forget sign-in</b> on a card to remove it at once.</li>
+</ol>
+<p>A remembered sign-in is used only when it is still safe: the same person, still active, with the same role and password, and inside both the hours you set and the automatic sign-out time. If anything changed, you simply see the normal login.</p>
+<ul>
+<li><b>Sign out</b>, restarting the program, deleting the company or switching the option off all forget the remembered sign-ins. Nothing is stored on disk.</li>
+<li>If a login is asked although it was remembered, the sign-in page says why in a grey line under the message.</li>
+</ul>
+
+<h2>14.3 Create another company</h2>
+<ol class="steps">
+<li><b>Companies → Create new company</b>. Step 1 <i>Details</i>: <b>Name</b> (<span class="req">REQUIRED</span>), <b>Country</b> (<span class="req">REQUIRED</span>; it sets the tax setup), and the optional address, phone, email, tax number (TRN or GSTIN), financial year start, currency choices and optional Administrator password. Leave the password blank to keep the default, or enter your own. Press <b>Review</b>.</li>
+<li>Step 2 <i>Review</i> → <b>Create</b>. Step 3 <i>Finish</i>: <b>Finish setup</b>, or <b>Restore a backup into this new company</b> (the backup must be from the same country).</li>
+<li>Or press <b>Create from a backup file</b>: choose the file, check the name, press <b>Create company</b>. Your open company is not touched.</li>
+</ol>
+
+<h2>14.4 Office LAN</h2>
+<p>One main PC holds the books. Until an administrator turns the LAN on, the books service answers on this PC only. To share the books: on the main PC open <b>Settings → PC &amp; backup → Network &amp; internet → LAN</b>, press <b>Turn LAN on</b>, then close and open the program again. The page shows the address, for example <code>http://192.168.1.20:18765</code>.</p>
+<ul>
+<li><b>Office PCs</b> – open the address in a browser, or install the program, open <b>Settings → PC &amp; backup → Network &amp; internet → This PC</b> and choose <b>Use this PC as an office client PC</b>.</li>
+<li><b>Android phones</b> – install the SJMR Accounting Android app and enter the address.</li>
+<li><b>iPhone and iPad</b> – open the address in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>, and open SJMR from its new icon. A PDF, Excel file or print waits in a small window: tap <b>Save</b> (or <b>Share</b> on an https address) and then save, send or print it from the iPhone. iOS 16.4 or newer is needed.</li>
+<li>Up to <b>5</b> client PCs or phones can be signed in at the same time (the main PC does not count), and the main PC keeps up to <b>5</b> companies.</li>
+<li><b>From outside the office (WAN)</b> – install the free Tailscale app on the main PC and on each client PC or phone, sign in to the same Tailscale account, and use the main PC's Tailscale address (100.x.x.x). The program does not install or control Tailscale.</li>
+</ul>
+
+<h2>14.5 Try a demo company</h2>
+<p>Ready-made VAT and GST demonstration companies are available for training and testing. Each has sample parties, stock, employees and documents. Keep all demonstration data separate from your own books, and use the sign-in details shown by the program.</p>
+<ol class="steps">
+<li><b>First start:</b> on the <b>Welcome to SJMR</b> screen press <b>See the demo companies</b>. <b>Later:</b> open <b>Settings → Company → Companies</b> and look under <b>Try a demo company</b> (administrators only).</li>
+<li>Press <b>Create demo company</b> under the one you want. The program creates and fills it in one step, then opens the sign-in page.</li>
+<li>Sign in with one of the users shown on the card and on the sign-in page.</li>
+</ol>
+<table class="f">
+<tr><th>User</th><th>Password</th><th>Role</th></tr>
+<tr><td><code>admin</code></td><td><code>admin</code></td><td>Administrator: everything, including users and settings</td></tr>
+<tr><td><code>accountant</code></td><td><code>accountant</code></td><td>Accounts and reports</td></tr>
+<tr><td><code>sales</code></td><td><code>sales</code></td><td>Quotations, invoices, receipts and customers</td></tr>
+</table>
+<ul>
+<li>The <b>Hi-Sec PIN</b> of a demo company, needed for deletes, is <code>1234</code>.</li>
+<li>A demo company is marked <b>Demo</b> on its card. It does <b>not</b> count towards the number of companies. You can have one demo company per country, and the button then reads <b>Already created</b>.</li>
+<li>If anything goes wrong while it is being made, nothing is created and your other companies stay exactly as they were. Try again.</li>
+<li>Dates in the sample documents are around August to October 2026, so some dashboard cards for “this month” can be empty. Use the reports with a wider date range.</li>
+</ul>
+<div class="warn"><b>Never enter your real data in a demo company.</b> Everybody knows its passwords and PIN. When you finish, delete it (14.6) and create your real company.</div>
+
+<h2>14.6 Delete a company</h2>
+<ol class="steps">
+<li>Open <b>Settings → Company → Companies</b> and press <b>Delete</b> on the card of a company that is <b>not</b> open (open another company first).</li>
+<li>Type the company name exactly, then press <b>Delete company and its data</b>.</li>
+<li>For a real company you can keep a copy of the books in the <code>deleted-companies</code> folder (the box is ticked by default). A demo company is deleted without a copy; you can create it again.</li>
+</ol>
+<ul>
+<li>Any administrator can delete a demo company or another company.</li>
+<li>The open company, the only company and a company that is still being set up can never be deleted.</li>
+</ul>
+<div class="warn"><b>Deleting removes the company's books for good</b> (apart from the kept copy). Take a backup first (14.1).</div>
+</section>

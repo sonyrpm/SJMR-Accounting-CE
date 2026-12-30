@@ -1,0 +1,6 @@
+{
+  "name": "sjmr-accounting",
+  "productName": "SJMR Accounting",
+  "version": "1.0.0",
+  "main": "main.cjs"
+}

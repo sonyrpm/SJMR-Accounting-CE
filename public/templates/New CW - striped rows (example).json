@@ -1,0 +1,9 @@
+{
+  "kind": "sjmr-invoice-layout",
+  "version": 1,
+  "layout": "newcw",
+  "savedAt": "2026-10-10T00:00:00.000Z",
+  "settings": {
+    "invoice_custom_css": "/* Example custom style for New CW: soft stripes on item rows, a stronger title and company name. */\n.invoice-a4-table tbody tr:nth-child(even) td { background: #f6f7f9; }\n.invoice-doc-title .invoice-title-en { letter-spacing: .06em; }\n.invoice-company { color: #0b3d5c !important; }\n@media print {\n  .invoice-a4-table tbody tr:nth-child(even) td { background: #f6f7f9 !important; }\n}\n"
+  }
+}

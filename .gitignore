@@ -1,0 +1,35 @@
+node_modules/
+.env
+.env.*
+.vercel/
+dist-win/
+dist-pack-check/
+/server-fns/
+screenshots/
+.cache/
+books/
+pgdata/
+
+# Local Windows packs and archives (GitHub 100MB limit)
+*.exe
+*.zip
+*.rar
+*.7z
+artifacts/*.exe
+artifacts/*.zip
+public/downloads/*.exe
+public/downloads/*.zip
+
+# Request notes, screenshots and sample documents are not application source
+/attachments/
+
+# Generated installer notes and prompt dumps. The reference invoice PDF stays.
+/artifacts/*.txt
+/artifacts/*.md
+
+# Empty local lock marker
+.node_modules.lock
+
+# Files a local Windows pack writes
+/artifacts/release.json
+/public/downloads/

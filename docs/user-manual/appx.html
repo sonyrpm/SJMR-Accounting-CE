@@ -1,0 +1,57 @@
+<section class="part" id="partA">
+<div class="part-cover"><div class="part-label">APPENDICES</div><h1>Checklists and reference</h1><p>Routines, common messages and a short glossary.</p></div>
+</section>
+
+<section class="chapter" id="a1">
+<h1><span class="num">A1</span> Routines at a glance</h1>
+<table class="f">
+<tr><th style="width:120px">When</th><th>Do this</th></tr>
+<tr><td><b>Every day</b></td><td>Enter sales invoices and receipts; enter purchase bills and payments; check the dashboard cards and the <b>Due</b> tables; make sure the automatic backup ran (Backup → Last auto-backup).</td></tr>
+<tr><td><b>Every week</b></td><td>Look at <b>Due Invoices List</b> and call customers who are overdue; check <b>Low Stock / Reorder</b>; copy a backup to another drive.</td></tr>
+<tr><td><b>Every month</b></td><td>Enter all bank and cash movements; reconcile each bank account with the statement (Banking → Bank Reconciliation, or Auditor → Review tools); run the <b>Trial Balance</b> and <b>P&amp;L</b>; run payroll and pay salaries; then the tax routine of your country (U3.2 or G6).</td></tr>
+<tr><td><b>Every year</b></td><td>Run the <b>Full audit check</b>; review stock against the ledger and depreciation; close the financial year (10.5) after a verified backup.</td></tr>
+</table>
+
+<h1 style="margin-top:22px"><span class="num">A2</span> Messages you may see</h1>
+<table class="f">
+<tr><th style="width:36%">Message</th><th>What it means and what to do</th></tr>
+<tr><td>This sign-in is paused. Try again in 10 minutes.</td><td>Five wrong tries. Wait, then sign in with the right password.</td></tr>
+<tr><td>The company was changed. Sign in again.</td><td>The administrator opened another company. Sign in to it.</td></tr>
+<tr><td>You do not have Delete Access (Hi-Sec).</td><td>Ask an administrator to tick <b>Delete Access (Hi-Sec)</b> for you on the Users screen.</td></tr>
+<tr><td>Forgotten Hi-Sec PIN</td><td>Create an administrator password (8 or more characters) and confirm a Hi-Sec PIN (4 to 10 digits). To replace a forgotten PIN, go to Settings → People → Users &amp; access → Sign-in &amp; PIN → Forgot Hi-Sec PIN? and verify your administrator password.</td></tr>
+<tr><td>Set a default Place of Supply before saving this invoice</td><td>Settings → Company → Tax → Place of Supply: choose a default.</td></tr>
+<tr><td>Financial year … is closed. Reopen it in Year-End before changing …</td><td>The date is inside a closed year. Use a date in an open year, or reopen the year (10.5).</td></tr>
+<tr><td>Not enough stock for … Invoice not saved.</td><td>Stock below zero is set to <b>Block</b>. Receive the stock first, or change it under Settings → Sales &amp; stock → Stock &amp; items.</td></tr>
+<tr><td>This invoice already has X received or credited. The new total is lower.</td><td>You cannot lower an invoice below what was paid. Reduce or delete the receipt or credit note first (or change the setting under Sales &amp; purchases).</td></tr>
+<tr><td>Delete receipts allocated to this invoice first</td><td>A document with a receipt, payment or note linked cannot be deleted until those are removed.</td></tr>
+<tr><td>Journal not balanced … Debit must equal credit.</td><td>Make the total debit equal the total credit before posting.</td></tr>
+<tr><td>FILED_PERIOD / The tax return for … was already filed (VAT)</td><td>The date is in a filed VAT period. Continue only with the Hi-Sec PIN and only if the return will be corrected (U3.5).</td></tr>
+<tr><td>GST output blocked: N documents have incomplete or inconsistent tax details (GST)</td><td>Open each listed document, fix and save again (G5.2).</td></tr>
+<tr><td>The country and tax rules of a company are fixed when it is created…</td><td>You cannot change the country later. Create a new company with the right country.</td></tr>
+</table>
+</section>
+
+<section class="chapter" id="a3">
+<h1><span class="num">A3</span> Glossary</h1>
+<table class="f">
+<tr><td style="width:200px"><b>AR / AP</b></td><td>Accounts receivable (what customers owe you) / accounts payable (what you owe vendors).</td></tr>
+<tr><td><b>Audit Trail</b></td><td>The record of who saved, edited, deleted or reversed what, and when.</td></tr>
+<tr><td><b>Credit note / Debit note</b></td><td>A document that reduces what a customer owes you (credit note) or what you owe a vendor (debit note).</td></tr>
+<tr><td><b>FIFO / Weighted Average</b></td><td>Two ways to value stock: oldest cost first, or the average cost of what you hold.</td></tr>
+<tr><td><b>GSTIN</b></td><td>The 15-character GST registration identifier used by the implemented workflow.</td></tr>
+<tr><td><b>HSN / SAC</b></td><td>The code that classifies goods (HSN) or services (SAC) for GST.</td></tr>
+<tr><td><b>Hi-Sec PIN</b></td><td>A 4 to 10 digit second code that protects deletes, restores and other sensitive actions.</td></tr>
+<tr><td><b>Journal / JV</b></td><td>An accounting entry with equal debits and credits. A manual one is a Journal Voucher (JV).</td></tr>
+<tr><td><b>LUT</b></td><td>Letter of Undertaking: lets an exporter supply without paying IGST.</td></tr>
+<tr><td><b>PDC</b></td><td>Post-dated cheque.</td></tr>
+<tr><td><b>Place of supply</b></td><td>The emirate (VAT) or state (GST) where a supply is treated as made.</td></tr>
+<tr><td><b>Proforma</b></td><td>An advance bill that does not post to the books until converted to an invoice.</td></tr>
+<tr><td><b>Reverse charge</b></td><td>The buyer, not the seller, accounts for the tax.</td></tr>
+<tr><td><b>Reversal</b></td><td>A new entry that cancels an earlier one, so the history stays.</td></tr>
+<tr><td><b>SEZ</b></td><td>Special Economic Zone (GST).</td></tr>
+<tr><td><b>Trial Balance</b></td><td>A list of every account's balance. Total debit must equal total credit.</td></tr>
+<tr><td><b>TRN</b></td><td>The VAT Tax Registration Number.</td></tr>
+<tr><td><b>VAT 201</b></td><td>The VAT periodic VAT return.</td></tr>
+</table>
+<p style="margin-top:18px;text-align:center;color:#555">— End of manual —<br>SJMR Software · info@sjmrsoft.com</p>
+</section>

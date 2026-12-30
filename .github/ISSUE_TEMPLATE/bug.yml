@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a reproducible problem in the Community Edition
+body:
+  - type: markdown
+    attributes:
+      value: Use invented examples. Never upload financial records, backups or credentials. Report security issues privately following SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Program version and Windows version
+      description: Include the About commit if available.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps using fictional data
+      description: Include the company country and database engine if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true

@@ -1,0 +1,10 @@
+alter table settings add column if not exists wa_user_enabled boolean not null default true;
+alter table settings add column if not exists wa_show_log boolean not null default true;
+alter table settings add column if not exists wa_btn_invoice boolean not null default true;
+alter table settings add column if not exists wa_btn_receipt boolean not null default true;
+alter table settings add column if not exists wa_btn_proforma boolean not null default true;
+alter table settings add column if not exists wa_btn_credit_note boolean not null default true;
+alter table settings add column if not exists wa_btn_customer boolean not null default true;
+alter table settings add column if not exists invoice_header_override boolean not null default false;
+alter table settings add column if not exists invoice_header_pt integer not null default 10;
+alter table settings add column if not exists invoice_header_pad integer not null default 4;

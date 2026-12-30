@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest an improvement to offline accounting
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What accounting task is difficult today?
+      description: Use fictional examples only. Omit personal and financial records.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would a good result look like?
+    validations:
+      required: true
