@@ -76,3 +76,13 @@ test("boxes without a visible label have a name for screen readers", () => {
     ["src/routes/_authed/pos.tsx", ["Bill date", "Funding account"]],
   ]) for (const name of names) assert.ok(read(file).includes(`aria-label="${name}"`), `${file}: ${name}`);
 });
+
+test("Dependabot sends one small pull request a month and starts no checks", () => {
+  const bot = read(".github/dependabot.yml"), yml = read(".github/workflows/checks.yml");
+  assert.equal(bot.match(/interval: monthly/g).length, 2);
+  assert.equal(bot.match(/open-pull-requests-limit: 1\n/g).length, 2);
+  assert.equal(bot.match(/groups:/g).length, 2);
+  assert.equal(bot.match(/version-update:semver-major/g).length, 2);
+  const jobs = yml.match(/^ {2}(code|tests):$/gm).length;
+  assert.equal(yml.split("github.event.pull_request.user.login != 'dependabot[bot]'").length - 1, jobs);
+});
