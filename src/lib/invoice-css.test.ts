@@ -119,7 +119,7 @@ test("the program draws the style, saves it checked, and old books get the colum
 });
 
 test("the example template file loads", () => {
-  const text = read("../../public/templates/New CW - striped rows (example).json");
+  const text = read("../../public/templates/Trade - striped rows (example).json");
   const r = readLayoutFile(text);
   assert.equal(r.layout, "newcw");
   const checked = scopeInvoiceCss(r.profile.invoice_custom_css, "newcw");

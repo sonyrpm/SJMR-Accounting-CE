@@ -12,9 +12,9 @@ import { footerLine, pageExtrasAttrs } from "@/lib/page-extras";
 import type { GstLayoutId } from "@/lib/gst-layouts";
 import type { Setting } from "@/lib/types";
 import { Sample1Page } from "./gst-sample1";
-import { TallyPage } from "./gst-tally";
+import { StandardGstPage } from "./gst-tally";
 import { ProfessionalPage } from "./gst-professional";
-import { ZohoPage } from "./gst-zoho";
+import { CorporateGstPage } from "./gst-zoho";
 import { EwayPage } from "./gst-eway";
 import { formatPcClock, usePcTimeZone } from "@/lib/pc-time";
 import "./gst-sheet.css";
@@ -50,11 +50,11 @@ export function GstSheet({ kind, layout, settings, doc }: { kind: GstSheetKind; 
           style={{ "--inv-accent": accent, "--inv-line": borderCss(parsePrintOpts(settings.invoice_print_opts).borderMm), ...(model.numberGapPt != null ? { "--fit-gap": `${model.numberGapPt}pt` } : {}), ...(model.v.totalsPt ? { "--g-tot-pt": `${model.v.totalsPt}pt` } : {}), ...pageExtrasAttrs(model.pageExtras).style } as CSSProperties}
         >
           {layout === "gst-tally" ? (
-            <TallyPage model={m} settings={settings} doc={doc} mark={mark} items={page.items} isLast={page.isLast} pageIndex={pageIndex} pageCount={pageCount} broughtIn={page.broughtIn} carriedOut={page.carriedOut} />
+            <StandardGstPage model={m} settings={settings} doc={doc} mark={mark} items={page.items} isLast={page.isLast} pageIndex={pageIndex} pageCount={pageCount} broughtIn={page.broughtIn} carriedOut={page.carriedOut} />
           ) : layout === "gst-professional" ? (
             <ProfessionalPage model={m} settings={settings} doc={doc} mark={mark} items={page.items} isLast={page.isLast} pageIndex={pageIndex} pageCount={pageCount} broughtIn={page.broughtIn} carriedOut={page.carriedOut} />
           ) : layout === "gst-zoho" ? (
-            <ZohoPage model={m} settings={settings} doc={doc} mark={mark} items={page.items} isLast={page.isLast} pageIndex={pageIndex} pageCount={pageCount} broughtIn={page.broughtIn} carriedOut={page.carriedOut} />
+            <CorporateGstPage model={m} settings={settings} doc={doc} mark={mark} items={page.items} isLast={page.isLast} pageIndex={pageIndex} pageCount={pageCount} broughtIn={page.broughtIn} carriedOut={page.carriedOut} />
           ) : (
             // gst-sample2 draws as the GST Tax Invoice until its own file is added.
             <Sample1Page model={m} settings={settings} doc={doc} mark={mark} items={page.items} isLast={page.isLast} pageIndex={pageIndex} pageCount={pageCount} broughtIn={page.broughtIn} carriedOut={page.carriedOut} />

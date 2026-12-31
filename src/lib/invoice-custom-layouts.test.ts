@@ -22,7 +22,7 @@ const empty: DesignState = { layout: "newcw", profiles: {}, customs: [], activeC
 test("added layouts: names are cleaned and never repeat a built-in or another added layout", () => {
   assert.equal(cleanLayoutName('  My <b>"layout"</b>\n  one  '), "My b layout /b one".replace("/b", "/b"));
   assert.equal(cleanLayoutName("x".repeat(80)).length, 40);
-  assert.equal(uniqueLayoutName("New CW", []), "New CW 2");
+  assert.equal(uniqueLayoutName("Trade", []), "Trade 2");
   assert.equal(uniqueLayoutName("", []), "New layout");
   const one = addCustomLayout([], { name: "Hotel", base: "newcw", profile: { invoice_text_size: "large" } });
   assert.ok(one.ok);
@@ -60,7 +60,7 @@ test("choosing layouts keeps each one's own values: added layouts never overwrit
   const added = addCustomLayout([], { name: "Hotel", base: "newcw", profile: { invoice_text_size: "large", invoice_custom_css: ".hotel{top:0}" } });
   assert.ok(added.ok);
   let st: DesignState = { ...empty, customs: added.customs };
-  // on built-in New CW with its own values on screen
+  // on built-in Trade with its own values on screen
   const onScreen = { invoice_text_size: "small", invoice_custom_css: ".plain{top:0}" };
   let r = switchDesign(st, onScreen, { custom: "c1" });
   st = r.state;
@@ -68,8 +68,8 @@ test("choosing layouts keeps each one's own values: added layouts never overwrit
   assert.equal(st.layout, "newcw", "an added layout prints with its base layout");
   assert.equal(r.load.invoice_text_size, "large");
   assert.equal(r.load.invoice_custom_css, ".hotel{top:0}");
-  assert.equal(st.profiles.newcw?.invoice_text_size, "small", "New CW kept its own values");
-  // edit the added layout, then go back to New CW: the edit stays with the added layout
+  assert.equal(st.profiles.newcw?.invoice_text_size, "small", "Trade kept its own values");
+  // edit the added layout, then go back to Trade: the edit stays with the added layout
   r = switchDesign(st, { invoice_text_size: "xlarge", invoice_custom_css: ".hotel2{top:0}" }, { builtin: "newcw" });
   st = r.state;
   assert.equal(st.activeCustom, "");

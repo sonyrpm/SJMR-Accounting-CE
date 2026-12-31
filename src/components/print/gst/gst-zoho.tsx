@@ -1,5 +1,5 @@
 /**
- * Zoho GST (layout gst-zoho): the modern Zoho look for India. Soft blue swoosh and big title on the right,
+ * Corporate GST (layout gst-zoho): the modern look for India. Soft blue swoosh and big title on the right,
  * two-tone company name, small coloured labels, a coloured table head with clean row lines, totals on the right,
  * amount in words, bank and terms boxes, UPI QR and two signature lines. India (GST) companies only; own file.
  */
@@ -10,7 +10,7 @@ import { formatDate } from "@/lib/utils";
 import { MarkAmount, QrSvg, TaxSummary, BroughtRow, ContBar, ContSigns, SignStrip, EInvoiceStrip, shipToLines } from "./gst-parts";
 
 /** Column widths in millimetres (188 in all). */
-export const ZOHO_COLS = { sn: 9, name: 76, hsn: 22, qty: 22, rate: 23, gst: 14, amount: 22 } as const;
+export const CORPORATE_COLS = { sn: 9, name: 76, hsn: 22, qty: 22, rate: 23, gst: 14, amount: 22 } as const;
 
 function gstRate(it: GstSheetItem): string {
   const seen = new Set<string>();
@@ -24,7 +24,7 @@ function gstRate(it: GstSheetItem): string {
   return it.vatRate == null ? "" : `${it.vatRate}%`;
 }
 
-export function ZohoPage({
+export function CorporateGstPage({
   model,
   settings,
   doc,
@@ -48,7 +48,7 @@ export function ZohoPage({
   carriedOut: number;
 }) {
   // Fix 311: widened figure columns when "Widen number columns to fit big amounts" is on
-  const cols = model.colsMm ?? Object.values(ZOHO_COLS);
+  const cols = model.colsMm ?? Object.values(CORPORATE_COLS);
   const v = model.v;
   const words = String(settings.company_name || "").trim().split(/\s+/);
   const nameA = words.length > 1 ? words[0] : words[0] || "";

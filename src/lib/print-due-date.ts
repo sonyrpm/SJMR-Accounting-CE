@@ -14,7 +14,7 @@ import type { InvoicePrintOpts } from "./invoice-theme.ts";
 export const DUE_DATE_LABEL = { en: "Due Date", ar: "تاريخ الاستحقاق" } as const;
 export const ON_RECEIPT_LABEL = { en: "On Receipt", ar: "عند الاستلام" } as const;
 
-/** Millimetres to reserve in the page plan when a Classic (non-Zoho, non-New CW) header gains the Due Date row. */
+/** Millimetres to reserve in the page plan when a Classic (non-Corporate, non-Trade) header gains the Due Date row. */
 export const DUE_DATE_ROW_MM = 8;
 
 export function isUaeEinvoiceOn(settings?: { tax_regime?: string | null; einvoice_enabled?: boolean | null } | null): boolean {

@@ -1,4 +1,4 @@
-// Fix 357: the India GST Tally layout with ship-to, transport, e-way bill, IRN / Ack / signed QR, copy sets and the service
+// Fix 357: the India GST Standard layout with ship-to, transport, e-way bill, IRN / Ack / signed QR, copy sets and the service
 // (no quantity / rate) variant, printed in a real browser. Made-up names and numbers only.
 import assert from "node:assert/strict";
 import { BROWSER_SKIP } from "./browser-available.mjs";
@@ -30,7 +30,7 @@ function docWith(n, extra) {
   return { ...base, no: "INV-0001", customerName: "Buyer Co", subtotal: 200 * n, discount: 0, vatAmount: 36 * n, totalAmount: 236 * n, roundOffAmount: 0, taxLines: [{ label: "CGST 9%", amount: 18 * n }, { label: "SGST 9%", amount: 18 * n }], items, ...(extra ? { gstExtra: extra } : {}) };
 }
 
-test("Tally GST with the extra fields, copy sets and the service variant", { skip: BROWSER_SKIP }, async (t) => {
+test("Standard GST with the extra fields, copy sets and the service variant", { skip: BROWSER_SKIP }, async (t) => {
   const { rolldown } = await import("rolldown");
   const { chromium } = await import("playwright");
   const { createElement } = await import("react");

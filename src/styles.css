@@ -3655,7 +3655,7 @@ body.print-preview-open .print-preview-modal * {
   border-top: var(--inv-line, 1px) solid #111;
 }
 
-/* ZOHO Theme — visual skin only. Tally VAT CSS is unchanged. */
+/* Corporate — visual skin only. Standard CSS is unchanged. */
 .invoice-a4.layout-zoho {
   --inv-accent: #1b8a4a;
   --inv-th-color: #1b8a4a;
@@ -3858,7 +3858,7 @@ html[data-sjmr-child="1"] .sjmr-shell > .sjmr-content {
 .invoice-a4.layout-newcw .invoice-a4-table tfoot .invoice-continued td.foot-continued-box { border-style: solid !important; border-color: var(--cw-line) !important; background: var(--cw-soft) !important; padding: 1.4mm 2mm !important; }
 .invoice-a4.layout-newcw .invoice-a4-table tfoot .invoice-continued td.foot-continued-box .inv-totals-row { display: flex; justify-content: space-between; font-style: italic; }
 
-/* Zoho footer uses independent left details and compact totals after a 16 mm item gap. */
+/* Corporate footer uses independent left details and compact totals after a 16 mm item gap. */
 .invoice-a4.layout-zoho .invoice-a4-table tfoot td.zoho-foot-left { vertical-align: top; padding: 0 4mm 0 0 !important; border: 0 !important; text-align: left; font-size: 8.5pt; line-height: 1.45; white-space: normal; }
 .invoice-a4.layout-zoho .zoho-band-block { padding-bottom: 1.6mm; }
 .invoice-a4.layout-zoho .zoho-band-block + .zoho-band-block { border-top: var(--inv-line, 1px) solid #d5dde3; padding-top: 1.6mm; }
@@ -3890,10 +3890,10 @@ html[data-sjmr-child="1"] .sjmr-shell > .sjmr-content {
 .invoice-a4.layout-zoho .invoice-a4-table tfoot tr.invoice-continued td.foot-continued-box { border: var(--inv-line, 1px) solid #111 !important; background: #eef3ef !important; padding: 1.6mm 3mm !important; }
 .invoice-a4.layout-zoho .invoice-a4-table tfoot tr.invoice-continued td.foot-continued-box .inv-totals-row { display: flex; justify-content: space-between; font-style: italic; }
 .invoice-a4.layout-zoho .invoice-a4-table tfoot tr.invoice-continued td.foot-continued-box .inv-totals-label { margin-right: 0; }
-/* Fix 104: Zoho (UAE) keeps "1.00 NOS" on one line, so a row is never taller than its text. */
+/* Fix 104: Corporate (UAE) keeps "1.00 NOS" on one line, so a row is never taller than its text. */
 .invoice-a4.layout-zoho .invoice-a4-table td.num { white-space: nowrap; }
 
-/* ── New CW layout (Fix 54). Every rule is scoped to .layout-newcw; other layouts are untouched. ──
+/* ── Trade layout (Fix 54). Every rule is scoped to .layout-newcw; other layouts are untouched. ──
    Item font, totals font, column widths, header colours and multi-page come from the same SJMR settings. */
 .invoice-a4.quotation-professional, .invoice-a4.layout-newcw { --cw-line: #4b5563; --cw-soft: #eef0f3; --cw-ink: #1f2937; color: var(--cw-ink); }
 .invoice-a4.quotation-professional .invoice-doc-title, .invoice-a4.layout-newcw .invoice-doc-title { border: 0 !important; margin: 0 0 3mm !important; padding: 0 !important; text-align: center; }
@@ -3941,7 +3941,7 @@ html[data-sjmr-child="1"] .sjmr-shell > .sjmr-content {
 .invoice-a4.layout-newcw .newcw-pair-box .invoice-kicker { border-top: 0; }
 .invoice-a4.layout-newcw .newcw-terms-body,
 .invoice-a4.layout-newcw .newcw-pair-box .newcw-terms-body { padding: 1.4mm 1.6mm; font-size: var(--inv-fs-meta); line-height: 1.45; }
-/* Fix 116 — New CW2 / 3 / 4: terms line under the totals (2), words row on top and terms + bank beside the totals (3), terms and bank side by side (4). */
+/* Fix 116 — Trade Compact / Detail / Split: terms line under the totals (2), words row on top and terms + bank beside the totals (3), terms and bank side by side (4). */
 .invoice-a4.layout-newcw .invoice-a4-table tfoot tr.newcw-terms-line td.newcw-foot-left { padding: 1.2mm 1.8mm !important; border-top: var(--inv-line, 1px) solid var(--cw-line) !important; }
 .invoice-a4.layout-newcw .invoice-a4-table tfoot tr.newcw-terms-line .newcw-foot-k,
 .invoice-a4.layout-newcw .invoice-a4-table tfoot tr.newcw-terms-line .newcw-foot-v { display: inline; margin: 0; }
@@ -3964,11 +3964,11 @@ html[data-sjmr-child="1"] .sjmr-shell > .sjmr-content {
 .invoice-a4.layout-newcw .sign-space { bottom: 6mm; height: 24mm; }
 .invoice-a4.layout-newcw .invoice-a4-table:not(.header-override) th,
 .invoice-a4.layout-newcw .invoice-a4-table:not(.header-override) thead th { background: var(--inv-th-color) !important; background-color: var(--inv-th-color) !important; color: var(--inv-th-text) !important; }
-/* New CW: default width share for 7 columns (manual Column widths still override via the inline col style). */
+/* Trade: default width share for 7 columns (manual Column widths still override via the inline col style). */
 .invoice-a4.layout-newcw .invoice-a4-table col.col-desc { width: 34%; }
 .invoice-a4.layout-newcw .invoice-a4-table td:not(.col-desc),
 .invoice-a4.layout-newcw .invoice-a4-table th:not(.col-desc) { padding-left: 1.1mm !important; padding-right: 1.1mm !important; }
-/* Fix 57: New CW — Amount in Words + Payment Terms under # → Rate, beside the totals (no rule lines inside). */
+/* Fix 57: Trade — Amount in Words + Payment Terms under # → Rate, beside the totals (no rule lines inside). */
 .invoice-a4.layout-newcw .invoice-a4-table tfoot td.newcw-foot-left { vertical-align: top !important; text-align: left !important; padding: 1.4mm 1.8mm !important; white-space: normal !important; border-bottom: var(--inv-line, 1px) solid var(--cw-line) !important; font-size: var(--inv-fs-words); line-height: 1.45 !important; }
 .invoice-a4.layout-newcw .newcw-foot-k { display: block; font-weight: 700; font-size: 0.9em; color: #1f2937; line-height: 1.3 !important; }
 .invoice-a4.layout-newcw .newcw-foot-v { display: block; margin: 0.6mm 0 1.8mm; line-height: 1.45 !important; }
@@ -3979,11 +3979,11 @@ html[data-sjmr-child="1"] .sjmr-shell > .sjmr-content {
 .invoice-a4.layout-newcw .invoice-a4-table tfoot td.newcw-foot-words .newcw-foot-v:last-child,
 .invoice-a4.layout-newcw .invoice-a4-table tfoot td.newcw-foot-terms .newcw-foot-v:last-child { margin-bottom: 0; }
 
-/* Fix 59b — New CW totals: a label is never cut with "…"; it wraps if a very narrow table leaves no room, and the label and amount share one centre line. */
+/* Fix 59b — Trade totals: a label is never cut with "…"; it wraps if a very narrow table leaves no room, and the label and amount share one centre line. */
 .invoice-a4.layout-newcw .invoice-a4-table tfoot .inv-totals-row { align-items: center; }
 .invoice-a4.layout-newcw .invoice-a4-table tfoot .inv-totals-label { white-space: normal; overflow: visible; text-overflow: clip; flex: 1 1 auto; line-height: 1.3; }
 
-/* Fix 62 — New CW: the two signature title bars always have the same height, so their top and bottom borders sit on one line
+/* Fix 62 — Trade: the two signature title bars always have the same height, so their top and bottom borders sit on one line
    (the Arabic half of "Customer's Seal & Signature" used to make that bar about 2px taller than "For <company>:"). */
 .invoice-a4.layout-newcw .newcw-sign-cap,
 .invoice-a4.layout-newcw .newcw-sign-cap * { line-height: 5mm; }
@@ -4651,7 +4651,7 @@ html.sjmr-vscroll body:has(.invoice-design-page) {
 .invoice-a4-table .col-extra { width: 12%; }
 .invoice-a4-table td.extra-cell { text-align: start; white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
 
-/* Fix 441b: letterhead paper on a layout whose header box holds only the company block (New CW, Tally, ...): the whole box
+/* Fix 441b: letterhead paper on a layout whose header box holds only the company block (Trade, Standard, ...): the whole box
    goes, so no empty frame prints over the paper's own heading. Set Top (mm) to the height of the printed heading. */
 .invoice-a4.invoice-page.px-letterhead .invoice-head:not(:has(.invoice-title-block)) {
   display: none !important;
@@ -4871,7 +4871,7 @@ table.sjmr-resizable-list-table[data-manual-columns] > :is(thead, tbody, tfoot) 
 }
 
 /* Fix 641: the three General (any country) layouts. Look only (colours, lines, letter style); every size stays that of the base sheet,
-   so the page plan measured for New CW, ZOHO and Formal still holds. */
+   so the page plan measured for Trade, Corporate and Formal still holds. */
 .invoice-a4.gen-look.gen-classic { --cw-line: #334155; --cw-soft: #f1f5f9; --cw-ink: #0f172a; }
 .invoice-a4.gen-look.gen-classic .invoice-a4-table thead th { background: var(--inv-accent) !important; color: #fff !important; }
 .invoice-a4.gen-look.gen-classic .invoice-doc-title,

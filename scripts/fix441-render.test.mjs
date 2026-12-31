@@ -39,12 +39,12 @@ test("Fix 441: quotation / credit note print with their chosen layout and its sa
   assert.equal(html("quotation", { on: false, map: { quotation: "zoho" } }), html("quotation", undefined));
   assert.equal(html("invoice", on), html("invoice", undefined), "the tax invoice keeps its design");
   assert.equal(html("credit-note", on), html("credit-note", undefined), "a type without a choice keeps the invoice design");
-  // on: the quotation uses Zoho with Zoho's own saved colour and options
+  // on: the quotation uses Corporate with Corporate's own saved colour and options
   const q = html("quotation", on);
   assert.match(q, /layout-zoho/);
   assert.doesNotMatch(q, /layout-tally /);
   assert.match(q, /--inv-accent:#aa0000/);
-  assert.doesNotMatch(q, /expand-table/, "Zoho's own saved option (not expanded)");
+  assert.doesNotMatch(q, /expand-table/, "Corporate's own saved option (not expanded)");
   assert.match(html("quotation", undefined), /layout-tally/);
   // the page plan uses the same design as the sheet
   assert.equal(planPrintPages("quotation", settings(on), doc).length, (q.match(/data-page-count="(\d+)"/) || [])[1] * 1);

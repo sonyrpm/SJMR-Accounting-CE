@@ -99,7 +99,7 @@ export type GstSheetModel = {
   companyPan: string;
   buyerPan: string;
   placeText: string;
-  /** "Maharashtra, Code : 27" for the seller and for the place of supply (Tally style). */
+  /** "Maharashtra, Code : 27" for the seller and for the place of supply (Standard style). */
   companyStateText: string;
   placeStateText: string;
   taxWords: string;
@@ -260,7 +260,7 @@ export function buildGstModel(kind: GstSheetKind, layout: keyof typeof GST_BUDGE
   // the header grows with the extra blocks: the left column takes the ship-to, the right grid the transport cells (its first rows were empty room), the strip the IRN / QR
   // Fix 362: how much taller the header becomes with the extra blocks. Measured on the drawn sheets (Chromium print) and rounded up with a
   // little spare, because a page that is too optimistic hides item rows behind the totals. The ship-to block and the transport cells sit
-  // side by side on Tally, GST Tax Invoice and Zoho (the taller one counts); the e-invoice strip is added.
+  // side by side on Standard, GST Tax Invoice and Corporate (the taller one counts); the e-invoice strip is added.
   const addrLines = shipTo ? String(shipTo.address || "").split(/\n+/).filter(Boolean).reduce((n, l) => n + Math.max(1, Math.ceil(l.length / 44)), 0) : 0;
   const shipLines = shipTo ? (shipTo.name ? 1 : 0) + addrLines + (shipTo.gstin ? 1 : 0) + (shipTo.state ? 1 : 0) : 0;
   const nT = transport.length;

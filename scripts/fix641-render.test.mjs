@@ -153,7 +153,7 @@ test("General layouts: own look, own tax name, no tax rows without tax, English 
     // the hide switches still work with the tax on
     const hidden = await look(renderToStaticMarkup(createElement(PrintSheet, { kind: "invoice", settings: settingsFor(id, TAX, { colVat: false, colVatPct: false, showVatTotal: false }), doc: docWith(3, true) })));
     assert.ok(!/Sales tax 16%/.test(hidden.text), `${id}: tax total row hidden by the switch`);
-    // a General layout is never used by a UAE company (it falls back to Tally VAT)
+    // a General layout is never used by a UAE company (it falls back to Standard)
     const ae = await look(renderToStaticMarkup(createElement(PrintSheet, { kind: "invoice", settings: { ...settingsFor(id, TAX), tax_regime: "AE", general_tax: "" }, doc: docWith(3, true) })));
     assert.ok(ae.classes.every((c) => c.split(" ").includes("layout-tally") && !c.includes("gen-look")), `${id}: not for a UAE company`);
   }

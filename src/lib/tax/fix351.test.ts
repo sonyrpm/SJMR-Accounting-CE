@@ -78,7 +78,7 @@ test("Fix 351: discount rows read gross, discount, taxable; note lines come from
   assert.match(read("src/lib/server/gst-returns.ts"), /noteLinesFromItems\(lines, returned, net, stored\)/);
 });
 
-test("Fix 352: the Tally credit note has no empty Delivery Note or Buyer's Order boxes", () => {
+test("Fix 352: the Standard credit note has no empty Delivery Note or Buyer's Order boxes", () => {
   const src = readFileSync("src/components/print/gst/gst-tally.tsx", "utf8");
   assert.ok(/model\.kind === "credit-note" \|\| !v\.doNo \? null : <div className="gt-cell"><span>Delivery Note/.test(src));
   assert.ok(/model\.kind === "credit-note" \|\| !v\.poNo \? null : <div className="gt-cell"><span>Buyer&apos;s Order No\./.test(src));

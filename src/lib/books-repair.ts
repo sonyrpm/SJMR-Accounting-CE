@@ -219,7 +219,7 @@ export async function ensureLedgerSchema(sql: Sql) {
   await tryExec(sql, "alter table voucher_lines add column if not exists party_id text");
   await tryExec(sql, "alter table voucher_lines add column if not exists party_name text");
   await tryExec(sql, "alter table debit_notes add column if not exists charge_type text not null default 'STOCK'");
-  await tryExec(sql, "update settings set invoice_design = 'tally' where id = 'company' and coalesce(invoice_design,'') = ''");  // Fix 116: 'classic' now reads as New CW2 (see asLayout)
+  await tryExec(sql, "update settings set invoice_design = 'tally' where id = 'company' and coalesce(invoice_design,'') = ''");  // Fix 116: 'classic' now reads as Trade Compact (see asLayout)
   await tryExec(
     sql,
     `create table if not exists debit_notes (

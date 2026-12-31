@@ -46,15 +46,15 @@ export type PaginateCtx = {
   metaExtraMm?: number;
   /** Totals rows beyond the five already reserved. Round-off adds the before-round row and the round-off row. */
   extraTotalsRows?: number;
-  /** Layout-specific millimetres after the table on every page (New CW signature captions). */
+  /** Layout-specific millimetres after the table on every page (Trade signature captions). */
   afterExtraMm?: number;
-  /** Layout-specific millimetres on the last page only (New CW terms + bank box). */
+  /** Layout-specific millimetres on the last page only (Trade terms + bank box). */
   lastExtraMm?: number;
-  /** The layout prints the extra description on the item line (New CW), so it adds no line. */
+  /** The layout prints the extra description on the item line (Trade), so it adds no line. */
   inlineExtra?: boolean;
   /** Fix 940: the full header and the table heading, worked out exactly (the modern sheets). Replaces headerMm(), theadMm() and calibMm. */
   headMm?: number;
-  /** Fix 57: exact millimetres below the item rows (New CW). Replaces the generic estimate when set. */
+  /** Fix 57: exact millimetres below the item rows (Trade). Replaces the generic estimate when set. */
   footMm?: { last: number; cont: number };
   /**
    * Fix 104: the signature boxes (and their blocks) are drawn on pages before the last. Undefined = true (the old behaviour for
@@ -131,7 +131,7 @@ export function itemLineWeight(it: PrintItemLike, inlineExtra = false, itemFontP
   const extra = String(it.extraDesc || "").trim();
   const chars = String(it.description || "").length + (inlineExtra && extra ? extra.length + 3 : 0);
   if (inlineExtra && itemFontPt > 0) {
-    // New CW: Description is about 60 mm wide; bold text ≈ 0.55 em per character.
+    // Trade: Description is about 60 mm wide; bold text ≈ 0.55 em per character.
     const perLine = Math.max(12, Math.floor((60 * f) / (ptToMm(itemFontPt) * 0.55)));
     return Math.max(1, Math.ceil(chars / perLine));
   }
@@ -209,7 +209,7 @@ export const CLASSIC_CALIB_MM: Record<string, number> = {
 
 /**
  * Fix 469: header millimetres that letterhead paper takes away (the company / logo box is not drawn), measured in Chromium
- * print (both languages and English): New CW 28.7, Tally 24.0. 2 mm less is credited, so a page never gets more than is free.
+ * print (both languages and English): Trade 28.7, Standard 24.0. 2 mm less is credited, so a page never gets more than is free.
  */
 export const LETTERHEAD_SAVED_MM: Record<string, number> = { newcw: 26.5, newcw2: 26.5, newcw3: 26.5, newcw4: 26.5, tally: 22, tally2: 22 };
 
@@ -327,7 +327,7 @@ function textLines(chars: number, widthMm: number, pt: number) {
 }
 
 /**
- * Fix 57 — New CW: millimetres below the item rows.
+ * Fix 57 — Trade: millimetres below the item rows.
  * Last page: column-total row, then [Words + Payment terms | totals rows] side by side, Bank box, signature box.
  * Other pages: the Continued row and the signature box.
  */
@@ -341,7 +341,7 @@ export function newCwFootMm(p: {
   leftWidthMm?: number;
   /** Fix 104: the signature box is drawn on pages before the last (default true). */
   sigOnCont?: boolean;
-  /** Fix 116: 1 = New CW, 2 / 3 / 4 = New CW2 / 3 / 4 (their feet are drawn differently). */
+  /** Fix 116: 1 = Trade, 2 / 3 / 4 = Trade Compact / Detail / Split (their feet are drawn differently). */
   variant?: number;
 }) {
   const tr = totalsRowMm(p.totalsFontPt || 11);
@@ -359,19 +359,19 @@ export function newCwFootMm(p: {
   const variant = p.variant || 1;
   let variantAdj = 0;
   if (variant === 2) {
-    // Fix 116, New CW2: words beside every totals row; terms are one line under the totals (bank ticked) or a small box where the bank box would be.
+    // Fix 116, Trade Compact: words beside every totals row; terms are one line under the totals (bank ticked) or a small box where the bank box would be.
     foot = Math.max(words, rows * tr) + (p.termsChars > 0 && p.bankLines > 0 ? textLines(p.termsChars + 16, 180, p.totalsFontPt || 11) * line + 2.4 : 0);
     bank = p.bankLines > 0 ? 3 + 8 + p.bankLines * 4.3 : p.termsChars > 0 ? 3 + 8 + 4.3 * textLines(p.termsChars, 180, p.totalsFontPt || 11) : 0;
     variantAdj = p.bankLines > 0 || p.termsChars > 0 ? 0 : 3;
   } else if (variant === 3) {
-    // New CW3: the words have their own full-width row; the terms and the bank details stand in the column beside the totals.
+    // Trade Detail: the words have their own full-width row; the terms and the bank details stand in the column beside the totals.
     const wordsRow = p.wordsChars > 0 ? caption + textLines(p.wordsChars, 180, p.totalsFontPt || 11) * line + 2 : 0;
     const stack = (p.termsChars > 0 ? caption + textLines(p.termsChars, width, p.totalsFontPt || 11) * line + 2 : 0) + (p.bankLines > 0 ? 10 + (p.bankLines + 1) * 4.3 : 0); // half-width column: the long account-name line wraps once
     foot = wordsRow + Math.max(rows * tr, stack);
     bank = 0;
     variantAdj = 3; // measured on the drawn sheet: keeps the last page inside the page for every tick combination
   } else if (variant === 4) {
-    // New CW4: words beside every totals row; terms and bank side by side in one row of boxes below.
+    // Trade Split: words beside every totals row; terms and bank side by side in one row of boxes below.
     foot = Math.max(words, rows * tr);
     const boxLines = Math.max(p.bankLines > 0 ? p.bankLines : 0, p.termsChars > 0 ? textLines(p.termsChars, p.bankLines > 0 ? 90 : 180, p.totalsFontPt || 11) : 0);
     bank = p.bankLines > 0 || p.termsChars > 0 ? 3 + 8 + boxLines * 4.3 : 0;
@@ -383,14 +383,14 @@ export function newCwFootMm(p: {
   // Above 11 pt the column headings (e.g. "VAT 5%") can wrap to two lines.
   const theadExtra = (p.itemFontPt || 11) > 11 ? ptToMm(p.itemFontPt) * 1.3 : 0;
   return {
-    // Fix 104: measured last-page foot of New CW is 100 mm where this sum gave 112; 8 mm off keeps 4 mm to spare
+    // Fix 104: measured last-page foot of Trade is 100 mm where this sum gave 112; 8 mm off keeps 4 mm to spare
     last: Math.round((colTotal + foot + bank + sign + theadExtra + 1 - 8 + variantAdj) * 10) / 10,
     cont: Math.round((tr + (p.sigOnCont === false ? 0 : sign) + theadExtra + 1) * 10) / 10,
   };
 }
 
 /**
- * Fix 59b — New CW: the totals block always starts under the first column after Description (Qty, or the
+ * Fix 59b — Trade: the totals block always starts under the first column after Description (Qty, or the
  * next visible column). It spans every column to its right, so changing the NET / VAT / GROSS widths
  * only moves the lines inside the table and never makes the totals narrower than the money columns
  * together. Words + Payment terms take the columns before it.

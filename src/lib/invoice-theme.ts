@@ -59,12 +59,12 @@ export function isGeneralLayout(layout: unknown): boolean {
 export function drawnLayout(layout: InvoiceLayout): InvoiceLayout {
   return isGeneralLayout(layout) ? GEN_LAYOUT_BASE[layout] : layout;
 }
-/** Fix 116: the four boxed "New CW" layouts share one look (and one set of rules); they differ only in how the foot is drawn. */
+/** Fix 116: the four boxed "Trade" layouts share one look (and one set of rules); they differ only in how the foot is drawn. */
 export const NEWCW_LAYOUTS: readonly InvoiceLayout[] = ["newcw", "newcw2", "newcw3", "newcw4"];
 export function isNewCw(layout: unknown): boolean {
   return NEWCW_LAYOUTS.includes(drawnLayout(layout as InvoiceLayout));
 }
-/** 1 = New CW, 2 = New CW2, 3 = New CW3, 4 = New CW4 (0 for any other layout). */
+/** 1 = Trade, 2 = Trade Compact, 3 = Trade Detail, 4 = Trade Split (0 for any other layout). */
 export function newcwVariant(layout: unknown): 0 | 1 | 2 | 3 | 4 {
   const i = NEWCW_LAYOUTS.indexOf(drawnLayout(layout as InvoiceLayout));
   return (i + 1) as 0 | 1 | 2 | 3 | 4;
@@ -77,10 +77,10 @@ export function modernSheet(layout: unknown): "lines" | "number" | null {
 export function expandsTable(layout: unknown, opts: Pick<InvoicePrintOpts, "expandTable" | "expandModern">): boolean {
   return modernSheet(layout) ? opts.expandModern === true : Boolean(opts.expandTable);
 }
-/** Layouts that were replaced by a New CW layout: companies that chose them now print with the new one. */
+/** Layouts that were replaced by a Trade layout: companies that chose them now print with the new one. */
 export const REPLACED_LAYOUTS: Record<string, InvoiceLayout> = { classic: "newcw2", compact: "newcw3", modern: "newcw4" };
 
-/** Fix 116: New CW2 / 3 / 4 draw compact totals: the Subtotal row and the Discount row only when the invoice has a discount. */
+/** Fix 116: Trade Compact / Detail / Split draw compact totals: the Subtotal row and the Discount row only when the invoice has a discount. */
 export function totalsRowFlags(layout: unknown, subtotalOn: boolean, discountEnabled: boolean, discount: unknown): { subtotal: boolean; discount: boolean } {
   const compact = newcwVariant(layout) >= 2;
   const hasDiscount = Number(discount || 0) > 0;
@@ -91,24 +91,25 @@ export type InvoiceTextSize = "vsmall" | "small" | "medium" | "large" | "xlarge"
 export type InvoiceLang = "en" | "ar" | "both";
 
 /** hidden: still prints for companies that already chose it, but is no longer offered in Invoice Design. */
+// The names are SJMR's own. The ids are saved in the books and in backups, so they never change.
 export const INVOICE_LAYOUTS: { id: InvoiceLayout; label: string; labelAr: string; hint: string; hidden?: boolean; india?: boolean; general?: boolean }[] = [
-  { id: "tally", label: "Tally VAT", labelAr: "تالي ضريبة", hint: "UAE VAT · boxed letterhead" },
-  { id: "tally2", label: "Tally VAT2", labelAr: "تالي ضريبة ٢", hint: "Tally VAT plus Total Amount column" },
-  { id: "zoho", label: "ZOHO Theme", labelAr: "زوهو", hint: "Modern gradient header · green accent" },
+  { id: "tally", label: "Standard", labelAr: "قياسي", hint: "UAE VAT · boxed letterhead" },
+  { id: "tally2", label: "Standard Plus", labelAr: "قياسي بلس", hint: "Standard with a Total Amount column" },
+  { id: "zoho", label: "Corporate", labelAr: "شركات", hint: "Modern gradient header · green accent" },
   { id: "arabic", label: "Arabic Theme", labelAr: "عربي", hint: "Right-to-left Arabic first" },
-  { id: "newcw", label: "New CW", labelAr: "نيو CW", hint: "Boxed trading invoice · Bill To / Invoice Details" },
+  { id: "newcw", label: "Trade", labelAr: "تجاري", hint: "Boxed trading invoice · Bill To / Invoice Details" },
   { id: "boxed", label: "VAT Theme 2", labelAr: "ضريبة ٢", hint: "Full-border trading invoice", hidden: true },
-  // Fix 116: New CW2 / 3 / 4 take the place of Classic, Compact and Modern (same boxed look as New CW, different foot).
-  { id: "newcw2", label: "New CW2", labelAr: "نيو CW2", hint: "New CW, compact totals · terms under the totals" },
-  { id: "newcw3", label: "New CW3", labelAr: "نيو CW3", hint: "New CW, words on top · terms and bank beside the totals" },
-  { id: "newcw4", label: "New CW4", labelAr: "نيو CW4", hint: "New CW, terms and bank side by side" },
+  // Fix 116: Trade Compact / Detail / Split take the place of Classic, Compact and Modern (same boxed look as Trade, different foot).
+  { id: "newcw2", label: "Trade Compact", labelAr: "تجاري مختصر", hint: "Trade, compact totals · terms under the totals" },
+  { id: "newcw3", label: "Trade Detail", labelAr: "تجاري مفصل", hint: "Trade, words on top · terms and bank beside the totals" },
+  { id: "newcw4", label: "Trade Split", labelAr: "تجاري مقسم", hint: "Trade, terms and bank side by side" },
   { id: "banded", label: "Modern Lines", labelAr: "خطوط حديثة", hint: "Thin lines · large title, total at the top" },
   { id: "formal", label: "Modern Number", labelAr: "رقم حديث", hint: "Large invoice number · contacts at the foot" },
   // India GST layouts: offered to India (GST) companies only, drawn by src/components/print/gst/.
   { id: "gst-sample1", label: "GST Tax Invoice", labelAr: "GST Tax Invoice", hint: "India GST · PAN bar, buyer and invoice boxes, UPI QR", india: true },
   { id: "gst-professional", label: "Professional", labelAr: "Professional", hint: "India GST · clean modern, taxable value and tax per line, tax summary, UPI QR", india: true },
-  { id: "gst-tally", label: "Tally GST", labelAr: "Tally GST", hint: "India GST · Tally style, HSN tax summary", india: true },
-  { id: "gst-zoho", label: "Zoho GST", labelAr: "Zoho GST", hint: "India GST · Zoho style, tax summary", india: true },
+  { id: "gst-tally", label: "Standard GST", labelAr: "Standard GST", hint: "India GST · boxed, seller and buyer beside the invoice details, HSN tax summary", india: true },
+  { id: "gst-zoho", label: "Corporate GST", labelAr: "Corporate GST", hint: "India GST · soft header, large title, tax summary", india: true },
   { id: "gst-sample2", label: "GST Sample 2", labelAr: "GST Sample 2", hint: "India GST · second sample design", india: true, hidden: true },
   // Fix 641: General (any country) companies only.
   { id: "gen-classic", label: "Classic", labelAr: "Classic", hint: "General · boxed, Bill To and invoice details, totals box", general: true },
@@ -215,11 +216,11 @@ export type InvoicePrintOpts = {
   showDoNo?: boolean;
   /** Fix 58: PO No on the invoice header (default on). */
   showPoNo?: boolean;
-  /** New CW: invoice time (when the invoice was first saved). Hidden until turned on. */
+  /** Trade: invoice time (when the invoice was first saved). Hidden until turned on. */
   showTime?: boolean;
   /** Fix 484: Due Date row under Date in the Invoice Details box. Unset = On for UAE e-invoicing, Off otherwise. */
   showDueDate?: boolean;
-  /** New CW: company website from Settings. Hidden until turned on. */
+  /** Trade: company website from Settings. Hidden until turned on. */
   showWebsite?: boolean;
   /** India GST layouts: the totals show the tax as separate rows (CGST, SGST) or as one GST row. Print only. */
   gstTaxDisplay?: "expanded" | "combined";
@@ -233,7 +234,7 @@ export type InvoicePrintOpts = {
   gstDeclaration?: string;
   /** Fix 357: India GST invoice printed as a set of copies (two = original + duplicate, three = + triplicate). Unset = one copy. */
   gstCopySet?: "single" | "two" | "three";
-  /** Fix 366: print the e-way bill sheet (Tally style) after the first copy of an invoice that has an e-way bill. */
+  /** Fix 366: print the e-way bill sheet (Standard style) after the first copy of an invoice that has an e-way bill. */
   gstEwaySheet?: boolean;
   /** Fix 357: India GST layouts: leave out Quantity, Rate and per (service invoices with SAC and amount only). Unset = shown. */
   gstHideQtyRate?: boolean;
@@ -741,7 +742,7 @@ export type PrintDoc = {
   placeOfSupplyCode?: string;
   /** Omitted when the document is still 5%, so the VAT 5% label stays as it is. */
   vatRatePct?: number;
-  /** When the document was first saved (ISO). New CW prints its time when Show Time is on. */
+  /** When the document was first saved (ISO). Trade prints its time when Show Time is on. */
   createdAt?: string;
   /** Fix 484: saved invoice due date (YYYY-MM-DD). Display only; empty = On Receipt. */
   dueDate?: string;

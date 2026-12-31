@@ -71,7 +71,7 @@ export function parseLayoutProfiles(raw: unknown): LayoutProfiles {
   const out: LayoutProfiles = {};
   if (!obj || typeof obj !== "object" || Array.isArray(obj)) return out;
   for (const [id, value] of Object.entries(obj as Record<string, unknown>)) {
-    // Fix 116: the settings saved for Classic / Compact / Modern move to New CW2 / 3 / 4 (unless that layout already has its own)
+    // Fix 116: the settings saved for Classic / Compact / Modern move to Trade Compact / Detail / Split (unless that layout already has its own)
     const target = REPLACED_LAYOUTS[id] ?? id;
     if (!VALID_IDS.has(target)) continue;
     if (target !== id && (obj as Record<string, unknown>)[target]) continue;
@@ -127,7 +127,7 @@ export function switchLayoutProfile(
   return { profiles: next, load: { ...copy }, fresh: true };
 }
 
-/** File name = the layout name as shown in Invoice design, e.g. "New CW.json", "Tally VAT.json". */
+/** File name = the layout name as shown in Invoice design, e.g. "Trade.json", "Standard.json". */
 export function layoutFileName(layout: InvoiceLayout) {
   const label = INVOICE_LAYOUTS.find((l) => l.id === layout)?.label || layout;
   return `${label.replace(/[\\/:*?"<>|]+/g, " ").trim()}.json`;

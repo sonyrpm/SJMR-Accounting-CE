@@ -93,13 +93,13 @@ test("generated 2026/0004 invoice is rendered before it is compared", { skip: BR
   }
 });
 
-test("Tally VAT2 and ZOHO layouts stay distinct from Tally VAT", () => {
+test("Standard Plus and Corporate layouts stay distinct from Standard", () => {
   const theme = readFileSync(join(ROOT, "src/lib/invoice-theme.ts"), "utf8");
   const sheet = readFileSync(join(ROOT, "src/components/print-sheet.tsx"), "utf8");
   const css = readFileSync(join(ROOT, "src/styles.css"), "utf8");
   assert.match(theme, /id: "tally2"/);
   assert.match(theme, /id: "zoho"/);
-  assert.match(theme, /ZOHO Theme/);
+  assert.match(theme, /Corporate/);
   assert.match(theme, /Part No/);
   assert.match(theme, /Total Amount/);
   assert.match(sheet, /layout === "tally2"/);
@@ -114,7 +114,7 @@ test("Tally VAT2 and ZOHO layouts stay distinct from Tally VAT", () => {
   assert.match(css, /zoho-name-a/);
 });
 
-test("ZOHO theme stacks meta without TRN, drops on-this-account, enlarges invoice number", () => {
+test("Corporate stacks meta without TRN, drops on-this-account, enlarges invoice number", () => {
   const sheet = readFileSync(join(ROOT, "src/components/print-sheet.tsx"), "utf8");
   const css = readFileSync(join(ROOT, "src/styles.css"), "utf8");
   assert.doesNotMatch(sheet, /on this account/);
@@ -131,10 +131,10 @@ test("ZOHO theme stacks meta without TRN, drops on-this-account, enlarges invoic
   assert.match(sheet, /zoho-inv-no/);
   assert.match(sheet, /Invoice: <strong>\{doc\.no\}<\/strong>/);
   const zohoInv = css.match(/layout-zoho \.zoho-inv-no \{[\s\S]*?\}/);
-  assert.ok(zohoInv, "ZOHO invoice number style missing");
+  assert.ok(zohoInv, "Corporate invoice number style missing");
   assert.match(zohoInv[0], /font-weight:\s*700/);
   const pt = zohoInv[0].match(/font-size:\s*([\d.]+)pt/);
-  assert.ok(pt && Number(pt[1]) >= 11, "ZOHO invoice number must be at least 11pt");
+  assert.ok(pt && Number(pt[1]) >= 11, "Corporate invoice number must be at least 11pt");
   assert.match(css, /layout-zoho \.zoho-meta/);
   assert.match(css, /layout-zoho \.zoho-meta \{\s*[\s\S]*?grid-template-columns:\s*1fr;/);
   assert.match(css, /--zoho-meta-fs:\s*7pt/);
@@ -154,7 +154,7 @@ test("ZOHO theme stacks meta without TRN, drops on-this-account, enlarges invoic
   assert.doesNotMatch(tallyRefs, /Customer Code/);
 });
 
-test("default Tally VAT column set matches 2026/0004 (no Part No, no Total Amount)", () => {
+test("default Standard column set matches 2026/0004 (no Part No, no Total Amount)", () => {
   const opts = parsePrintOpts("{}");
   assert.deepEqual(invoiceTableCols("tally", opts), ["sn", "desc", "qty", "unitPrice", "amount", "vat"]);
   assert.ok(!invoiceTableCols("tally2", opts).includes("partNo"));
@@ -191,7 +191,7 @@ test("Unit and VAT % stay hidden until the design flags are on", () => {
   assert.deepEqual(invoiceTableCols("tally", on, { deliveryNote: true }), ["sn", "desc", "qty"]);
 });
 
-test("Invoice Design exposes Invoice Fields and Columns and Tally total row", () => {
+test("Invoice Design exposes Invoice Fields and Columns and Standard total row", () => {
   const design = readFileSync(join(ROOT, "src/routes/_authed/invoice-design.tsx"), "utf8");
   const sheet = readFileSync(join(ROOT, "src/components/print-sheet.tsx"), "utf8");
   assert.match(design, /Invoice Fields and Columns/);
@@ -199,7 +199,7 @@ test("Invoice Design exposes Invoice Fields and Columns and Tally total row", ()
   assert.match(design, /colUnit/);
   assert.match(design, /colVatPct/);
   assert.match(design, /sales_discount_enable/);
-  assert.match(design, /Show Total Row \(Tally VAT \/ Tally VAT2\)/);
+  assert.match(design, /Show Total Row \(Standard \/ Standard Plus\)/);
   assert.match(sheet, /layout === "tally" \|\| layout === "tally2"/);
   assert.match(sheet, /invoice-col-total/);
   assert.match(sheet, /invoice-a4-fill/);
@@ -260,7 +260,7 @@ test("delivery note uses invoice design fill, only # / Description / Qty, and so
   assert.ok(filled[0].fillMm > 10, "short delivery note must fill down to signatures");
 });
 
-test("ZOHO renders compact independent totals and bounded numbers; New CW enlarges only contact text", { skip: BROWSER_SKIP }, async t => {
+test("Corporate renders compact independent totals and bounded numbers; Trade enlarges only contact text", { skip: BROWSER_SKIP }, async t => {
   const { rolldown } = await import("rolldown");
   const { chromium } = await import("playwright");
   const { createElement } = await import("react");
@@ -329,7 +329,7 @@ test("ZOHO renders compact independent totals and bounded numbers; New CW enlarg
   const pages=await page.locator(".invoice-a4").evaluateAll(es=>es.map(e=>({bottom:e.getBoundingClientRect().bottom,foot:e.querySelector(".invoice-a4-foot")?.getBoundingClientRect().bottom||0})));
   assert.ok(pages.every(p=>p.foot<=p.bottom+1),JSON.stringify(pages));
   assert.ok(printSheetCtx("invoice",settings,doc).footMm.last>=16);
-  // New CW: only contact text grows by 1 pt; its original line boxes and columns stay the same.
+  // Trade: only contact text grows by 1 pt; its original line boxes and columns stay the same.
   for(const media of ["screen","print"]) for(const design of ["newcw","newcw2","newcw3","newcw4"]) {
     await page.emulateMedia({media});
     const cw={...settings,invoice_design:design,phone:"050 000 0001, 050 000 0002",email:"info@example.test",website:"www.example.test",vat_trn:"100000000000003",invoice_print_opts:JSON.stringify({...JSON.parse(settings.invoice_print_opts),phone:true,email:true,trn:true,showWebsite:true})};

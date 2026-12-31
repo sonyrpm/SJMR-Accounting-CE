@@ -32,15 +32,15 @@ test("a saved layout of the other kind is replaced by the country's default; all
   assert.equal(layoutForBooks("zoho", false), "zoho");
 });
 
-test("wiring: the design list, the first load and the print all use the same rule; New CW no longer forces the expand option", () => {
+test("wiring: the design list, the first load and the print all use the same rule; Trade no longer forces the expand option", () => {
   const design = read("src/routes/_authed/invoice-design.tsx");
   assert.ok(design.includes("layoutAllowed(opt.id, indiaBooks, generalBooks)") && design.includes("layoutAllowed(c.base, indiaBooks, generalBooks)"));
   assert.ok(design.includes("layoutForBooks(asLayout(d?.invoice_design || settings.invoice_design), indiaBooks, generalBooks)"));
-  assert.ok(!design.includes("always on in New CW"));
+  assert.ok(!design.includes("always on in Trade"));
   assert.ok(design.includes('<Check checked={expandsTable(layout, opts)} onChange'));
   const sheet = read("src/components/print-sheet.tsx");
   assert.ok(sheet.includes("layoutForBooks(asLayout(settings.invoice_design)"));
-  assert.match(sheet, /New CW fills the page[\s\S]{0,200}expandTable:\s*Boolean\(opts\.expandTable\)\s*&&/);
+  assert.match(sheet, /Trade fills the page[\s\S]{0,200}expandTable:\s*Boolean\(opts\.expandTable\)\s*&&/);
 });
 
 test("GST layouts: the expand option is read from the layout's own print options and puts the compact class on the last page only", () => {

@@ -147,7 +147,7 @@ test("GST model: options reach the pages (signature on continued pages, carried 
   assert.ok(capped.pages.every((p) => p.items.length <= 10));
 });
 
-test("wiring: border variable, signatures and stamp last page only, carried forward, Zoho totals band, designer fields", () => {
+test("wiring: border variable, signatures and stamp last page only, carried forward, Corporate totals band, designer fields", () => {
   const sheet = read("src/components/print-sheet.tsx");
   assert.match(sheet, /"--inv-line": borderCss\(opts\.borderMm\)/);
   assert.match(sheet, /const showSigs = isLast \|\| opts\.sigLastOnly === false/);

@@ -1419,7 +1419,7 @@ function Page() {
                       if (!homeOn) void saveSettings({ data: { show_tally2_total_row: v } }).then(() => refresh());
                     }}
                   >
-                    {generalBooks ? "Show Total Row (Standard / Standard Plus)" : "Show Total Row (Tally VAT / Tally VAT2)"}
+                    Show Total Row (Standard / Standard Plus)
                   </Check>
                 ) : null}
               </Card>
@@ -1448,7 +1448,7 @@ function Page() {
                 </Check>
                 <Check checked={opts.showWebsite === true} onChange={(v) => setOpt("showWebsite", v)}>
                   Website{settings?.website ? ` · ${settings.website}` : ""}
-                  <span className="ms-1 text-[11px] text-muted">(New CW layout · set it in Settings → Company)</span>
+                  <span className="ms-1 text-[11px] text-muted">(Trade layouts · set it in Settings → Company)</span>
                 </Check>
                 <Check checked={opts.trn} onChange={(v) => setOpt("trn", v)}>
                   {generalBooks ? companyTaxIdLabel() : "VAT TRN"}
@@ -1472,7 +1472,7 @@ function Page() {
                 </Check>
                 <Check checked={opts.showTime === true} onChange={(v) => setOpt("showTime", v)}>
                   Time
-                  <span className="ms-1 text-[11px] text-muted">(New CW layout · time the invoice was first saved)</span>
+                  <span className="ms-1 text-[11px] text-muted">(Trade layouts · time the invoice was first saved)</span>
                 </Check>
                 <Check checked={printDueDateOptionOn(opts, settings)} onChange={(v) => setOpt("showDueDate", v)}>
                   Due Date

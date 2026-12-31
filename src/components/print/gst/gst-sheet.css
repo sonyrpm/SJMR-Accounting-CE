@@ -78,7 +78,7 @@
 .gst-sheet .g-bank { padding: 1.4mm 2mm; font-size: 8pt; line-height: 1.35; }
 .gst-sheet .g-thanks { text-align: center; padding: 1.2mm; font-size: 8.5pt; font-weight: 600; }
 
-/* Tally GST */
+/* Standard GST */
 .gst-sheet .gt-title { position: relative; text-align: center; font-size: 12pt; font-weight: 700; padding: 1.6mm 2mm; border-bottom: var(--inv-line, 1px) solid #111; }
 .gst-sheet .gt-title-r { position: absolute; right: 2mm; top: 2mm; font-size: 7.5pt; font-weight: 600; }
 .gst-sheet .gt-top { display: grid; grid-template-columns: 1.1fr 1fr; border-bottom: var(--inv-line, 1px) solid #111; }
@@ -110,7 +110,7 @@
   .gst-sheet .g-frame { height: 280mm !important; }
 }
 
-/* Zoho GST: no outer frame, soft swoosh, coloured head. Colours sit on <th> and svg on purpose. */
+/* Corporate GST: no outer frame, soft swoosh, coloured head. Colours sit on <th> and svg on purpose. */
 .gst-sheet .gz { border: 0; position: relative; }
 .gst-sheet .gz-swoosh { position: absolute; top: 0; right: 0; width: 120mm; height: 60mm; z-index: 0; }
 .gst-sheet .gz-head, .gst-sheet .gz-info { position: relative; z-index: 1; }
@@ -222,7 +222,7 @@
 .gst-sheet.g-tot-custom .gt-words, .gst-sheet.g-tot-custom .gt-taxwords, .gst-sheet.g-tot-custom .g-words, .gst-sheet.g-tot-custom .gp-words,
 .gst-sheet.g-tot-custom .gz-words, .gst-sheet.g-tot-custom .g-tot-row, .gst-sheet.g-tot-custom .gp-tot, .gst-sheet.g-tot-custom .gz-tot,
 .gst-sheet.g-tot-custom .gt-total td { font-size: var(--g-tot-pt); }
-/* Fix 361: the e-invoice strip, shared by every GST layout (Tally keeps its own gt-irn names too) */
+/* Fix 361: the e-invoice strip, shared by every GST layout (Standard keeps its own gt-irn names too) */
 .gst-sheet .g-irn { display: flex; justify-content: space-between; align-items: center; gap: 3mm; padding: 1.2mm 2mm; border-bottom: var(--inv-line, 1px) solid #111; font-size: 8pt; line-height: 1.35; }
 .gst-sheet .g-irn-text { min-width: 0; }
 .gst-sheet .g-irn-no { word-break: break-all; font-size: 7.5pt; }

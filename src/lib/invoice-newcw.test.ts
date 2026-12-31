@@ -5,10 +5,10 @@ import { asLayout, INVOICE_LAYOUTS, layoutNativeCols, parsePrintOpts } from "./i
 import { formatPcClock } from "./pc-time.ts";
 import { itemLineWeight, newCwTotalsStart, paginatePrintItems, type PaginateCtx } from "./print-paginate.ts";
 
-test("New CW is listed; VAT Theme 2 (boxed) is hidden but still valid for old settings", () => {
+test("Trade is listed; VAT Theme 2 (boxed) is hidden but still valid for old settings", () => {
   const cw = INVOICE_LAYOUTS.find((l) => l.id === "newcw");
   assert.ok(cw);
-  assert.equal(cw.label, "New CW");
+  assert.equal(cw.label, "Trade");
   assert.equal(asLayout("newcw"), "newcw");
   const boxed = INVOICE_LAYOUTS.find((l) => l.id === "boxed");
   assert.equal(boxed?.hidden, true);
@@ -18,7 +18,7 @@ test("New CW is listed; VAT Theme 2 (boxed) is hidden but still valid for old se
   }
 });
 
-test("New CW keeps the SJMR columns and adds GROSS; other layouts unchanged", () => {
+test("Trade keeps the SJMR columns and adds GROSS; other layouts unchanged", () => {
   assert.equal(layoutNativeCols("newcw").totalAmount, true);
   assert.equal(layoutNativeCols("tally2").totalAmount, true);
   assert.equal(layoutNativeCols("tally").totalAmount, false);
@@ -48,13 +48,13 @@ const ctx = (extra: Partial<PaginateCtx> = {}): PaginateCtx => ({
 const items = (n: number) =>
   Array.from({ length: n }, (_, i) => ({ description: i % 2 ? "ANTISCALANT S888" : "EXAMPLEBRAND A35", extraDesc: i % 2 ? "FREE" : "" }));
 
-test("New CW: extra text on the item line adds no row height", () => {
+test("Trade: extra text on the item line adds no row height", () => {
   assert.equal(itemLineWeight({ description: "A", extraDesc: "FREE" }, true), 1);
   assert.equal(itemLineWeight({ description: "A", extraDesc: "FREE" }, false), 2);
   assert.equal(itemLineWeight({ description: "x".repeat(70), extraDesc: "FREE" }, true), 2);
 });
 
-test("New CW: the 6-item sample fits one page; long invoices split with every item once", () => {
+test("Trade: the 6-item sample fits one page; long invoices split with every item once", () => {
   assert.equal(paginatePrintItems(items(6), ctx()).length, 1);
   for (const n of [30, 60]) {
     for (const font of [8, 10, 14]) {
@@ -70,15 +70,15 @@ test("New CW: the 6-item sample fits one page; long invoices split with every it
   assert.ok(large > small, "bigger item font -> more pages");
 });
 
-test("print sheet wires New CW without touching other layouts", () => {
+test("print sheet wires Trade without touching other layouts", () => {
   const src = readFileSync(new URL("../components/print-sheet.tsx", import.meta.url), "utf8");
   assert.match(src, /const BOXED: InvoiceLayout\[\] = \["tally", "tally2", "boxed", "newcw", "newcw2", "newcw3", "newcw4"\]/);
   assert.match(src, /opts\.showTime === true/);
   assert.match(src, /opts\.showWebsite === true/);
   assert.match(src, /layout !== "zoho" && !newcw/);
   const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
-  // The New CW section ends where the next, unrelated block of the style sheet starts (later blocks are not invoice layouts).
-  const start = css.indexOf("New CW layout (Fix 54)");
+  // The Trade section ends where the next, unrelated block of the style sheet starts (later blocks are not invoice layouts).
+  const start = css.indexOf("Trade layout (Fix 54)");
   const end = css.indexOf("/* Dialog viewport safety", start);
   const cw = css.slice(start, end > start ? end : undefined);
   assert.ok(cw.length > 100);
@@ -87,7 +87,7 @@ test("print sheet wires New CW without touching other layouts", () => {
   }
 });
 
-test("Fix 57: New CW foot estimate — words/terms beside totals, bank box, signature", async () => {
+test("Fix 57: Trade foot estimate — words/terms beside totals, bank box, signature", async () => {
   const { newCwFootMm } = await import("./print-paginate.ts");
   const base = { itemFontPt: 10, totalsFontPt: 11, totalsRows: 2, wordsChars: 62, termsChars: 10, bankLines: 5 };
   const a = newCwFootMm(base);
@@ -114,7 +114,7 @@ test("Fix 57: the foot estimate replaces the generic one; 6 items fill one page,
   assert.notEqual(old[0].fillMm, one[0].fillMm);
 });
 
-test("Fix 57: inline item wrap is font-aware for New CW only", () => {
+test("Fix 57: inline item wrap is font-aware for Trade only", () => {
   assert.equal(itemLineWeight({ description: 'FILTER YARN 20"x4.5"', extraDesc: "FREE" }, true, 10), 1);
   assert.equal(itemLineWeight({ description: 'FILTER YARN 20"x4.5"', extraDesc: "FREE" }, true, 14), 2);
   assert.equal(itemLineWeight({ description: "A", extraDesc: "FREE" }, false, 14), 2, "other layouts: extra on its own line");
@@ -151,10 +151,10 @@ test("Fix 58: Place of Supply prints under the customer on every layout; PO No h
   assert.match(design, /setOpt\("showPoNo", v\)/);
 });
 
-test("Fix 59b: New CW totals are measured as printed (English / Arabic), on the real column widths, and never cut with …", () => {
+test("Fix 59b: Trade totals are measured as printed (English / Arabic), on the real column widths, and never cut with …", () => {
   const src = readFileSync(new URL("../components/print-sheet.tsx", import.meta.url), "utf8");
   assert.match(src, /lab\("Taxable", "الخاضع للضريبة"\)/, "the Arabic half of each label counts toward the room needed");
-  assert.match(src, /newcw \|\| headerOn \|\| hasCustomWidths/, "New CW always has explicit column widths, so the estimate equals the real columns");
+  assert.match(src, /newcw \|\| headerOn \|\| hasCustomWidths/, "Trade always has explicit column widths, so the estimate equals the real columns");
   const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
   assert.match(css, /layout-newcw \.invoice-a4-table tfoot \.inv-totals-label \{[^}]*text-overflow: clip/);
   assert.match(css, /layout-newcw \.invoice-a4-table tfoot \.inv-totals-row \{ align-items: center/);
@@ -167,7 +167,7 @@ test("Fix 59b: New CW totals are measured as printed (English / Arabic), on the 
   assert.equal(b.start, 1);
 });
 
-test("Fix 62: New CW signature title bars share one height so their borders sit on one line", () => {
+test("Fix 62: Trade signature title bars share one height so their borders sit on one line", () => {
   const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
   assert.match(css, /layout-newcw \.newcw-sign-cap,\n\.invoice-a4\.layout-newcw \.newcw-sign-cap \* \{ line-height: 5mm; \}/);
   assert.match(css, /layout-newcw \.newcw-sign-cap \{ box-sizing: border-box; min-height: 7\.4mm; \}/);
@@ -176,7 +176,7 @@ test("Fix 62: New CW signature title bars share one height so their borders sit 
   assert.doesNotMatch(css, /sign-box \+ \.sign-box \.newcw-sign-cap \{ font-size: 7\.5pt !important/, "a Custom style must be able to override it");
 });
 
-test("Fix 112: the New CW stamp slot is as tall as the stamp, so the stamp ends under the 'For <company>:' bar", () => {
+test("Fix 112: the Trade stamp slot is as tall as the stamp, so the stamp ends under the 'For <company>:' bar", () => {
   const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
   const stampMm = Number(/\.sign-stamp \{[^}]*?height: (\d+)mm;/.exec(css)?.[1]);
   const slot = /layout-newcw \.sign-space \{ bottom: (\d+)mm; height: (\d+)mm; \}/.exec(css);

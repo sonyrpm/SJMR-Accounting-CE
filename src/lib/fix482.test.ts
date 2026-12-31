@@ -248,7 +248,7 @@ test("Fix 482: PrintSheet renders the HS column and drops the description suffix
   const savedOff = render("invoice", aeSettings({ invoice_design: "zoho", einvoice_enabled: false, invoice_print_opts: "{}" }), savedSuffixDoc);
   assert.match(savedOff, /\(HSN\/SAC 480256\)/);
 
-  // Other sales document types, New CW / Tally, pick up the forced column when e-invoicing is on
+  // Other sales document types, Trade / Standard, pick up the forced column when e-invoicing is on
   for (const kind of SALES_KINDS) {
     const html = render(kind, aeSettings({ invoice_design: "newcw", einvoice_enabled: true }), fzDoc(kind));
     assert.match(html, /HS Code/, `${kind}: forced HS column`);

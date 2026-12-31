@@ -68,7 +68,7 @@ import { formatPcClock, usePcTimeZone } from "@/lib/pc-time";
 
 const BOXED: InvoiceLayout[] = ["tally", "tally2", "boxed", "newcw", "newcw2", "newcw3", "newcw4"];
 
-/** The layout a document prints with. A gst-* layout draws invoices, proformas, quotations and credit / debit notes; any other document (receipt, payment, purchase, delivery note) prints with the Tally layout. */
+/** The layout a document prints with. A gst-* layout draws invoices, proformas, quotations and credit / debit notes; any other document (receipt, payment, purchase, delivery note) prints with the Standard layout. */
 function layoutFor(kind: PrintKind, settings: Setting): InvoiceLayout {
   const layout = chosenLayout(settings);
   // Fix 641: a General layout is drawn by its base sheet (with its own look on top, see ownGeneralLook)
@@ -264,7 +264,7 @@ function VatLabel({ lang, stacked = false, percent = 5 }: { lang: InvoiceLang; s
   );
 }
 
-/** Fix 58: New CW Bill To / Invoice Details height — 14 mm covers four lines; each extra line ≈ 5.1 mm. */
+/** Fix 58: Trade Bill To / Invoice Details height — 14 mm covers four lines; each extra line ≈ 5.1 mm. */
 function newCwMetaMm(kind: PrintKind, doc: PrintDoc, opts: ReturnType<typeof parsePrintOpts>, voucher: boolean, settings?: Setting) {
   if (kind === "credit-note") {
     const customerLines = 1 + (doc.customerAddress ? 1 : 0) + (doc.customerPhone ? 1 : 0) + (doc.customerTrn ? 1 : 0)
@@ -388,7 +388,7 @@ export function fittedColumns(kind: PrintKind, settings: Setting, doc: PrintDoc)
     if (!need[c]) continue;
     visible[c] = c === "extra" ? need[c] : need[c] * figScale;
   }
-  // Zoho's number cells have 2 mm padding (styles.css), the others the table's 5px.
+  // Corporate's number cells have 2 mm padding (styles.css), the others the table's 5px.
   const padMm = layout === "zoho" ? 2 : undefined;
   // Fix 313: each number column = its biggest figure + the space (it may shrink), never narrower than its heading line.
   const headEm: Record<string, number> = {};
@@ -438,7 +438,7 @@ export function printSheetCtx(kind: PrintKind, settings: Setting, doc: PrintDoc)
   hideMoney: boolean;
   voucher: boolean;
   halfPage: boolean;
-  /** Fix 58: New CW — index of the column where the totals block starts. */
+  /** Fix 58: Trade — index of the column where the totals block starts. */
   newcwFootStart?: number;
 } {
   printAmountCurrency = String(settings.currency || "");
@@ -452,7 +452,7 @@ export function printSheetCtx(kind: PrintKind, settings: Setting, doc: PrintDoc)
   const newcw = isNewCw(layout);
   const hideMoney = kind === "delivery-note";
   const voucher = kind === "receipt" || kind === "payment";
-  // Fix 116: a receipt / payment voucher has one money column, so it keeps the New CW foot whatever New CW layout is chosen
+  // Fix 116: a receipt / payment voucher has one money column, so it keeps the Trade foot whatever Trade layout is chosen
   const cwv = voucher ? 1 : newcwVariant(layout);
   const halfPage = kind === "receipt" || kind === "payment";
   const itemFontPt = opts.itemFontPt || sizeToItemPt(size);
@@ -467,7 +467,7 @@ export function printSheetCtx(kind: PrintKind, settings: Setting, doc: PrintDoc)
     ? (Math.abs(roundAmount) > 0.005 && roundPolicy.showBefore ? 2 : 1)
     : 0;
   const fitted = fittedColumns(kind, settings, doc);
-  // Fix 58: New CW totals start under NET, or further left when the labels / amounts need more room.
+  // Fix 58: Trade totals start under NET, or further left when the labels / amounts need more room.
   const cwFoot = newcw
     ? (() => {
         const cols = invoiceTableCols(layout, opts, { voucher, hideQty: halfPage, deliveryNote: kind === "delivery-note" });
@@ -554,7 +554,7 @@ export function printSheetCtx(kind: PrintKind, settings: Setting, doc: PrintDoc)
       : {}),
     ...(layout === "zoho" && !hideMoney && !voucher
       ? {
-          // Fix 104: Zoho's last page = totals band (the left column of words, terms and bank decides its height) + signatures + legal line, measured on the drawn sheet
+          // Fix 104: Corporate's last page = totals band (the left column of words, terms and bank decides its height) + signatures + legal line, measured on the drawn sheet
           footMm: (() => {
             const totalsRows = (fields.subtotal ? 1 : 0) + (settings.sales_discount_enable ? 1 : 0) + (fields.taxable ? 1 : 0) + (fields.vatTotal ? (doc.taxLines?.length || 1) : 0) + extraTotalsRows + 1;
             const left = (fields.words ? 14 : 0) + (opts.terms ? 8 : 0) + (opts.notes && bankCount ? 6.5 + bankCount * 3.9 : 0) + 4;
@@ -567,7 +567,7 @@ export function printSheetCtx(kind: PrintKind, settings: Setting, doc: PrintDoc)
     ...(newcw
       ? {
           inlineExtra: true,
-          // New CW fills the page down to the signature box unless "Expand item table" is switched off for this layout (Fix 90).
+          // Trade fills the page down to the signature box unless "Expand item table" is switched off for this layout (Fix 90).
           expandTable:
             Boolean(opts.expandTable) &&
             (kind === "invoice" ||
@@ -577,7 +577,7 @@ export function printSheetCtx(kind: PrintKind, settings: Setting, doc: PrintDoc)
               kind === "credit-note" ||
               kind === "delivery-note") &&
             !halfPage,
-          // New CW: words + payment terms sit beside the totals; bank has its own box (last page only).
+          // Trade: words + payment terms sit beside the totals; bank has its own box (last page only).
           showWords: false,
           showTerms: false,
           footMm: newCwFootMm({
@@ -786,7 +786,7 @@ function docNoLabel(kind: PrintKind): { en: string; ar: string } {
   return { en: "Invoice No.", ar: "رقم الفاتورة" };
 }
 
-/** New CW "Invoice Details" box. Uses only existing document fields; Time only when Show Time is on. */
+/** Trade "Invoice Details" box. Uses only existing document fields; Time only when Show Time is on. */
 function CreditNoteDetails({ lang, doc, time }: { lang: InvoiceLang; doc: PrintDoc; time: string }) {
   const original = Number(doc.invoiceSupplyValue ?? doc.invoiceTotal ?? 0);
   const difference = Number(doc.supplyDifference ?? doc.totalAmount ?? 0);
@@ -958,7 +958,7 @@ function ClassicPrintSheet({
   const fitGap = opts.fitNumbers !== false && opts.numberGapPt != null && kind !== "receipt" && kind !== "payment" && kind !== "delivery-note" ? (fittedAll ? fittedAll.gapPt : opts.numberGapPt) : null;
   const bankParsed = bankDetailLines(settings.bank_details);
   const showBank = ctx.showBank;
-  // New CW zeroes showTerms in the pagination ctx (terms live in its last-page box), so read the option here.
+  // Trade zeroes showTerms in the pagination ctx (terms live in its last-page box), so read the option here.
   const showTerms = kind !== "credit-note" && (newcw ? Boolean(opts.terms) && !hideMoney : ctx.showTerms);
   const showStamp = settings.show_stamp_on_pdf !== false && Boolean(settings.stamp_url);
   const stampPt = clampMarkPt(settings.stamp_size_pt, STAMP_DEFAULT_PT);
@@ -1000,7 +1000,7 @@ function ClassicPrintSheet({
   const doExpand = ctx.expandTable;
   const leadKeys: InvoiceTableCol[] = ["sn", "partNo", "desc", "extra"];
   const leadCols = hideQty ? 0 : colList.filter((c) => leadKeys.includes(c)).length;
-  // Fix 57: New CW totals start under NET (first money column); words + payment terms fill the columns before it.
+  // Fix 57: Trade totals start under NET (first money column); words + payment terms fill the columns before it.
   const cwMoneyAt = colList.findIndex((c) => c === "amount" || c === "vatPct" || c === "vat" || c === "totalAmount");
   const footLead = newcw && !hideMoney ? (ctx.newcwFootStart != null && ctx.newcwFootStart >= 1 ? ctx.newcwFootStart : cwMoneyAt >= 1 ? cwMoneyAt : leadCols) : leadCols;
   const footRight = Math.max(1, colCount - footLead);
@@ -1087,9 +1087,9 @@ function ClassicPrintSheet({
             footRows.push({ key: "total", labelEn: generalTotalLabel(settings), labelAr: "الإجمالي", amount: doc.totalAmount, grand: true });
           }
         }
-        // Fix 104: Zoho (UAE) last page: words, payment terms and bank details stand in one column beside the totals,
+        // Fix 104: Corporate (UAE) last page: words, payment terms and bank details stand in one column beside the totals,
         // with an independent compact totals stack so long bank details cannot stretch the totals rows.
-        // Fix 104: New CW and Zoho end a page before the last with a full-width bordered "Continued" row
+        // Fix 104: Trade and Corporate end a page before the last with a full-width bordered "Continued" row
         const boxedCont = newcw || layout === "zoho";
         const zohoBand = layout === "zoho" && isLast && !hideMoney && !voucher && footRows.length > 0 && footLead > 0;
         const headerOn = settings.invoice_header_override === true;
@@ -1098,7 +1098,7 @@ function ClassicPrintSheet({
         const headerBg = safeHex(settings.invoice_table_header_color, accent);
         const headerInk = safeHex(settings.invoice_table_header_text, headerOn ? "#000000" : "#f4fffe");
         const hasCustomWidths = Boolean(opts.headerWidths && Object.keys(opts.headerWidths).length);
-        // Fix 59b: New CW always uses explicit column widths, so the totals start is computed on the real columns.
+        // Fix 59b: Trade always uses explicit column widths, so the totals start is computed on the real columns.
         const widths = fitted ? fitted.widths : newcw || headerOn || hasCustomWidths || layout === "zoho" ? columnWidths(colList, layout === "zoho" ? { qty: 12, ...opts.headerWidths } : opts.headerWidths) : null;
         const embedBank = Boolean(isLast && showBank && !voucher && !hideMoney && leadCols > 0 && footRows.length && layout !== "zoho" && !newcw);
         const slotPt = (20 * 72) / 25.4;
@@ -1623,8 +1623,8 @@ function ClassicPrintSheet({
                             </>
                           ) : null;
                           if (cwv >= 2) {
-                            // Fix 116: New CW2 / 4 — the amount in words stands beside every totals row; terms and bank are drawn below the totals.
-                            // New CW3 — the words have their own full-width row above; the left column holds the terms and the bank details.
+                            // Fix 116: Trade Compact / Split — the amount in words stands beside every totals row; terms and bank are drawn below the totals.
+                            // Trade Detail — the words have their own full-width row above; the left column holds the terms and the bank details.
                             if (i !== 0) return null;
                             return (
                               <td rowSpan={n} colSpan={footLead} className={`foot-lead-cell newcw-foot-left${cwv === 3 ? " newcw-foot-stack" : " newcw-foot-words"}`}>
@@ -1825,8 +1825,8 @@ function ClassicPrintSheet({
               </section>
             ) : null}
             {newcw && isLast && !voucher && !hideMoney && (cwv === 2 || cwv === 4) ? (() => {
-              // Fix 116, below the totals. New CW2: the bank box (the payment terms take its place when the bank details are not ticked;
-              // with the bank details ticked the terms are one line under the totals). New CW4: payment terms and bank side by side in two
+              // Fix 116, below the totals. Trade Compact: the bank box (the payment terms take its place when the bank details are not ticked;
+              // with the bank details ticked the terms are one line under the totals). Trade Split: payment terms and bank side by side in two
               // equal boxes (one box over the full width when only one of them is ticked).
               const hasBank = showBank && bankParsed.length > 0;
               const bankInner = (

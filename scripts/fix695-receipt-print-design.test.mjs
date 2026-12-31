@@ -37,7 +37,7 @@ const { toSheet } = load('src/lib/print-doc.ts');
 const { VoucherPrintSheet } = load('src/components/voucher-print.tsx', common);
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 
-// the "New CW" receipt design from Invoice Design: template with the invoice and customer balance clauses, Arabic on, footer off
+// the "Trade" receipt design from Invoice Design: template with the invoice and customer balance clauses, Arabic on, footer off
 const design = {
   enabled: true, showFooter: false, useDefaultDescription: true,
   defaultDescription: 'Payment received{invoice_reference}.\n{invoice_balance_details}\n{customer_balance_details}',

@@ -1,5 +1,5 @@
 /**
- * Tally GST (layout gst-tally): the familiar Tally tax invoice. Seller and buyer on the left, invoice details on the
+ * Standard GST (layout gst-tally): the boxed tax invoice. Seller and buyer on the left, invoice details on the
  * right, item table with the tax rows under the items, amount in words, HSN / SAC tax summary, tax in words, bank
  * details, declaration and signature. Drawn only for India (GST) companies; own file.
  */
@@ -11,9 +11,9 @@ import { columnLines } from "@/lib/gst-fit";
 import { MarkAmount, QrSvg, TaxSummary, BroughtRow, ContBar, ContSigns, SignStrip, EInvoiceStrip } from "./gst-parts";
 
 /** Column widths in millimetres (188 in all). */
-export const TALLY_COLS = { sn: 11, name: 68, hsn: 22, qty: 22, rate: 22, per: 10, amount: 33 } as const;
+export const STANDARD_COLS = { sn: 11, name: 68, hsn: 22, qty: 22, rate: 22, per: 10, amount: 33 } as const;
 
-export function TallyPage({
+export function StandardGstPage({
   model,
   settings,
   doc,
@@ -38,7 +38,7 @@ export function TallyPage({
 }) {
   // Fix 311: widened figure columns when "Widen number columns to fit big amounts" is on
   // Fix 359: hidden columns are already taken out of the widths (their room goes to the description)
-  const cols = model.colsMm ?? Object.values(TALLY_COLS);
+  const cols = model.colsMm ?? Object.values(STANDARD_COLS);
   const v = model.v;
   const eInv = model.eInvoice;
   const blank = (n: number) => Array.from({ length: n }, (_, i) => <td key={i} />);

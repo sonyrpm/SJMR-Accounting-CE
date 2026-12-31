@@ -67,7 +67,7 @@ test("supplier price memory and both history lists skip 0.00 lines too", async (
   assert.equal((src.match(/coalesce\((?:ii|pi)\.unit_price, 0\) > 0/g) || []).length, 6);
 });
 
-test("Fix 59b: New CW totals always start under the first column after Description (Qty), whatever the widths", () => {
+test("Fix 59b: Trade totals always start under the first column after Description (Qty), whatever the widths", () => {
   const cols = ["sn", "desc", "qty", "unitPrice", "amount", "vat", "totalAmount"];
   const widths = { sn: 6, desc: 32, qty: 8, unitPrice: 12, amount: 12, vat: 10, totalAmount: 10 };
   const labels = ["Subtotal", "Taxable", "VAT 5%", "Total"];

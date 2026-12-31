@@ -135,7 +135,7 @@ function Page() {
   };
 
   const resetAll = () => {
-    void confirmChoice("Reset every shortcut for your login to the Tally-style defaults?", {
+    void confirmChoice("Reset every shortcut for your login to the standard defaults?", {
       title: "Reset shortcuts",
       confirmLabel: "Reset",
       cancelLabel: "Cancel",

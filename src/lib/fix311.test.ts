@@ -70,7 +70,7 @@ test("millimetre layouts follow the same rule; the column lines move with the co
 });
 
 test("GST layouts: base millimetres equal the layouts' own; small amounts shrink to the figure, big amounts widen", () => {
-  const files: Record<string, string> = { "gst-tally": "TALLY_COLS", "gst-sample1": "S1_COLS", "gst-zoho": "ZOHO_COLS", "gst-professional": "PRO_COLS" };
+  const files: Record<string, string> = { "gst-tally": "STANDARD_COLS", "gst-sample1": "S1_COLS", "gst-zoho": "CORPORATE_COLS", "gst-professional": "PRO_COLS" };
   for (const [layout, name] of Object.entries(files)) {
     const src = read(`../components/print/gst/${layout}.tsx`);
     const m = new RegExp(`export const ${name} = \\{([^}]*)\\}`).exec(src)!;

@@ -36,8 +36,8 @@ function docWith(item) {
 
 const SMALL = docWith({ quantity: 2, unitPrice: 300, amount: 600 });
 const BIG = docWith({ quantity: 1000, unitPrice: 99999, amount: 99999000 });
-// Zoho prints the currency mark in every figure column: 10 million a line.
-const ZOHO_BIG = docWith({ quantity: 1000, unitPrice: 9999, amount: 9999000 });
+// Corporate prints the currency mark in every figure column: 10 million a line.
+const CORPORATE_BIG = docWith({ quantity: 1000, unitPrice: 9999, amount: 9999000 });
 const UAE_HUGE = docWith({ quantity: 10000, unitPrice: 99999, amount: 999990000 });
 const HUGE = docWith({ quantity: 100000, unitPrice: 999999, amount: 99999900000 });
 // Professional has five figure columns; its Description cannot give up as much, so it is tested with 10 crore lines.
@@ -103,7 +103,7 @@ test("every layout: tick off or small amounts = byte-identical print; big amount
 
   const report = [];
   for (const layout of [...UAE, ...GST]) {
-    const doc = layout === "gst-professional" ? LARGE : layout === "zoho" ? ZOHO_BIG : layout.startsWith("gst-") ? HUGE : BIG;
+    const doc = layout === "gst-professional" ? LARGE : layout === "zoho" ? CORPORATE_BIG : layout.startsWith("gst-") ? HUGE : BIG;
     const before = await overflowing(render(layout, doc, false));
     const after = await overflowing(render(layout, doc, true));
     if (dump) {

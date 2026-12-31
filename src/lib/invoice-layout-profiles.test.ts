@@ -25,15 +25,15 @@ const cw = {
 };
 
 test("each layout keeps its own settings when switching back and forth", () => {
-  // first visit to New CW starts from the Tally values
+  // first visit to Trade starts from the Standard values
   let r = switchLayoutProfile({}, "tally", tally, "newcw");
   assert.equal(r.fresh, true);
   assert.deepEqual(r.load, tally);
-  // user changes New CW, then goes back to Tally: Tally's own values come back
+  // user changes Trade, then goes back to Standard: Standard's own values come back
   r = switchLayoutProfile(r.profiles, "newcw", cw, "tally");
   assert.equal(r.fresh, false);
   assert.deepEqual(r.load, tally);
-  // and New CW still has its own values
+  // and Trade still has its own values
   r = switchLayoutProfile(r.profiles, "tally", tally, "newcw");
   assert.deepEqual(r.load, cw);
   assert.deepEqual(r.profiles.tally, tally);
@@ -56,9 +56,9 @@ test("company data is never part of a layout profile", () => {
 });
 
 test("a layout file exports one layout and loads back; other files are refused", () => {
-  assert.equal(layoutFileName("newcw"), "New CW.json");
-  assert.equal(layoutFileName("tally"), "Tally VAT.json");
-  assert.equal(layoutFileName("zoho"), "ZOHO Theme.json");
+  assert.equal(layoutFileName("newcw"), "Trade.json");
+  assert.equal(layoutFileName("tally"), "Standard.json");
+  assert.equal(layoutFileName("zoho"), "Corporate.json");
   const text = layoutFileText("newcw", cw, "2026-10-10T00:00:00.000Z");
   assert.equal(JSON.parse(text).kind, LAYOUT_FILE_KIND);
   assert.deepEqual(readLayoutFile(text), { layout: "newcw", profile: cw });

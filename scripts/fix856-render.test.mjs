@@ -41,5 +41,5 @@ test("quotation tax headings follow the country on every layout", async (t) => {
     if (lang !== "ar") assert.match(h, /VAT/, `${kind} ${layout} ${lang}: ${h}`);
   }
   for (const l of INVOICE_LAYOUTS.filter((x) => x.general)) { const h = draw("quotation", l.id, "GEN", "en", "Sales tax").join(" | "); assert.match(h, /Sales tax/, h); assert.doesNotMatch(h, /GST/, h); }
-  for (const l of INVOICE_LAYOUTS.filter((x) => x.india && !x.hidden)) { const h = draw("quotation", l.id, "IN", "en", "CGST 2.5%").join(" | "); assert.doesNotMatch(h, /VAT/, h); if (l.id !== "gst-tally") assert.match(h, /GST/i, h); } // the Tally layout has no tax column
+  for (const l of INVOICE_LAYOUTS.filter((x) => x.india && !x.hidden)) { const h = draw("quotation", l.id, "IN", "en", "CGST 2.5%").join(" | "); assert.doesNotMatch(h, /VAT/, h); if (l.id !== "gst-tally") assert.match(h, /GST/i, h); } // the Standard layout has no tax column
 });

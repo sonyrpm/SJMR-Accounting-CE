@@ -1,4 +1,4 @@
-// Fix 357: the India GST Tally layout with ship-to, transport, e-way bill, IRN / Ack / signed QR, copy sets and the service
+// Fix 357: the India GST Standard layout with ship-to, transport, e-way bill, IRN / Ack / signed QR, copy sets and the service
 // (no quantity / rate) variant, printed in a real browser. Made-up names and numbers only.
 import assert from "node:assert/strict";
 import { BROWSER_SKIP } from "./browser-available.mjs";

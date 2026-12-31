@@ -63,7 +63,7 @@ export function generalPrintSettings<T extends Setting>(settings: T, doc?: { vat
     opts.pageExtras = { ...px, footer: true, footerText: joinFooter(px.footer ? px.footerText : "", extra), pageNo: px.footer ? px.pageNo : false };
     out.invoice_print_opts = JSON.stringify(opts);
   }
-  // Modern and Corporate are drawn by the ZOHO sheet, which shows a Part No. column by itself: a General company starts without it.
+  // Modern and Corporate are drawn by the Corporate sheet, which shows a Part No. column by itself: a General company starts without it.
   if (["gen-modern", "gen-corporate"].includes(String(settings.invoice_design || ""))) {
     const opts = readOpts(out.invoice_print_opts); // CE Fix 23: with the footer line set above
     if (typeof opts.colPartNo !== "boolean") {

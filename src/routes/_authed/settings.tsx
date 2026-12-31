@@ -570,7 +570,7 @@ function Page() {
                 <Card className="divide-y divide-border p-0">
                   {taxFeatures.partyState ? (
                     <SettingsSection title="India e-invoicing and e-way bills">
-                      <SettingRow title="Ship-to, transport, e-way bill and e-invoice fields" mark={mark("gst_doc_extras")} hint="Adds a GST details block to invoices: consignee (ship to), dispatch and vehicle details, e-way bill, and the IRN, Ack no. and signed QR from the portal. They print on the Tally GST layout.">
+                      <SettingRow title="Ship-to, transport, e-way bill and e-invoice fields" mark={mark("gst_doc_extras")} hint="Adds a GST details block to invoices: consignee (ship to), dispatch and vehicle details, e-way bill, and the IRN, Ack no. and signed QR from the portal. They print on the Standard GST layout.">
                         <SwitchControl on={form.gst_doc_extras !== false} label="Ship-to, transport, e-way bill and e-invoice fields" onChange={(on) => set("gst_doc_extras", on)} />
                       </SettingRow>
                       {moduleInLicence("einvoiceIN") ? <SettingRow title="Use e-invoicing (India)" mark={mark("gst_einvoice_applicable")} hint="Off by default. Turn on if your turnover is over the e-invoice limit: invoices warn when they are older than 30 days and have no IRN, and the portal connection below appears. With it off, nothing is sent and no document is locked.">

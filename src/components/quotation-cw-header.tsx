@@ -4,7 +4,7 @@ import { packMeta } from "@/lib/tax/meta";
 import { formatDate } from "@/lib/utils";
 import type { Setting } from "@/lib/types";
 
-/** Uses the same company-header classes, options and CSS rules as the invoice New CW layout. */
+/** Uses the same company-header classes, options and CSS rules as the invoice Trade layout. */
 export function QuotationCWHeader({settings,doc,page,pages,plan:input}:{settings:Setting;doc:PrintDoc;draft:boolean;page:number;pages:number;plan?:QuotationHeaderPlan}) {
   const plan = input || quotationHeaderPlan(settings,doc), opts = parsePrintOpts(settings.invoice_print_opts), lang = asLang(settings.invoice_lang);
   const label = (en:string,ar:string) => caption(lang,en,ar);

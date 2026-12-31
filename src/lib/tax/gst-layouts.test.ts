@@ -186,7 +186,7 @@ test("wiring: layouts are for India only; the UAE layouts and other documents ar
   assert.ok(page.includes("data-print-ready"));
 });
 
-test("Zoho GST: offered to India, own file, pages never exceed the budget, sample 2 stays hidden", () => {
+test("Corporate GST: offered to India, own file, pages never exceed the budget, sample 2 stays hidden", () => {
   const zoho = INVOICE_LAYOUTS.find((l) => l.id === "gst-zoho");
   const s2 = INVOICE_LAYOUTS.find((l) => l.id === "gst-sample2");
   assert.ok(zoho && zoho.india && !zoho.hidden);
@@ -197,7 +197,7 @@ test("Zoho GST: offered to India, own file, pages never exceed the budget, sampl
   assert.deepEqual(m.pages.flatMap((p) => p.items.map((it) => it.sn)), many.items.map((_, i) => i + 1));
   assert.equal(m.pages.filter((p) => p.isLast).length, 1);
   assert.ok(read("src/components/print/gst/gst-sheet.tsx").includes('layout === "gst-zoho"'));
-  assert.ok(read("src/components/print/gst/gst-zoho.tsx").includes("export function ZohoPage"));
+  assert.ok(read("src/components/print/gst/gst-zoho.tsx").includes("export function CorporateGstPage"));
 });
 
 test("Professional: listed for India, per-line taxable value and tax, reverse-charge line, mandatory fields always printed", async () => {

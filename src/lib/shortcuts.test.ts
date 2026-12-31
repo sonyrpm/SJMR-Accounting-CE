@@ -10,7 +10,7 @@ import {
   normalizeCombo,
 } from "./shortcuts.ts";
 
-test("sixteen shortcut actions with Tally-style defaults", () => {
+test("sixteen shortcut actions with standard defaults", () => {
   assert.equal(SHORTCUT_ACTIONS.length, 16);
   assert.equal(DEFAULT_SHORTCUTS.newInvoice, "f8");
   assert.equal(DEFAULT_SHORTCUTS.newPurchase, "f9");

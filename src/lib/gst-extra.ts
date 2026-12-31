@@ -62,7 +62,7 @@ export function daysOverdueForEInvoice(invoiceDate: string, today: string, limit
   return days > limit ? days : 0;
 }
 
-/** The copy labels of a printed set (Tally style). */
+/** The copy labels of a printed set (Standard style). */
 export const GST_COPY_SETS = {
   single: [],
   two: ["ORIGINAL FOR RECIPIENT", "DUPLICATE FOR TRANSPORTER"],
