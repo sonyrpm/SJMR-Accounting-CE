@@ -6,7 +6,7 @@
 <p>Open <b>Settings → PC &amp; backup → Backup</b> (you need the Backup right). Any SJMR copy can open a backup file, so keep the files where only you can reach them, or set your own <b>Backup password</b> on the same page. Older plain backups still restore.</p>
 <table class="f">
 <tr><th>Task</th><th>How</th></tr>
-<tr><td>Make a backup now</td><td>Press <b>Backup now</b> (needs the Backup add right). The file appears in <b>Available backups</b> (name, size, time) with a <b>Download</b> button. If you set a <b>Backup folder</b> on the same page, the copy is saved there.</td></tr>
+<tr><td>Make a backup now</td><td>Press <b>Backup now</b> (needs the Backup add right). The file appears in <b>Available backups</b> (name, size, time) with a <b>Download</b> button. If you set a <b>Backup folder</b> on the same page, the copy is saved there; the card shows when the last one arrived.</td></tr>
 <tr><td>Backup password <span class="opt">OPTIONAL</span></td><td>Off at the start. An administrator presses <b>Set a password</b>, types at least 10 characters twice and enters the Hi-Sec PIN. From then on every new backup of this company, also the automatic one, opens only with that password. Set it before you keep backups on a USB stick, in an e-mail or in a cloud folder. <b>Write the password down in a safe place: nobody can open a locked backup without it.</b> Backups made earlier keep the password they were made with. Safety copies stay on this PC and do not use it.</td></tr>
 <tr><td>Automatic backup <span class="opt">OPTIONAL</span></td><td>Tick <b>Enable auto-backup</b>, set <b>Every (hours)</b> (default 24) and press <b>Save schedule</b>. It runs only while the program is open, and the schedule is kept on this PC and window. A first-of-the-day backup is also made a couple of minutes after you sign in (skipped if one was already made today or the PC is busy).</td></tr>
 <tr><td>Restore a backup</td><td>Press <b>Restore from file</b> (needs the Backup edit right) and choose the <code>.sjmr.bak</code>, <code>.bak</code> or <code>.json</code> file. A locked backup asks for its backup password first. A box then says “Restoring the database replaces all current books. Enter the Hi-Sec PIN.” A safety copy of the current books is made first, then the books are replaced.</td></tr>
@@ -23,7 +23,7 @@
 </ol>
 <ul>
 <li>The first backup of the day and the automatic backup go to the same folder.</li>
-<li>The cloud program must be running. If the folder is not there, the backup stays only in <b>Available backups</b> on this PC. Look in the cloud folder now and then.</li>
+<li>The cloud program must be running. If the folder is not there, the backup stays only in <b>Available backups</b> on this PC, and the <b>Backup folder</b> card says so in red. SJMR cannot see whether the cloud program uploaded the file, so look on its website now and then.</li>
 <li>SJMR never deletes files in this folder. Delete old backups yourself when the space runs out.</li>
 <li><b>To restore, also on a new PC:</b> download the file from the website, then use <b>Restore from file</b>. You need the backup password.</li>
 </ul>

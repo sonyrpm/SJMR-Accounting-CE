@@ -64,12 +64,14 @@ createRoot(document.getElementById('app')).render(<QueryClientProvider client={n
     const code = (await bundle.generate({ format: 'iife' })).output[0].code;
     await bundle.close();
     browser = await chromium.launch({ headless: true });
+    let copyNote = null;
     const open = async (name, hash = '', { width = 1200, before = '' } = {}) => {
       const page = await browser.newPage({ viewport: { width, height: 1400 } });
       page.errors = [];
       page.on('pageerror', (e) => page.errors.push(e.message));
       await page.route('http://sjmr.test/**', async (r) => {
         const p = new URL(r.request().url()).pathname;
+        if (p === '/__desktop/backup-folder-copy' && copyNote) return r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, copy: copyNote }) });
         return r.fulfill(p === '/' ? { contentType: 'text/html', body: `<!doctype html><style>${CSS}</style><div id="app"></div>` } : p === '/sjmr-desktop.json' ? { contentType: 'application/json', body: '{"installed":true}' } : { status: 404, body: '{}' });
       });
       await page.goto('http://sjmr.test/');
@@ -386,6 +388,29 @@ createRoot(document.getElementById('app')).render(<QueryClientProvider client={n
         assert.equal((await page.calls()).length, 0);
         await page.close_();
       }
+    });
+
+    await t.test('CE Fix 9: the backup folder says how the last copy went, and reads it again after a backup', async () => {
+      copyNote = { at: '2026-12-31T05:12:00.000Z', ok: true, error: '', lastOkAt: '2026-12-31T05:12:00.000Z' };
+      for (const width of [1100, 390]) {
+        const page = await open('folder', '', { width });
+        const line = page.locator('[data-folder-copy]');
+        await line.getByText('Last backup saved in this folder: ').waitFor();
+        copyNote = { ...copyNote, at: '2026-12-31T09:30:00.000Z', ok: false, error: 'The backup folder cannot be reached.' };
+        await page.evaluate(() => window.dispatchEvent(new Event('sjmr-backup-copy')));
+        await page.locator('[data-folder-copy="failed"]').waitFor();
+        assert.match(await line.innerText(), /^The last backup \(.+\) was not saved in this folder\. The backup folder cannot be reached\. Last one in this folder: .+\.$/);
+        assert.match(await line.getAttribute('class'), /text-danger/);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
+        await shot(page, `folder-copy-${width}.png`);
+        copyNote = { ...copyNote, ok: true };
+        await page.close_();
+      }
+      copyNote = null;
+      const none = await open('folder');
+      await none.waitForTimeout(80);
+      assert.equal(await none.locator('[data-folder-copy]').count(), 0);
+      await none.close_();
     });
 
     await t.test('report design: a click at once, a text when left, standard design asks, Undo brings it back', async () => {

@@ -471,6 +471,19 @@ export function claimBackup(companyId?: string, windowMs = 90_000): boolean {
   }
 }
 
+/** The Backup screen reads the note of the main PC again after every backup of this window. */
+export const BACKUP_COPY_EVENT = "sjmr-backup-copy";
+
+export type BackupFolderCopy = { at: string; ok: boolean; error: string; lastOkAt: string };
+
+/** Fix 9: how the last copy into the backup folder went (null = none yet, another folder, or no main PC to ask). */
+export async function backupFolderCopy(): Promise<BackupFolderCopy | null> {
+  const answer = await fetch("/__desktop/backup-folder-copy", { headers: await desktopBackupHeaders() }).catch(() => null);
+  if (!answer?.ok) return null;
+  const body = (await answer.json().catch(() => null)) as { copy?: BackupFolderCopy | null } | null;
+  return body?.copy?.at ? body.copy : null;
+}
+
 export async function saveBackupToVault(label?: string, password?: string, backupFolder?: string, cloudForce = false): Promise<VaultBackup> {
   // Password arguments from older callers never control new backup encryption.
   const marks: [string, number][] = [];
@@ -517,12 +530,10 @@ export async function saveBackupToVault(label?: string, password?: string, backu
   let savedPath = "";
   try {
     const headers = await desktopBackupHeaders();
-    const dest = folder
-      ? folder
-      : await fetch("/__desktop/default-backup-folder", { headers })
-          .then((r) => (r.ok ? r.json() : null))
-          .then((j) => (j && j.path ? String(j.path) : ""))
-          .catch(() => "");
+    // Fix 9: a folder that cannot be reached is no longer passed over in silence. The main PC tries it and keeps the result for the Backup screen.
+    const place = folder ? null : await fetch("/__desktop/default-backup-folder", { headers }).catch(() => null);
+    const known = (await place?.json().catch(() => null)) as { path?: string; error?: string } | null;
+    const dest = folder || String(known?.path || "") || (place?.status === 500 && known?.error ? "main-pc" : "");
     if (dest) {
       const saved = await fetch("/__desktop/save-backup-file", {
         method: "POST",
@@ -546,6 +557,7 @@ export async function saveBackupToVault(label?: string, password?: string, backu
     folderError = folderError || (err instanceof Error ? err.message : "The backup folder could not be written.");
   }
   lap("folder");
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(BACKUP_COPY_EVENT));
   if (savedPath && (await cloudModuleOn())) {
     void cloudRequest({ action: "after-local", name: folderFileName(row.name), localId: row.id, path: savedPath, force: Boolean(cloudForce) }).catch(() => undefined);
   }

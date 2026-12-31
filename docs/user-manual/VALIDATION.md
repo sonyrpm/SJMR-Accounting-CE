@@ -1,6 +1,6 @@
 # Validation
 
-The Community Edition user manual (`SJMR-Accounting-User-Manual.pdf`) was rebuilt on 31 December 2026 with `build-manuals.mjs` from these HTML chapters, including sections 3.7 Your own tax and 14.4 Office LAN. It has 72 A4 pages and 155 bookmarks. The three demonstration pictures are not in this repository, so the build leaves them out.
+The Community Edition user manual (`SJMR-Accounting-User-Manual.pdf`) was rebuilt on 31 December 2026 with `build-manuals.mjs` from these HTML chapters, including sections 3.7 Your own tax and 14.4 Office LAN. It has 73 A4 pages and 155 bookmarks. The three demonstration pictures are not in this repository, so the build leaves them out.
 
 The VAT and GST guides were built on 30 December 2026; their text has not changed since.
 

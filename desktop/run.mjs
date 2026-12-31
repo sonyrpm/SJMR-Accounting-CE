@@ -1337,8 +1337,9 @@ function listen(port) {
           return;
         }
 
-        if (url.pathname === "/__desktop/default-backup-folder" || url.pathname === "/__desktop/save-backup-file") {
+        if (["/__desktop/default-backup-folder", "/__desktop/save-backup-file", "/__desktop/backup-folder-copy"].includes(url.pathname)) {
           await handleBackupRoute(req, res, {
+            companyId: currentBooksCompanyId,
             method,
             pathname: url.pathname,
             dataRoot,

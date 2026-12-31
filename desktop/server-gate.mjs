@@ -282,6 +282,53 @@ export function approvedBackupFolder(dataRoot, saved) {
 }
 
 /**
+ * Makes a missing folder one level at a time and not with { recursive: true }: that call of Node may never come back for a folder that cannot
+ * exist (a drive that is not there), and the main PC would hang. Throws when the drive is missing.
+ */
+export function makeFolder(dir) {
+  const missing = [];
+  for (let at = dir; !fs.existsSync(at); at = path.dirname(at)) {
+    if (path.dirname(at) === at) throw new Error("no such drive");
+    missing.push(at);
+  }
+  for (const one of missing.reverse()) fs.mkdirSync(one);
+}
+
+const FOLDER_AWAY = "The backup folder cannot be reached. Check that its drive is connected, or that the cloud program is running.";
+
+/**
+ * Fix 9: how the last copy into the backup folder went, per company, so an automatic backup that could not reach the folder does not stay unseen.
+ * Kept on the main PC in books/backup-folder-copies.json. A note about an older folder does not count for a new one.
+ */
+export function backupCopyNotes(dataRoot) {
+  const file = path.join(String(dataRoot || ""), "books", "backup-folder-copies.json");
+  const all = () => {
+    try { const v = JSON.parse(fs.readFileSync(file, "utf8")); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; }
+  };
+  const has = (rows, id) => Object.prototype.hasOwnProperty.call(rows, id);
+  return {
+    write(id, folder, error = "") {
+      if (!id) return;
+      try {
+        const rows = all(), at = new Date().toISOString(), old = has(rows, id) ? rows[id] : null;
+        const before = old && old.folder === folder ? String(old.lastOkAt || "") : "";
+        rows[id] = { at, ok: !error, folder, error, lastOkAt: error ? before : at };
+        const temp = `${file}.${process.pid}.part`;
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(temp, JSON.stringify(rows), { mode: 0o600 });
+        fs.renameSync(temp, file);
+      } catch { /* the backup itself counts, not this note */ }
+    },
+    /** Without the folder: the screen shows it already, and an answer needs no path of the PC. */
+    read(id, folder) {
+      const rows = all(), row = id && has(rows, id) ? rows[id] : null;
+      if (!row || row.folder !== folder || !row.at) return null;
+      return { at: String(row.at), ok: row.ok === true, error: String(row.error || ""), lastOkAt: String(row.lastOkAt || "") };
+    },
+  };
+}
+
+/**
  * Fix 926: can the main PC use this folder? Asked before Settings saves a backup or PDF folder, so a wrong one is not found out at the next
  * backup. The folder is made when it is missing, and one small test file is written and taken away again. Empty = the standard folder.
  */
@@ -300,13 +347,7 @@ export function checkSavingFolder(dataRoot, kind, folder) {
   }
   const probe = path.join(dir, `.sjmr-check-${crypto.randomUUID()}.tmp`);
   try {
-    // one by one and not { recursive: true }: that call of Node never comes back for a folder that cannot exist, and the main PC would hang
-    const missing = [];
-    for (let at = dir; !fs.existsSync(at); at = path.dirname(at)) {
-      if (path.dirname(at) === at) throw new Error("no such drive");
-      missing.push(at);
-    }
-    for (const one of missing.reverse()) fs.mkdirSync(one);
+    makeFolder(dir);
     fs.writeFileSync(probe, "", { flag: "wx" });
     fs.unlinkSync(probe);
     return { ok: true };
@@ -368,8 +409,8 @@ export function writeBackupFile(folder, name, json) {
   if (!safe) return { ok: false, status: 400, error: "That backup name is not allowed." };
   const shape = backupShape(json);
   if (!shape.ok) return shape;
-  fs.mkdirSync(folder, { recursive: true });
-  const realDir = fs.realpathSync(folder);
+  let realDir;
+  try { makeFolder(folder); realDir = fs.realpathSync(folder); } catch { return { ok: false, status: 500, error: FOLDER_AWAY }; }
   let destName = safe;
   for (let n = 2; n < 1000; n += 1) {
     const candidate = path.join(realDir, destName);
@@ -464,14 +505,21 @@ export function readRequestBuffer(req, max) {
   });
 }
 
-export async function handleBackupRoute(req, res, { method, pathname, dataRoot, savedFolder, authorize }) {
+export async function handleBackupRoute(req, res, { method, pathname, dataRoot, savedFolder, authorize, companyId = () => "", notes = backupCopyNotes(dataRoot) }) {
+  if (pathname === "/__desktop/backup-folder-copy" && method === "GET") {
+    const gate = await authorize(req, "backup.view");
+    if (!gate.ok) return sendJson(res, gate.status || 401, { ok: false, error: gate.error || "Sign in first." });
+    const picked = approvedBackupFolder(dataRoot, await savedFolder());
+    return sendJson(res, 200, { ok: true, copy: picked.ok ? notes.read(companyId(), picked.folder) : null });
+  }
   if (pathname === "/__desktop/default-backup-folder" && method === "GET") {
     const gate = await authorize(req, "backup.view");
     if (!gate.ok) return sendJson(res, gate.status || 401, { ok: false, error: gate.error || "Sign in first." });
     const picked = approvedBackupFolder(dataRoot, await savedFolder());
     if (!picked.ok) return sendJson(res, 400, { ok: false, error: picked.error });
-    fs.mkdirSync(picked.folder, { recursive: true });
-    return sendJson(res, 200, { ok: true, path: fs.realpathSync(picked.folder) });
+    try { makeFolder(picked.folder); return sendJson(res, 200, { ok: true, path: fs.realpathSync(picked.folder) }); } catch {
+      return sendJson(res, 500, { ok: false, error: FOLDER_AWAY });
+    }
   }
   if (pathname === "/__desktop/save-backup-file" && method === "POST") {
     const gate = await authorize(req, "backup.add");
@@ -490,7 +538,9 @@ export async function handleBackupRoute(req, res, { method, pathname, dataRoot, 
     if (typeof body.json !== "string") return sendJson(res, 400, { ok: false, error: "This is not a books backup file." });
     const picked = approvedBackupFolder(dataRoot, await savedFolder());
     if (!picked.ok) return sendJson(res, 400, { ok: false, error: picked.error });
+    const id = companyId();
     const saved = writeBackupFile(picked.folder, body.name, body.json);
+    if (saved.ok || saved.status === 500) notes.write(id, picked.folder, saved.ok ? "" : `${saved.error} The backup is only in the backup list of the PC that made it.`);
     if (!saved.ok) return sendJson(res, saved.status || 400, { ok: false, error: saved.error });
     return sendJson(res, 200, { ok: true, path: saved.path });
   }
