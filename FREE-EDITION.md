@@ -11,7 +11,7 @@ SJMR Accounting Community is the open source edition of SJMR Accounting for a sm
 - Customers and vendors from an Excel or CSV file, with a check before saving and an undo
 - Report exports to Excel
 - Users, roles, permissions and company security
-- Local backup and restore, with your own backup password if you want one. A backup of the Community edition can also be restored in the paid edition; a backup of the paid edition does not open here
+- Local backup and restore, with your own backup password if you want one. A backup of the Community edition can also be restored in the paid edition; a backup of the paid edition does not open here. You can choose a folder of your own cloud program (for example Google Drive for desktop) as the backup folder
 - No licence or activation needed
 - Office LAN: one main PC holds the books; up to 5 other office PCs or phones (browser, client PC, the SJMR Android app, or an iPhone / iPad through Safari) at the same time
 - Up to 5 companies on the main PC

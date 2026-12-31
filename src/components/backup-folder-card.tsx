@@ -50,6 +50,19 @@ export function BackupFolderCard() {
         </div>
       </Field>
       {err ? <p role="alert" className="text-sm text-danger">{err}</p> : null}
+      <details className="text-sm" data-cloud-folder-help>
+        <summary className="cursor-pointer font-medium">Keep the backups in Google Drive, OneDrive or Dropbox</summary>
+        <div className="mt-2 space-y-2 text-muted">
+          <ol className="list-decimal space-y-1 pl-5">
+            <li>Install the free PC program of your cloud service on the main PC (for Google: Google Drive for desktop) and sign in there with your own account.</li>
+            <li>{settings?.backup_password_on ? "Your backup password is on. Good: new backups open only with it." : <><b>Set a backup password first</b> (the card above). Without it, anyone who gets a backup file can open it.</>}</li>
+            <li>Choose a folder inside your cloud folder here, for example G:\My Drive\SJMR Backups.</li>
+            <li>Press Backup now, then look for the file on the website of your cloud service.</li>
+          </ol>
+          <p>SJMR only saves the file in that folder. The cloud program uploads it, so it must be running. Old files stay there until you delete them.</p>
+          <p><b>Never put the program, the live books or the safety copies in a cloud folder.</b> Syncing open books can damage them, and safety copies have no password.</p>
+        </div>
+      </details>
       {canEdit ? null : <p className="text-xs text-muted">Only a user who may edit Settings can change the folder.</p>}
     </Card>
   );

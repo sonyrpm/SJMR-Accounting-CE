@@ -373,6 +373,21 @@ createRoot(document.getElementById('app')).render(<QueryClientProvider client={n
       await page.close_();
     });
 
+    await t.test('CE Fix 8: the help for a cloud folder names the backup password and warns about the live books', async () => {
+      for (const width of [1100, 390]) {
+        const page = await open('folder', '', { width });
+        const help = page.locator('[data-cloud-folder-help]');
+        assert.equal(await help.getByText('Set a backup password first').isVisible(), false);
+        await help.getByText('Keep the backups in Google Drive, OneDrive or Dropbox').click();
+        await help.getByText('Set a backup password first').waitFor();
+        await help.getByText('Never put the program, the live books or the safety copies in a cloud folder.').waitFor();
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
+        await shot(page, `ce8-folder-${width}.png`);
+        assert.equal((await page.calls()).length, 0);
+        await page.close_();
+      }
+    });
+
     await t.test('report design: a click at once, a text when left, standard design asks, Undo brings it back', async () => {
       const page = await open('settings', 'report-design');
       await page.getByRole('button', { name: 'Accent #1f4e8c' }).click();
