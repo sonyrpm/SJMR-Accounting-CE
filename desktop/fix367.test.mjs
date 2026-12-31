@@ -109,7 +109,7 @@ function installFake(mode = "ok") {
   };
 }
 const SECRETS = ["cid-secret-id-1234", "csecret-value-5678", "Pw-secret-9"];
-const config = { environment: "SANDBOX", email: "me@example.com", username: "BVMGSP", ipAddress: "203.0.113.10", sandboxGstin: "29AAGCB1286Q000", clientId: SECRETS[0], clientSecret: SECRETS[1], password: SECRETS[2] };
+const config = { environment: "SANDBOX", email: "me@example.com", username: "USER1", ipAddress: "203.0.113.10", sandboxGstin: "29AAGCB1286Q000", clientId: SECRETS[0], clientSecret: SECRETS[1], password: SECRETS[2] };
 
 test("Fix 367: Verify GSTIN asks the portal, shows the record and refuses an invalid or unknown GSTIN in plain words", async () => {
   await withBooks(async () => {

@@ -131,7 +131,7 @@ test("a pending AZDAN submission locks edit/delete only while e-invoicing is on 
 
 // ---------------------------------------------------------------- the main PC's AZDAN connector (fake network)
 
-const XML = `<?xml version="1.0"?><Invoice xmlns:cac="a" xmlns:cbc="b"><cbc:ID>FZ-INV/2026/0050</cbc:ID><cbc:UUID>u-486</cbc:UUID><cac:AccountingSupplierParty><cac:Party><cbc:EndpointID schemeID="0235">1000000000</cbc:EndpointID></cac:Party></cac:AccountingSupplierParty><cac:AccountingCustomerParty><cac:Party><cbc:EndpointID schemeID="0235">1041968874</cbc:EndpointID></cac:Party></cac:AccountingCustomerParty></Invoice>`;
+const XML = `<?xml version="1.0"?><Invoice xmlns:cac="a" xmlns:cbc="b"><cbc:ID>FZ-INV/2026/0050</cbc:ID><cbc:UUID>u-486</cbc:UUID><cac:AccountingSupplierParty><cac:Party><cbc:EndpointID schemeID="0235">1000000000</cbc:EndpointID></cac:Party></cac:AccountingSupplierParty><cac:AccountingCustomerParty><cac:Party><cbc:EndpointID schemeID="0235">1098765432</cbc:EndpointID></cac:Party></cac:AccountingCustomerParty></Invoice>`;
 function box() {
   const root = mkdtempSync(path.join(tmpdir(), "sjmr-486-"));
   const calls: Array<{ url: string; init: { method?: string; headers?: Record<string, string> } }> = [];

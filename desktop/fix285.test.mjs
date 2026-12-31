@@ -7,7 +7,7 @@ import test from "node:test";
 import { azdanFailure, createEInvoiceProvider, isAzdan, PROVIDERS } from "./einvoice-provider.mjs";
 
 const KEY = "azd_live_DevServerKey0123456789abcdefghijklmnop";
-const XML = `<Invoice xmlns:cac="x" xmlns:cbc="y"><cbc:UUID>u-1</cbc:UUID><cac:AccountingSupplierParty><cac:Party><cbc:EndpointID schemeID="0235">1000000000</cbc:EndpointID></cac:Party></cac:AccountingSupplierParty><cac:AccountingCustomerParty><cac:Party><cbc:EndpointID schemeID="0235">1041968874</cbc:EndpointID></cac:Party></cac:AccountingCustomerParty></Invoice>`;
+const XML = `<Invoice xmlns:cac="x" xmlns:cbc="y"><cbc:UUID>u-1</cbc:UUID><cac:AccountingSupplierParty><cac:Party><cbc:EndpointID schemeID="0235">1000000000</cbc:EndpointID></cac:Party></cac:AccountingSupplierParty><cac:AccountingCustomerParty><cac:Party><cbc:EndpointID schemeID="0235">1098765432</cbc:EndpointID></cac:Party></cac:AccountingCustomerParty></Invoice>`;
 const main = { mainWindow: true };
 
 function box() {

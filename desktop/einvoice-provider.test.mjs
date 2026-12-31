@@ -5,7 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { createEInvoiceProvider, forgetProviderKey, keyProblem, providerHttpError, refusalReasons } from "./einvoice-provider.mjs";
+import { createEInvoiceProvider, forgetProviderKey, keyProblem, PROVIDERS, providerHttpError, refusalReasons } from "./einvoice-provider.mjs";
 
 const KEY = "ak_3466secretkeyvalue9f27e";
 
@@ -218,14 +218,14 @@ test("deleting a company removes its saved provider key, and only that company's
 test("Fix 272: a number the provider already holds is reported as such, with its status (the real answer of 2026-11-10)", async () => {
   const b = box();
   try {
-    b.api.configure({ apiKey: KEY, providerCompanyId: "1374" }, main);
-    b.setAnswer(() => ({ status: 200, body: { createdAt: "2026-11-10T16:32:21.4572923712Z", documentId: "SBX-INV-0001", invoiceTypeCode: "380", sbdhGenerated: false, overwrite: false, existingEntryStatus: "ACKNOWLEDGED", parseSuccess: false, parseError: "Entry already exists with status ACKNOWLEDGED. Submission blocked - only DRAFT, VALIDATION_FAILED, REJECTED, or TRANSMISSION_FAILED entries may be overwritten.", duplicateDocumentId: true, valid: false, saved: false, summary: "Validation failed - document 'SBX-INV-0001' already exists with status ACKNOWLEDGED", submitRequested: true, submitTriggered: false, userId: 1247, companyId: 1374, organisationId: 1171 } }));
+    b.api.configure({ apiKey: KEY, providerCompanyId: "4321" }, main);
+    b.setAnswer(() => ({ status: 200, body: { createdAt: "2026-01-01T00:00:00.0000000000Z", documentId: "SBX-INV-0001", invoiceTypeCode: "380", sbdhGenerated: false, overwrite: false, existingEntryStatus: "ACKNOWLEDGED", parseSuccess: false, parseError: "Entry already exists with status ACKNOWLEDGED. Submission blocked - only DRAFT, VALIDATION_FAILED, REJECTED, or TRANSMISSION_FAILED entries may be overwritten.", duplicateDocumentId: true, valid: false, saved: false, summary: "Validation failed - document 'SBX-INV-0001' already exists with status ACKNOWLEDGED", submitRequested: true, submitTriggered: false, userId: 1247, companyId: 1374, organisationId: 1171 } }));
     const r = await b.api.submitXml("<Invoice/>", { submit: true });
     assert.equal(r.ok, false);
     assert.equal(r.duplicate, true);
     assert.equal(r.existingStatus, "ACKNOWLEDGED");
     assert.match(r.error, /already has a document with this number \(status ACKNOWLEDGED\). It was not sent again/);
-    assert.equal(new URL(b.calls[0].url).searchParams.get("companyId"), "1374");
+    assert.equal(new URL(b.calls[0].url).searchParams.get("companyId"), "4321");
   } finally { b.cleanup(); }
 });
 
@@ -246,7 +246,7 @@ test("Fix 272: when a file is refused and no rule is named, the provider's own w
 test("Fix 272: an entry is found by its document number with the documented list call", async () => {
   const b = box();
   try {
-    b.api.configure({ apiKey: KEY, providerCompanyId: "1374" }, main);
+    b.api.configure({ apiKey: KEY, providerCompanyId: "4321" }, main);
     b.setAnswer(() => ({ status: 200, body: { content: [{ id: 67001, documentId: "SBX-INV-0010", status: "DELIVERED" }, { id: 67300, documentId: "SBX-INV-0001", status: "ACKNOWLEDGED", taxStatus: "NOT_INITIATED" }], totalElements: 2 } }));
     const f = await b.api.findEntry("SBX-INV-0001", { from: "2026-11-01", to: "2026-11-11" });
     assert.deepEqual(f, { ok: true, entryId: "67300", status: "ACKNOWLEDGED", taxStatus: "NOT_INITIATED" });
@@ -257,7 +257,7 @@ test("Fix 272: an entry is found by its document number with the documented list
     assert.equal(u.searchParams.get("searchString"), "SBX-INV-0001");
     assert.equal(u.searchParams.get("startDate"), "2026-11-01");
     assert.equal(u.searchParams.get("endDate"), "2026-11-11");
-    assert.equal(u.searchParams.get("companyId"), "1374");
+    assert.equal(u.searchParams.get("companyId"), "4321");
     assert.equal(u.searchParams.get("type"), "OUTBOUND");
     assert.equal(c.init.headers["X-API-KEY"], KEY);
     // a different number in the list is never taken
@@ -331,4 +331,17 @@ test("AZDAN: retry key is the same on a repeated send and idempotent answer iden
     await assert.rejects(() => b.api.submitXml(`${xml} `, { submit: true, key }), /retry key does not match/);
     assert.equal(b.calls.length, 1, "mismatched XML is refused locally");
   } finally { b.cleanup(); }
+});
+
+test("the privacy page names every provider the program can connect to, with its address", () => {
+  const read = (file) => fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
+  const page = read("PRIVACY.md").split("## E-invoicing connections")[1].split("\n## ")[0];
+  for (const { label, base } of Object.values(PROVIDERS)) {
+    assert.ok(page.includes(label), label);
+    assert.ok(page.includes(`\`${new URL(base).host}\``), base);
+  }
+  const portal = [...read("desktop/gst-einvoice.mjs").matchAll(/https:\/\/([a-z.]+)/g)].map((m) => m[1]);
+  assert.ok(portal.length >= 2);
+  for (const host of portal) assert.ok(page.includes(`\`${host}\``), host);
+  assert.match(read("FREE-EDITION.md"), /PRIVACY\.md#e-invoicing-connections/);
 });

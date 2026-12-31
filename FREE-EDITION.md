@@ -23,7 +23,7 @@ SJMR Accounting Community is the open source edition of SJMR Accounting for a sm
 - Built-in VPN (Tailscale integration with invite codes), Windows shared folders and remote printing
 - COH Excel
 - WhatsApp, e-mail sending, bill scanning, cloud backup and feedback sending (payment reminders are included: you copy the message and send it yourself)
-- The PINT AE e-invoice check on this PC (it needs saxon-js, which is not open source). Making and sending e-invoices is included.
+- The PINT AE e-invoice check on this PC (it needs saxon-js, which is not open source). Making and sending e-invoices is included: you use your own account at a provider, see [PRIVACY.md](PRIVACY.md#e-invoicing-connections).
 - Data migration from other accounting programs, database tools, licence activation and developer access
 - Automatic program updates
 

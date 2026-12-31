@@ -14,7 +14,7 @@ const XML = `<?xml version="1.0" encoding="UTF-8"?>
   <cbc:ID>FZ-INV/2026/0013</cbc:ID>
   <cbc:UUID>d39c27fe-8cc5-54ca-b69b-776769de29a7</cbc:UUID>
   <cac:AccountingSupplierParty><cac:Party><cbc:EndpointID schemeID="0235">1000000000</cbc:EndpointID></cac:Party></cac:AccountingSupplierParty>
-  <cac:AccountingCustomerParty><cac:Party><cbc:EndpointID schemeID="0235">1041968874</cbc:EndpointID></cac:Party></cac:AccountingCustomerParty>
+  <cac:AccountingCustomerParty><cac:Party><cbc:EndpointID schemeID="0235">1098765432</cbc:EndpointID></cac:Party></cac:AccountingCustomerParty>
 </Invoice>`;
 
 function box() {
@@ -34,7 +34,7 @@ const main = { mainWindow: true };
 
 test("the envelope is read from the e-invoice file itself", () => {
   const e = azdanEnvelopeFrom(XML);
-  assert.deepEqual(e, { documentType: "invoice", senderPeppolId: "0235:1000000000", receiverPeppolId: "0235:1041968874", uuid: "d39c27fe-8cc5-54ca-b69b-776769de29a7" });
+  assert.deepEqual(e, { documentType: "invoice", senderPeppolId: "0235:1000000000", receiverPeppolId: "0235:1098765432", uuid: "d39c27fe-8cc5-54ca-b69b-776769de29a7" });
   assert.equal(azdanEnvelopeFrom(XML.replace(/Invoice/g, "CreditNote")).documentType, "creditNote");
   assert.equal(azdanEnvelopeFrom("<x/>").documentType, "");
 });
@@ -84,7 +84,7 @@ test("check = POST /validate with a bearer key and the XML envelope; nothing is 
     assert.equal(sent.environment, "test");
     assert.equal(sent.documentType, "invoice");
     assert.equal(sent.senderPeppolId, "0235:1000000000");
-    assert.equal(sent.receiverPeppolId, "0235:1041968874");
+    assert.equal(sent.receiverPeppolId, "0235:1098765432");
     assert.equal(sent.xml, XML);
   } finally { b.cleanup(); }
 });

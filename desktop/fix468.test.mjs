@@ -9,7 +9,7 @@ import { azdanFailure, azdanStatus, createEInvoiceProvider } from "./einvoice-pr
 
 const KEY = "azd_test_AbCdEfSecretValue0123456789abcdefghij";
 const main = { mainWindow: true };
-const XML = `<?xml version="1.0"?><Invoice xmlns:cac="a" xmlns:cbc="b"><cbc:ID>FZ-1</cbc:ID><cbc:UUID>u-468</cbc:UUID><cac:AccountingSupplierParty><cac:Party><cbc:EndpointID schemeID="0235">1000000000</cbc:EndpointID></cac:Party></cac:AccountingSupplierParty><cac:AccountingCustomerParty><cac:Party><cbc:EndpointID schemeID="0235">1041968874</cbc:EndpointID></cac:Party></cac:AccountingCustomerParty></Invoice>`;
+const XML = `<?xml version="1.0"?><Invoice xmlns:cac="a" xmlns:cbc="b"><cbc:ID>FZ-1</cbc:ID><cbc:UUID>u-468</cbc:UUID><cac:AccountingSupplierParty><cac:Party><cbc:EndpointID schemeID="0235">1000000000</cbc:EndpointID></cac:Party></cac:AccountingSupplierParty><cac:AccountingCustomerParty><cac:Party><cbc:EndpointID schemeID="0235">1098765432</cbc:EndpointID></cac:Party></cac:AccountingCustomerParty></Invoice>`;
 
 function box() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "sjmr-468-"));

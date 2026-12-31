@@ -134,7 +134,7 @@ async function india(run) {
   return sale.json.value.id;
 }
 const SECRETS = ["cid-secret-id-1234", "csecret-value-5678", "Pw-secret-9"];
-const config = { environment: "SANDBOX", email: "me@example.com", username: "BVMGSP", ipAddress: "203.0.113.10", sandboxGstin: "29AAGCB1286Q000", clientId: SECRETS[0], clientSecret: SECRETS[1], password: SECRETS[2] };
+const config = { environment: "SANDBOX", email: "me@example.com", username: "USER1", ipAddress: "203.0.113.10", sandboxGstin: "29AAGCB1286Q000", clientId: SECRETS[0], clientSecret: SECRETS[1], password: SECRETS[2] };
 
 test("Fix 362: send an India invoice to the portal: IRN saved, document locked, secrets never in the books", async () => {
   await withBooks(async () => {
