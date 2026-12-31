@@ -21,7 +21,7 @@ export function einvoiceAppliesTo(trn: unknown, buyerType?: unknown): boolean {
 export function b2cNotice(customerName: string, kind: "invoice" | "credit-note", buyerType?: unknown): string {
   const who = String(customerName || "").trim() || "This customer";
   const doc = kind === "invoice" ? "invoice" : "credit note";
-  const plain = kind === "invoice" ? "tax invoice" : "credit note";
+  const plain = kind === "invoice" ? "invoice" : "credit note";
   if (String(buyerType ?? "").trim().toLowerCase() === "consumer") {
     return `Not e-invoiced: ${who} is marked as a consumer (a person not in business, B2C). E-invoicing does not apply to B2C, so this ${doc} stays an ordinary ${plain} and nothing is sent.`;
   }

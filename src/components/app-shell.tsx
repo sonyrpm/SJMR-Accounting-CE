@@ -127,7 +127,7 @@ const groups: ShellGroup[] = [
       { name: "Quotations", href: "/quotations", module: "quotations" },
       { name: "Proformas", href: "/proformas", module: "proformas" },
       { name: "Delivery Notes", href: "/delivery-notes", module: "deliveryNotes" },
-      { name: "Tax Invoices", href: "/invoices", module: "invoices" },
+      { name: "Invoices", href: "/invoices", module: "invoices" },
       { name: "Repeating Invoices", href: "/repeat-invoices", module: "invoices" },
       { name: "Credit Notes", href: "/credit-notes", module: "creditNotes" },
       { name: "Receipts", href: "/receipts", module: "receipts" },

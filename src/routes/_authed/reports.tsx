@@ -1000,7 +1000,7 @@ function VatView({ data }: { data: NonNullable<Awaited<ReturnType<typeof vatRepo
         </div>
       </Card>
       <Card className="overflow-x-auto">
-        <h3 className="mb-2 font-semibold">Output VAT — tax invoices</h3>
+        <h3 className="mb-2 font-semibold">Output VAT — invoices</h3>
         <VatTable rows={data.sales} />
       </Card>
       <Card className="overflow-x-auto">
@@ -1586,7 +1586,7 @@ function buildPack(
       total: money(list.reduce((n, r) => n + r.total, 0)),
     });
     const groups: Array<{ title: string; party: string; list: typeof v.sales }> = [
-      { title: "Output VAT — tax invoices", party: "Customer", list: v.sales },
+      { title: "Output VAT — invoices", party: "Customer", list: v.sales },
       { title: "Credit notes", party: "Customer", list: v.creditNotes },
       { title: "Input VAT — purchase invoices", party: "Supplier", list: v.purchases },
       ...((v.debitNotes || []).length ? [{ title: "Debit notes", party: "Supplier", list: v.debitNotes || [] }] : []),

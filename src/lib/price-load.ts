@@ -9,7 +9,7 @@ export function historyButtonLabel(kind: HistoryDest): string {
 }
 
 export function historyLoadLabel(kind: HistoryDest): string {
-  if (kind === "invoice") return "Load to Tax Invoice";
+  if (kind === "invoice") return "Load to Invoice";
   if (kind === "quotation") return "Load to Quotation";
   if (kind === "proforma") return "Load to Proforma";
   if (kind === "order") return "Load to Purchase Order";

@@ -149,7 +149,7 @@ window.__mount=()=>createRoot(document.getElementById('app')).render(<QueryClien
       await page.dlg.getByRole('checkbox', { name: /With VAT/ }).check();
       await page.getByPlaceholder('Search the name').fill('nat');
       await page.pick(/National Bank/);
-      await page.getByLabel('Tax invoice number').fill('NB-1122');
+      await page.getByLabel('Invoice number').fill('NB-1122');
       assert.equal(await save.isDisabled(), true);
       await page.getByLabel('Service item').selectOption('sv1');
       await page.shot('935-add-tax.png');

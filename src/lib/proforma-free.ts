@@ -22,7 +22,7 @@ export async function freeStuckProformas(sql: Sql): Promise<string[]> {
     for (const p of freed) {
       await writeAudit(sql, null, {
         action: "PROFORMA_FREED", entityType: "Proforma", entityId: asStr(p.id), entityNo: asStr(p.proforma_no),
-        notes: "The tax invoice made from this proforma was deleted earlier; the proforma can be used again.", oldData: { converted_to_invoice_id: asStr(p.gone) },
+        notes: "The invoice made from this proforma was deleted earlier; the proforma can be used again.", oldData: { converted_to_invoice_id: asStr(p.gone) },
       });
     }
     return freed.map((p) => asStr(p.proforma_no)).sort();

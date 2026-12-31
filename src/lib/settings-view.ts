@@ -111,7 +111,7 @@ export function taxCalcSummary(s: { vat_line_rounding?: boolean | null; incl_vat
     {
       title: "Incl. VAT rate rounded to 2 decimals",
       value: inclOn ? "On" : "Off",
-      hint: "Used where a price includes VAT on purchase orders. Tax invoices, proformas and quotations in VAT countries use the per-rate rule.",
+      hint: "Used where a price includes VAT on purchase orders. Invoices, proformas and quotations in VAT countries use the per-rate rule.",
     },
   ];
 }
@@ -171,7 +171,7 @@ export const SECTION_HELP: Record<string, SectionHelp> = {
     summary: "Who your company is on every document: name, address, tax number, logo, stamp and signature.",
     scope: "Applies to this company, on all PCs.",
     keys: [
-      { name: "Tax number", text: "Printed on tax invoices and checked against your country's format. Change it only if it was entered wrongly." },
+      { name: "Tax number", text: "Printed on invoices and checked against your country's format. Change it only if it was entered wrongly." },
       { name: "Logo, stamp, signature", text: "Used on printed documents. A chosen file is used at once." },
     ],
   },
@@ -242,7 +242,7 @@ export const SECTION_HELP: Record<string, SectionHelp> = {
     summary: "Document titles and bank details printed on invoices. The layout itself is in Invoice design.",
     scope: "Applies to this company, on all PCs.",
     keys: [
-      { name: "Invoice title", text: "The heading printed on tax invoices, in English and in Arabic." },
+      { name: "Invoice title", text: "The heading printed on invoices, in English and in Arabic." },
       { name: "Bank details", text: "Printed on invoices. Check them carefully; customers pay to these details." },
     ],
   },

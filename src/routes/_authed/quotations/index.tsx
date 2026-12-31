@@ -107,7 +107,7 @@ function Page() {
                 ) : null}
                 {p.convertedToInvoiceId ? (
                   <div className="text-[11px] text-muted">
-                    <a href={`/invoices/${p.convertedToInvoiceId}`} className="text-primary">Tax invoice</a>
+                    <a href={`/invoices/${p.convertedToInvoiceId}`} className="text-primary">Invoice</a>
                   </div>
                 ) : null}
               </>
@@ -159,10 +159,10 @@ function Page() {
                   p.status !== "CONVERTED" && p.status !== "CANCELLED" && can("invoices", "add")
                     ? {
                         key: "convert-invoice",
-                        label: "Convert to tax invoice",
+                        label: "Convert to invoice",
                         onSelect: () => {
                           setOpenMsg("");
-                          void openAppPath(`/invoices/new?fromQuotation=${encodeURIComponent(p.id)}`, `sjmr_invoice_from_${p.id}`, "New tax invoice").then((message) => {
+                          void openAppPath(`/invoices/new?fromQuotation=${encodeURIComponent(p.id)}`, `sjmr_invoice_from_${p.id}`, "New invoice").then((message) => {
                             if (message) setOpenMsg(message);
                           });
                         },

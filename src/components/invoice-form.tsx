@@ -1681,8 +1681,8 @@ export function InvoiceForm({
   const title =
     kind === "invoice"
       ? currentId
-        ? "Edit Tax Invoice"
-        : "New Tax Invoice"
+        ? "Edit Invoice"
+        : "New Invoice"
       : kind === "quotation"
         ? currentId
           ? "Edit Quotation"
@@ -1811,7 +1811,7 @@ export function InvoiceForm({
         setPickingCustomer(!d.customerId);
         setShowRef(true);
         if (Number(d.discount) !== 0) setShowDiscount(true);
-        setSourceHint(`From quotation ${d.quotationNo}. Nothing is saved until you press Save. Saving creates the ${kind === "invoice" ? "tax invoice" : "proforma"} and marks the quotation converted.`);
+        setSourceHint(`From quotation ${d.quotationNo}. Nothing is saved until you press Save. Saving creates the ${kind === "invoice" ? "invoice" : "proforma"} and marks the quotation converted.`);
         setForm((p) => ({
           ...p,
           quotationId: id,
@@ -1860,7 +1860,7 @@ export function InvoiceForm({
         setPickingCustomer(!d.customerId);
         setShowRef(true);
         if (Number(d.discount) !== 0) setShowDiscount(true);
-        setSourceHint(`From proforma ${d.proformaNo}. Nothing is saved until you press Save. Saving creates the tax invoice and marks the proforma converted.`);
+        setSourceHint(`From proforma ${d.proformaNo}. Nothing is saved until you press Save. Saving creates the invoice and marks the proforma converted.`);
         setForm((p) => ({
           ...p,
           proformaId: id,
@@ -2426,7 +2426,7 @@ export function InvoiceForm({
                     E-invoice JSON
                   </button>
                 ) : null}
-                {currentId && kind === "quotation" ? ([["proformas", "Convert to proforma"], ["invoices", "Convert to tax invoice"]] as const).filter(([to]) => can(to, "add")).map(([to, label]) => (
+                {currentId && kind === "quotation" ? ([["proformas", "Convert to proforma"], ["invoices", "Convert to invoice"]] as const).filter(([to]) => can(to, "add")).map(([to, label]) => (
                   <button
                     key={to}
                     type="button"

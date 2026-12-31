@@ -1045,7 +1045,7 @@ function Page() {
       });
       await qc.invalidateQueries({ queryKey: ["print"] });
       await refresh();
-      setOk("Invoice design saved for this layout. Tax invoices and proformas both use this look when you print.");
+      setOk("Invoice design saved for this layout. Invoices and proformas both use this look when you print.");
     } catch (e) {
       if (lastDesignWrite.current === designSettings) lastDesignWrite.current = previous;
       setErr(e instanceof Error ? e.message : "Could not save");
@@ -1497,7 +1497,7 @@ function Page() {
                     ))}
                   </Select>
                 </Field>
-                <Field label="Tax invoice heading size">
+                <Field label="Invoice heading size">
                   <Select value={titleSize} onChange={(e) => setTitleSize(asTextSize(e.target.value))}>
                     {INVOICE_SIZES.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -1568,7 +1568,7 @@ function Page() {
                   <p><b>Widen number columns:</b> a number column grows only when its figure does not fit, and Description gives up exactly that space (never below {DESC_MIN_PCT}% of the table). While ticked, the Width % boxes below are locked; untick it to set widths by hand.</p>
                   <p><b>Space:</b> empty = the layout's own spacing. A number sets the space left and right of the data in every column (0 = touching the lines, 6 = wide); each figure column is then only as wide as its figure plus this space, never narrower than its heading.</p>
                   <p><b>Rows:</b> leave "Most rows" empty and every page is filled to the bottom. The last page keeps at least the set number of rows beside the totals. Carried forward adds "Carried forward" at the foot of each page and "Brought forward" at the top of the next.</p>
-                  <p><b>Expand</b> applies to Tax Invoices, Proformas, Quotations, Credit Notes, and Delivery Notes, on every layout; receipts and other vouchers stay compact. Everything here is saved for this layout only.</p>
+                  <p><b>Expand</b> applies to Invoices, Proformas, Quotations, Credit Notes, and Delivery Notes, on every layout; receipts and other vouchers stay compact. Everything here is saved for this layout only.</p>
                 </div>
               </details>
               {isGstLayout(layout) ? (
@@ -1654,7 +1654,7 @@ function Page() {
                   </Field>
                   <Check checked={opts.gstShowQr !== false} onChange={(v) => setOpt("gstShowQr", v)}>
                     UPI QR
-                    <span className="ms-1 text-[11px] text-muted">(needs a line like &quot;UPI: name@bank&quot; in Bank details; tax invoices only)</span>
+                    <span className="ms-1 text-[11px] text-muted">(needs a line like &quot;UPI: name@bank&quot; in Bank details; invoices only)</span>
                   </Check>
                   <Field label="Copy label">
                     <Select value={opts.gstCopyLabel === undefined ? GST_COPY_LABELS[0] : opts.gstCopyLabel} onChange={(e) => setOpt("gstCopyLabel", e.target.value)}>
@@ -1662,7 +1662,7 @@ function Page() {
                       <option value="">None</option>
                     </Select>
                   </Field>
-                  <Field label="Print copies (tax invoices)">
+                  <Field label="Print copies (invoices)">
                     <Select value={opts.gstCopySet || "single"} onChange={(e) => setOpt("gstCopySet", e.target.value === "two" ? "two" : e.target.value === "three" ? "three" : undefined)}>
                       <option value="single">One copy (uses the Copy label above)</option>
                       <option value="two">Two copies: original for recipient, duplicate for transporter</option>
@@ -1844,7 +1844,7 @@ function Page() {
             <>
               <Card className="space-y-3">
                 <h2 className="font-semibold">Colour</h2>
-                <p className="text-xs text-muted">Used on table headers and lines. The TAX INVOICE heading stays black.</p>
+                <p className="text-xs text-muted">Used on table headers and lines. The invoice heading stays black.</p>
                 <div className="flex flex-wrap items-center gap-2">
                   {INVOICE_ACCENTS.map((c) => (
                     <button

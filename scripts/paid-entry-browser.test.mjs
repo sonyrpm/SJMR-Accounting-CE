@@ -283,7 +283,7 @@ test('Fix 854: on the PC the last invoice is copied after a question, and a quot
   let sent=await page.evaluate(()=>window.invoicePayload);
   assert.equal(sent.customerId,'c9');assert.equal(sent.items[0].description,'Copied pump');assert.equal(sent.items[0].quantity,2);assert.equal(sent.id||'','');
   await page.evaluate(items=>{window.quoteSource={id:'q7',quotationNo:'QT-7',customerId:'c9',customerCode:'C9',customerName:'Alpha',discount:0,vatKind:'STANDARD',vatRatePct:5,status:'DRAFT',items};window.mountKind('invoice',{customerId:'',customerName:''},{fromSource:{kind:'quotation',id:'q7'}});},lines);
-  await page.getByText(/From quotation QT-7.*creates the tax invoice/).waitFor();
+  await page.getByText(/From quotation QT-7.*creates the invoice/).waitFor();
   assert.equal(await button.count(),0,'a form filled from a quotation does not offer another copy');
   if(process.env.SJMR_TEST_SCREENSHOTS)await page.screenshot({path:path.join(process.env.SJMR_TEST_SCREENSHOTS,'from-quotation.png')});
   await page.locator('[data-sjmr-save="1"]').first().click();await page.getByRole('dialog').getByRole('button',{name:'Yes',exact:true}).click();

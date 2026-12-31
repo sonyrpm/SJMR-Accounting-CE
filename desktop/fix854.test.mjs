@@ -129,8 +129,8 @@ test("Fix 854: refused for a cancelled or missing quotation, and never together 
 test("Fix 854: the two conversions are offered side by side, and the invoice form can pick a quotation", () => {
   const src = (p) => fs.readFileSync(path.join(repo, p), "utf8");
   const list = src("src/routes/_authed/quotations/index.tsx"), form = src("src/components/invoice-form.tsx");
-  assert.match(list, /"Convert to proforma"/); assert.match(list, /"Convert to tax invoice"/); assert.match(list, /can\("invoices", "add"\)/);
-  assert.match(form, /\["invoices", "Convert to tax invoice"\]\] as const\)\.filter\(\(\[to\]\) => can\(to, "add"\)\)/);
+  assert.match(list, /"Convert to proforma"/); assert.match(list, /"Convert to invoice"/); assert.match(list, /can\("invoices", "add"\)/);
+  assert.match(form, /\["invoices", "Convert to invoice"\]\] as const\)\.filter\(\(\[to\]\) => can\(to, "add"\)\)/);
   assert.match(form, /quotationId: currentId \? undefined : form\.quotationId \|\| undefined/);
   assert.match(form, /!form\.id && !form\.quotationId && !form\.proformaId \? <CopyLastInvoice /, "Copy last invoice is on the PC too");
   assert.match(src("src/routes/_authed/invoices/new.tsx"), /s\.fromQuotation \? \{ kind: "quotation", id: s\.fromQuotation \}/);

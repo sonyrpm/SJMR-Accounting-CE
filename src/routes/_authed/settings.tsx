@@ -336,7 +336,7 @@ function Page() {
   const uaeEinvoiceOn = Boolean(form.einvoice_enabled) && moduleInLicence("einvoiceAE");
   const typedLinesSection = (
     <SettingsSection title="Invoice lines">
-      <SettingRow title="Allow typed lines" mark={mark("allow_typed_lines")} hint={uaeEinvoiceOn ? "Off while e-invoicing is on: every tax invoice line must be an item from the list." : "On: a tax invoice line can be typed text without creating an item. Off: every line must be an item chosen from the list (Add new item / Add as service item stay available)."}>
+      <SettingRow title="Allow typed lines" mark={mark("allow_typed_lines")} hint={uaeEinvoiceOn ? "Off while e-invoicing is on: every invoice line must be an item from the list." : "On: an invoice line can be typed text without creating an item. Off: every line must be an item chosen from the list (Add new item / Add as service item stay available)."}>
         <SwitchControl on={!uaeEinvoiceOn && form.allow_typed_lines !== false} disabled={uaeEinvoiceOn || !canSave} label="Allow typed lines" onChange={(on) => set("allow_typed_lines", on)} />
       </SettingRow>
       <SettingRow title="Customer / vendor balance row" mark={mark("sale_customer_row")} hint="Invoice, quotation, proforma, purchase order, purchase bill, credit note and debit note on the PC: balance, overdue and credit limit of the chosen customer or vendor. Only for users who may see them and their balances.">
@@ -410,7 +410,7 @@ function Page() {
             <>
             <Card className="grid gap-3 sm:grid-cols-2">
               <h2 className="font-semibold sm:col-span-2">Company information</h2>
-              <p className="sm:col-span-2 text-sm text-muted">Master company details used on tax invoices and proformas. Invoice design only chooses whether they print.</p>
+              <p className="sm:col-span-2 text-sm text-muted">Master company details used on invoices and proformas. Invoice design only chooses whether they print.</p>
               <Field label="Company name" mark={mark("company_name")} className="sm:col-span-2"><Input id="company-name" value={String(form.company_name || "")} onChange={(e) => set("company_name", e.target.value)} /></Field>
               <Field label="Company short name (PDF folder)" mark={mark("company_short_name")} className="sm:col-span-2"><Input maxLength={30} placeholder="Used as this company's folder inside PDF_SJMR" value={String(form.company_short_name || "")} onChange={(e) => set("company_short_name", e.target.value)} /></Field>
               {activeRegime() !== "GEN" && (!taxFeatures.partyState || String(form.company_name_ar || "")) ? <Field label="Arabic company name" mark={mark("company_name_ar")} className="sm:col-span-2"><Input value={String(form.company_name_ar || "")} onChange={(e) => set("company_name_ar", e.target.value)} dir="rtl" /></Field> : null}
@@ -502,7 +502,7 @@ function Page() {
                 {activeRegime() === "GEN" ? null : taxFeatures.partyState ? (
                   <>
                   <SettingsSection title="India GST options">
-                    <SettingRow title="Export and SEZ sales" mark={mark("gst_export_enabled")} hint="Adds a Supply type to tax invoices (export or SEZ, under LUT or with IGST); listed in GSTR-1 and GSTR-3B. Leave off if you have none.">
+                    <SettingRow title="Export and SEZ sales" mark={mark("gst_export_enabled")} hint="Adds a Supply type to invoices (export or SEZ, under LUT or with IGST); listed in GSTR-1 and GSTR-3B. Leave off if you have none.">
                       <SwitchControl on={Boolean(form.gst_export_enabled)} label="Export and SEZ sales" onChange={(on) => set("gst_export_enabled", on)} />
                     </SettingRow>
                     <SettingRow title="SEZ with IGST inside own state" mark={mark("gst_sez_same_state")} hint="Allows SEZ supply with IGST when the unit is in your own state. Needs Export and SEZ sales on.">
@@ -570,10 +570,10 @@ function Page() {
                 <Card className="divide-y divide-border p-0">
                   {taxFeatures.partyState ? (
                     <SettingsSection title="India e-invoicing and e-way bills">
-                      <SettingRow title="Ship-to, transport, e-way bill and e-invoice fields" mark={mark("gst_doc_extras")} hint="Adds a GST details block to tax invoices: consignee (ship to), dispatch and vehicle details, e-way bill, and the IRN, Ack no. and signed QR from the portal. They print on the Tally GST layout.">
+                      <SettingRow title="Ship-to, transport, e-way bill and e-invoice fields" mark={mark("gst_doc_extras")} hint="Adds a GST details block to invoices: consignee (ship to), dispatch and vehicle details, e-way bill, and the IRN, Ack no. and signed QR from the portal. They print on the Tally GST layout.">
                         <SwitchControl on={form.gst_doc_extras !== false} label="Ship-to, transport, e-way bill and e-invoice fields" onChange={(on) => set("gst_doc_extras", on)} />
                       </SettingRow>
-                      {moduleInLicence("einvoiceIN") ? <SettingRow title="Use e-invoicing (India)" mark={mark("gst_einvoice_applicable")} hint="Off by default. Turn on if your turnover is over the e-invoice limit: tax invoices warn when they are older than 30 days and have no IRN, and the portal connection below appears. With it off, nothing is sent and no document is locked.">
+                      {moduleInLicence("einvoiceIN") ? <SettingRow title="Use e-invoicing (India)" mark={mark("gst_einvoice_applicable")} hint="Off by default. Turn on if your turnover is over the e-invoice limit: invoices warn when they are older than 30 days and have no IRN, and the portal connection below appears. With it off, nothing is sent and no document is locked.">
                         <SwitchControl on={Boolean(form.gst_einvoice_applicable)} label="Use e-invoicing (India)" onChange={(on) => set("gst_einvoice_applicable", on)} />
                       </SettingRow> : null}
                       {form.gst_einvoice_applicable && moduleInLicence("einvoiceIN") ? <GstPortalRows /> : null}
@@ -996,7 +996,7 @@ function Page() {
             <>
             <Card className="grid gap-3 sm:grid-cols-2" data-document-text>
               <h2 className="font-semibold sm:col-span-2">Document text</h2>
-              <p className="sm:col-span-2 text-sm text-muted">Printed on tax invoices and proformas.</p>
+              <p className="sm:col-span-2 text-sm text-muted">Printed on invoices and proformas.</p>
               <Field label="Invoice title (EN)" mark={mark("invoice_title_en")}><Input value={String(form.invoice_title_en || "")} onChange={(e) => set("invoice_title_en", e.target.value)} /></Field>
               {!taxFeatures.partyState || String(form.invoice_title_ar || "") ? <Field label="Invoice title (AR)" mark={mark("invoice_title_ar")}><Input value={String(form.invoice_title_ar || "")} onChange={(e) => set("invoice_title_ar", e.target.value)} dir="rtl" lang="ar" /></Field> : null}
               <Field label="Bank details" mark={mark("bank_details")} className="sm:col-span-2"><Textarea id="invoice-bank-details" value={String(form.bank_details || "")} onChange={(e) => set("bank_details", e.target.value)} /></Field>

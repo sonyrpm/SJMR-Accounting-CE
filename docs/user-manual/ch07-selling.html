@@ -1,21 +1,21 @@
 <section class="chapter" id="c7">
 <h1><span class="num">7</span> Selling</h1>
-<p class="lead">The usual order is: Quotation → Proforma → Tax Invoice → Receipt. You can start at any step. Only the Tax Invoice (and the Receipt, Credit Note and POS) change your accounts and stock.</p>
+<p class="lead">The usual order is: Quotation → Proforma → Invoice → Receipt. You can start at any step. Only the Invoice (and the Receipt, Credit Note and POS) change your accounts and stock.</p>
 
 <table class="f">
 <tr><th>Document</th><th>Changes the books?</th><th>Use it for</th></tr>
 <tr><td>Quotation</td><td>No</td><td>A price offer. “Reference only.”</td></tr>
-<tr><td>Proforma</td><td>No</td><td>An advance bill. <b>Convert</b> opens a filled Tax Invoice form for review; only saving the invoice posts it.</td></tr>
+<tr><td>Proforma</td><td>No</td><td>An advance bill. <b>Convert</b> opens a filled Invoice form for review; only saving the invoice posts it.</td></tr>
 <tr><td>Delivery Note</td><td>No</td><td>Goods sent, quantities only, no prices.</td></tr>
-<tr><td>Tax Invoice</td><td>Yes: sales, tax, stock, cost, customer balance</td><td>The real sale.</td></tr>
+<tr><td>Invoice</td><td>Yes: sales, tax, stock, cost, customer balance</td><td>The real sale.</td></tr>
 <tr><td>Credit Note</td><td>Yes</td><td>A return or price correction.</td></tr>
 <tr><td>Receipt</td><td>Yes</td><td>Money received from a customer.</td></tr>
 <tr><td>POS Mode</td><td>Yes: an invoice and a receipt</td><td>Fast counter sales.</td></tr>
 </table>
 
-<h2>7.1 Make a tax invoice</h2>
+<h2>7.1 Make an invoice</h2>
 <ol class="steps">
-<li>Go to <b>Sales → Tax Invoices</b> and press <b>New invoice</b>.</li>
+<li>Go to <b>Sales → Invoices</b> and press <b>New invoice</b>.</li>
 <li>Pick the <b>Customer</b> (type a name, code or phone). The top of the form shows only the <b>Customer</b>, the <b>Invoice No</b> and the <b>Date</b>; the other header fields are in the closed <b>More details</b> section (it shows how many are filled).</li>
 <li>Add lines: click the item box and pick an item (with nothing typed, the list shows what this customer bought before), then set <b>Qty</b> and <b>Rate</b>. Picking an item fills its price and unit. A line's <b>Details</b> link opens its extra description, line tax, job and income account (a dot shows when something is filled). <b>+ Add line</b> adds another line.</li>
 <li>Choose <b>Payment</b> at the bottom: <i>Credit (AR)</i>, <i>Cash</i>, <i>Bank transfer</i>, <i>Card</i> or <i>Cheque (PDC)</i>. The total stays in the bar at the top.</li>
@@ -46,7 +46,7 @@
 <p>The <b>More actions</b> menu on a saved invoice also has <b>Duplicate</b> (the next save makes a new invoice) and <b>Design</b> (opens Invoice Design).</p>
 
 <h3>Print the delivery note with the invoice</h3>
-<p>In the print preview of a tax invoice a box <b>Delivery note</b> is unticked every time. Tick it to see the invoice followed by its delivery note. <b>Print</b> and <b>Save PDF</b> then make the delivery note from the invoice (once; the same one is used later, and updated if the invoice lines changed) and print both in one job. It needs the delivery-note add right and posts no stock or journal. If anything fails, nothing is printed and a message says so: untick the box to print the invoice only.</p>
+<p>In the print preview of an invoice a box <b>Delivery note</b> is unticked every time. Tick it to see the invoice followed by its delivery note. <b>Print</b> and <b>Save PDF</b> then make the delivery note from the invoice (once; the same one is used later, and updated if the invoice lines changed) and print both in one job. It needs the delivery-note add right and posts no stock or journal. If anything fails, nothing is printed and a message says so: untick the box to print the invoice only.</p>
 
 <h3>Changing or deleting an invoice</h3>
 <ul>
@@ -60,12 +60,12 @@
 <ol class="steps">
 <li><b>Sales → Quotations → New quotation</b>: pick the customer, add lines, <b>Save</b>. Extra boxes: <b>Valid until</b> and <b>Payment terms</b> (<span class="opt">OPTIONAL</span>).</li>
 <li>In the quotation list, row menu → <b>Convert</b> opens a new proforma form with the source details filled in. Review the customer, date, lines and terms, then <b>Save</b>.</li>
-<li>On the proforma list, row menu → <b>Convert</b> opens a new tax invoice form with the source details filled in. Review the date, payment, lines and tax before saving the invoice.</li>
+<li>On the proforma list, row menu → <b>Convert</b> opens a new invoice form with the source details filled in. Review the date, payment, lines and tax before saving the invoice.</li>
 </ol>
 <p>Opening the filled form does not create the next document or mark the source converted. Cancelling leaves the source unchanged; a successful save creates the destination and records the conversion. A converted quotation or proforma cannot be deleted. Quotations and proformas never post accounting entries themselves.</p>
 
 <h2>7.3 Delivery notes</h2>
-<p>There is no New button. On the Tax Invoices list use the row action <b>Dl Note</b>. The note is called <code>DO-</code> plus the invoice number and shows quantities only. To change or remove it, edit or delete the invoice.</p>
+<p>There is no New button. On the Invoices list use the row action <b>Dl Note</b>. The note is called <code>DO-</code> plus the invoice number and shows quantities only. To change or remove it, edit or delete the invoice.</p>
 
 <h2>7.4 Receive money: Receipts</h2>
 <ol class="steps">

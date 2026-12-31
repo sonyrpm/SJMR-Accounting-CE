@@ -266,7 +266,7 @@ export const stockReport = createServerFn({ method: "GET", name: "stock-reports.
           const inn = asStr(step.move.type) === "IN";
           if (inn) { qty += q; value = money(value + v); }
           else { qty -= q; value = money(value - v); }
-          return { inn, q, v, source: `${asStr(step.move.source_type) || asStr(step.move.remarks)} ${shownMoveRef(step.move)}`.trim(), valueOnly: false };
+          return { inn, q, v, source: `${(asStr(step.move.source_type) || asStr(step.move.remarks)).replace(/^Tax invoice$/, "Invoice")} ${shownMoveRef(step.move)}`.trim(), valueOnly: false };
         }
         for (const step of timeline.filter((row) => row.day < data.from)) apply(step);
         rows.push([data.from, "Opening", "", "", "", money4(qty).toString(), value.toFixed(2)]);

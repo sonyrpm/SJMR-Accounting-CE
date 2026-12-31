@@ -91,7 +91,7 @@ test("with e-invoicing off nothing changes; with it on a hand-typed line is refu
     await assertItemLines(sql, typed); // switch off (default): as before
     await assertItemLines(sql, [{ itemId: "a", description: "Laptop" }, { itemId: null, description: "" }]);
     await db.exec("update settings set einvoice_enabled = true where id = 'company'");
-    await assert.rejects(() => assertItemLines(sql, typed), /every line of a tax invoice must be an item/);
+    await assert.rejects(() => assertItemLines(sql, typed), /every line of an invoice must be an item/);
     await assertItemLines(sql, [{ itemId: "a", description: "Laptop" }, { itemId: null, description: "  " }]); // items and empty lines pass
     await db.exec("update settings set einvoice_enabled = false where id = 'company'");
     await assertItemLines(sql, typed); // off again: allowed again

@@ -52,7 +52,7 @@ export function DocLayoutsCard({
           disabled={!canEdit}
           onChange={(v) => onChange({ ...value, on: v })}
           label="Separate design per document type"
-          hint={`Off = every document prints with the tax invoice design (${invoiceLayoutLabel}). Saved for the company at once.`}
+          hint={`Off = every document prints with the invoice design (${invoiceLayoutLabel}). Saved for the company at once.`}
         />
         {value.on ? (
           <div className="grid gap-2 sm:grid-cols-2">
@@ -70,7 +70,7 @@ export function DocLayoutsCard({
                     onChange({ ...value, map });
                   }}
                 >
-                  <option value="">Same as the tax invoice</option>
+                  <option value="">Same as the invoice</option>
                   {layouts.map((l) => (
                     <option key={l.id} value={l.id}>
                       {l.label}
@@ -80,14 +80,14 @@ export function DocLayoutsCard({
               </label>
             ))}
             <p className="text-xs text-muted sm:col-span-2">
-              A document prints with that layout's own saved settings (fonts, columns, signatures...). To set them up, choose the layout above, change it and press Save design, then choose the tax invoice layout again.
+              A document prints with that layout's own saved settings (fonts, columns, signatures...). To set them up, choose the layout above, change it and press Save design, then choose the invoice layout again.
             </p>
           </div>
         ) : null}
       </div>
 
       <div className="space-y-2 border-t border-border pt-2">
-        <Switch checked={realOn} onChange={onRealOn} label="Preview with a real invoice" hint="Shows one of your saved tax invoices in the preview instead of the sample. Nothing is changed or saved." />
+        <Switch checked={realOn} onChange={onRealOn} label="Preview with a real invoice" hint="Shows one of your saved invoices in the preview instead of the sample. Nothing is changed or saved." />
         {realOn ? (
           <form
             className="flex gap-2"

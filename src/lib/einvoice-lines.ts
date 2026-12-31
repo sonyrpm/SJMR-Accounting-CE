@@ -25,8 +25,8 @@ export function typedLinesMessage(lines: LineLike[], reason: "einvoice" | "setti
     return `line ${n} ("${text.length > 30 ? `${text.slice(0, 30)}...` : text}")`;
   });
   const more = nums.length > 5 ? ` and ${nums.length - 5} more` : "";
-  if (reason === "setting") return `Typed lines are switched off (Settings > Sales & purchases > Allow typed lines), so every line of a tax invoice must be an item chosen from the list: ${shown.join(", ")}${more} has no item. Choose an item, or add it as a new item or service item.`;
-  return `E-invoicing is on, so every line of a tax invoice must be an item chosen from the list. Hand-typed lines are not allowed: ${shown.join(", ")}${more} has no item. Choose an item, or add a service item (Items) with a service code. For job work use a service item and write the details in the line's Extra description.`;
+  if (reason === "setting") return `Typed lines are switched off (Settings > Sales & purchases > Allow typed lines), so every line of an invoice must be an item chosen from the list: ${shown.join(", ")}${more} has no item. Choose an item, or add it as a new item or service item.`;
+  return `E-invoicing is on, so every line of an invoice must be an item chosen from the list. Hand-typed lines are not allowed: ${shown.join(", ")}${more} has no item. Choose an item, or add a service item (Items) with a service code. For job work use a service item and write the details in the line's Extra description.`;
 }
 
 /** The service code of an item (UAE e-invoice, BTAE-17): 1 to 20 letters, digits, space, dot, dash, slash or underscore. */

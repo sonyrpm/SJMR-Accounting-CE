@@ -690,7 +690,7 @@ export const saveInvoice = createServerFn({ method: "POST", name: "sales.saveInv
   .validator((d: Record<string, unknown>) => d)
   .handler(async ({ data, context }) => {
     const sql = await appSql();
-    assertDocumentsReleased("Saving a tax invoice");
+    assertDocumentsReleased("Saving an invoice");
     const editId = data.id ? String(data.id) : "";
     const staff = await requireModule(sql, context.userId, "invoices", editId ? "edit" : "add");
     await ensureIncomeSchema(sql);
@@ -1431,7 +1431,7 @@ export const convertProforma = createServerFn({ method: "POST", name: "sales.con
   .validator((d: { id: string; creditLimitOk?: { key: string; reason: string } }) => d)
   .handler(async ({ data, context }) => {
     const sql = await appSql();
-    assertDocumentsReleased("Converting a proforma to a tax invoice");
+    assertDocumentsReleased("Converting a proforma to an invoice");
     const staff = await requireModule(sql, context.userId, "invoices", "add");
     return withTx(sql, async () => {
       const p = await sql.query<Record<string, unknown>>("select * from proformas where id = $1", [data.id]);

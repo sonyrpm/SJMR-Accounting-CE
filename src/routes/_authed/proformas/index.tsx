@@ -119,7 +119,7 @@ function Page() {
                         label: "Convert",
                         onSelect: () => {
                           setOpenMsg("");
-                          void openAppPath(`/invoices/new?fromProforma=${encodeURIComponent(p.id)}`, `sjmr_invoice_from_${p.id}`, "New tax invoice").then((message) => {
+                          void openAppPath(`/invoices/new?fromProforma=${encodeURIComponent(p.id)}`, `sjmr_invoice_from_${p.id}`, "New invoice").then((message) => {
                             if (message) setOpenMsg(message);
                           });
                         },

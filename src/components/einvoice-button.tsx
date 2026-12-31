@@ -245,7 +245,7 @@ export function EInvoicePanel({ kind, id }: { kind: "invoice" | "credit-note"; i
     <Card className="space-y-3 text-sm">
       <div>
         <h2 className="font-semibold">E-invoice</h2>
-        <p className="text-xs text-muted">{kind === "invoice" ? "UAE e-invoice of this tax invoice." : "UAE e-invoice of this credit note."} Send it from here, or save the file and upload it at your provider.</p>
+        <p className="text-xs text-muted">{kind === "invoice" ? "UAE e-invoice of this invoice." : "UAE e-invoice of this credit note."} Send it from here, or save the file and upload it at your provider.</p>
       </div>
       {kind === "credit-note" ? <CreditReasonPicker id={id} /> : null}
       <div className="flex flex-wrap items-start gap-2">

@@ -77,7 +77,7 @@ export function reportGroups(opts: ReportOpts): ReportGroup[] {
       id: "sales",
       title: "Sales & Customers",
       reports: [
-        { id: "sales", title: "Sales invoices", description: gst ? "Tax invoices in the period with GST and balances." : "Tax invoices in the period with VAT and balances.", keywords: "sales invoice customer" },
+        { id: "sales", title: "Sales invoices", description: gst ? "Invoices in the period with GST and balances." : "Invoices in the period with VAT and balances.", keywords: "sales invoice customer" },
         { id: "receipts-register", title: "Receipts register", description: "Every receipt of the period with method, account and cheque number, and the totals by method.", keywords: "receipts register collections customers received cheque cash" },
         { id: "due-invoices", title: "Due Invoices List", description: "Unpaid and partly paid invoices grouped by customer. Current outstanding only.", keywords: "due outstanding unpaid customer" },
         { id: "analysis-sales", title: "Sales analysis", description: "Sales without tax by customer, item, month or sales person, less credit notes, with the share of the total and an optional Top 5 / 10 / 20 / 50.", keywords: "sales analysis top customers items month trend share best selling" },

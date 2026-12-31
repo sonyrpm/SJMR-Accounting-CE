@@ -741,7 +741,7 @@ function Shortcuts({ widget, d, layout }: { widget: DashWidget; d: DashboardData
           const meta = QUICK_ACTIONS.find((item) => item.id === id);
           if (!meta) return null;
           const Icon = icons[id as keyof typeof icons] || ArrowRight;
-          return <Quick key={id} to={meta.to} icon={Icon} label={meta.id === "new_invoice" ? "Tax invoice" : meta.label} fresh={meta.fresh} />;
+          return <Quick key={id} to={meta.to} icon={Icon} label={meta.id === "new_invoice" ? "Invoice" : meta.label} fresh={meta.fresh} />;
         })}
       </div>
       {layout.footer.showCashToday ? cashLine(d) : null}

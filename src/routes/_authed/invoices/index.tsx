@@ -88,7 +88,7 @@ function Page() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-2xl font-semibold">Tax invoices</h1>
+        <h1 className="font-display text-2xl font-semibold">Invoices</h1>
         {can("invoices", "add") && (
           <TxnLink to="/invoices/new" href="/invoices/new" windowKey="sjmr_invoice_new" title="New invoice">
             <Button type="button"><Plus className="h-4 w-4" /> New invoice</Button>

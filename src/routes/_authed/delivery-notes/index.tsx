@@ -30,7 +30,7 @@ function Page() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-display text-2xl font-semibold">Delivery notes</h1>
       </div>
-      <p className="text-sm text-muted">Generated from a tax invoice. No amounts, no stock movement, no journal. To change or remove a note, edit or delete that invoice.</p>
+      <p className="text-sm text-muted">Generated from an invoice. No amounts, no stock movement, no journal. To change or remove a note, edit or delete that invoice.</p>
       <DataList
         listId="delivery-notes"
         noun={{ one: "delivery note", many: "delivery notes" }}

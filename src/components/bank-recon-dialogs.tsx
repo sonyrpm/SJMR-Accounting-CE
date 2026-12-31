@@ -256,7 +256,7 @@ export function AddDialog({ view, line, onClose, onDone }: { view: BankReconView
           {(kind === "receipt" || kind === "payment") && party ? <Field label={kind === "receipt" ? "For invoice" : "For bill"}><Select value={doc} onChange={(e) => setDoc(e.target.value)}><option value="">On account, no {kind === "receipt" ? "invoice" : "bill"}</option>{docs.map((d) => <option key={d.id} value={d.id}>{d.no} · {formatDate(d.date)} · {formatAmount(d.balance)}</option>)}</Select></Field> : null}
           {taxed ? (
             <div className="grid gap-3 sm:grid-cols-2">
-              <Field label="Tax invoice number"><Input value={billNo} maxLength={60} onChange={(e) => setBillNo(e.target.value)} /></Field>
+              <Field label="Invoice number"><Input value={billNo} maxLength={60} onChange={(e) => setBillNo(e.target.value)} /></Field>
               <Field label="Service item"><Select value={item} onChange={(e) => setItem(e.target.value)}><option value="">Choose</option>{opts?.services.map((s) => <option key={s.id} value={s.id}>{s.name}{s.account ? ` · ${s.account}` : ""}</option>)}</Select></Field>
               <Field label="Tax rate"><Select value={rate} onChange={(e) => setRate(e.target.value)}>{opts?.rates.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}</Select></Field>
               <Field label={`Before ${word}`}><Input inputMode="decimal" value={net} onChange={(e) => setNet(e.target.value)} /></Field>

@@ -76,7 +76,7 @@ export const PAYROLL_MODULES: ModuleKey[] = [
 /** Register every module here. Developer On/Off (module_flags) picks this list up automatically.
  *  Default is On. Off hides the menu, settings, reports and blocks the route. Posted history stays. */
 export const MODULES: { key: ModuleKey; label: string }[] = [
-  { key: "invoices", label: "Tax Invoices" },
+  { key: "invoices", label: "Invoices" },
   { key: "deliveryNotes", label: "Delivery Notes" },
   { key: "proformas", label: "Proformas" },
   { key: "quotations", label: "Quotations" },
