@@ -32,7 +32,7 @@ test("General layouts only for General companies; their base sheet draws them", 
 const base = { tax_regime: "GEN", invoice_lang: "both", invoice_title_en: "TAX INVOICE", invoice_print_opts: "{}", invoice_design: "gen-classic" } as unknown as Setting;
 const setup = (taxOn: boolean) => JSON.stringify({ taxOn, taxName: "Sales tax", taxIdLabel: "TIN", countryName: "Kenya", countryCode: "KE", defaultRatePct: taxOn ? 16 : 0 });
 
-test("prints: English only, own tax name, and a company with no tax hides the tax column, total and numbers unless shown on purpose", () => {
+test("prints: English only, own tax name, and a company with no tax hides the tax column and total, and its number unless shown on purpose", () => {
   const on = generalPrintSettings({ ...base, general_tax: setup(true) });
   assert.equal(on.invoice_lang, "en");
   assert.equal(on.invoice_title_en, "TAX INVOICE");
@@ -42,8 +42,9 @@ test("prints: English only, own tax name, and a company with no tax hides the ta
   assert.equal(off.invoice_title_en, "INVOICE");
   const opts = JSON.parse(off.invoice_print_opts);
   for (const k of ["colVat", "colVatPct", "showVatTotal", "showTaxable", "trn"]) assert.equal(opts[k], false, k);
-  const chosen = generalPrintSettings({ ...base, general_tax: setup(false), invoice_print_opts: JSON.stringify({ showVatTotal: true }) });
-  assert.equal(JSON.parse(chosen.invoice_print_opts).showVatTotal, true, "a switch set on purpose is kept");
+  const chosen = generalPrintSettings({ ...base, general_tax: setup(false), invoice_print_opts: JSON.stringify({ showVatTotal: true, trn: true }) });
+  assert.equal(JSON.parse(chosen.invoice_print_opts).trn, true, "a number shown on purpose is kept");
+  assert.equal(JSON.parse(chosen.invoice_print_opts).showVatTotal, false, "there is no tax total without tax");
   assert.equal(generalPrintDoc({ ...base, general_tax: setup(false) }, { customerTrn: "P05" }).customerTrn, "");
   assert.equal(generalPrintDoc({ ...base, general_tax: setup(true) }, { customerTrn: "P05" }).customerTrn, "P05");
   const ae = { ...base, tax_regime: "AE" } as Setting;

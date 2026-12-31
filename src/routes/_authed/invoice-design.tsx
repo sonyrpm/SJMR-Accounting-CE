@@ -43,6 +43,7 @@ import { PrintSheet, planPrintPages } from "@/components/print-sheet";
 import { Alert, Button, Card, Field, Input, Select } from "@/components/ui";
 import { GeneralPrintCard } from "@/components/general-print-card";
 import { generalSampleDoc } from "@/lib/general-print";
+import { parseGeneralTax } from "@/lib/tax/packs/gen/profile";
 import {
   DEFAULT_PRINT_OPTS,
   INVOICE_ACCENTS,
@@ -316,6 +317,7 @@ function Page() {
   const indiaBooks = packFeatures(settings?.tax_regime || "").partyState;
   // Fix 641: a General company sees only the General layouts.
   const generalBooks = String(settings?.tax_regime || "").toUpperCase() === "GEN";
+  const noTax = generalBooks && !parseGeneralTax(settings?.general_tax).taxOn;
   // Fix 61: layout files, added layouts and the custom style are Developer-only controls.
   const developer = staff?.role === "SUPERADMIN";
   const qc = useQueryClient();
@@ -1573,6 +1575,7 @@ function Page() {
                 <GstTableCard layout={layout} opts={opts} onView={setGstView} onHideQtyRate={(on) => setOpt("gstHideQtyRate", on || undefined)} />
               ) : (
                 <>
+                  {noTax ? <p className="text-xs text-muted">{NO_TAX_NOTE}</p> : null}
                   <HeaderColumns layout={layout} opts={opts} onOpts={setOpts} onWarn={setErr} />
                   <ColumnOrderCard layout={layout} opts={opts} onOpts={setOpts} hsnForced={printForcesHsnColumn("invoice", settings || {})} />
                 </>
@@ -1697,6 +1700,7 @@ function Page() {
                 <Check checked={fieldFlags.subtotal} onChange={(v) => setOpt("showSubtotal", v)}>
                   Subtotal
                 </Check>
+                {noTax ? <p className="text-xs text-muted">{NO_TAX_NOTE}</p> : null}
                 <Check checked={fieldFlags.taxable} onChange={(v) => setOpt("showTaxable", v)}>
                   Taxable
                 </Check>
@@ -2017,6 +2021,8 @@ function Page() {
 }
 
 /** Fix 641: a General company's tax columns carry its own tax name in the column list. */
+const NO_TAX_NOTE = "This company has no tax, so the tax parts are not printed. An older document that was saved with tax still prints them.";
+
 function rowName(name: string): string {
   return activeRegime() === "GEN" ? name.replace(/^VAT\b/, taxNameOf()) : name;
 }

@@ -1,14 +1,15 @@
 /**
  * Fix 641: how a General company's documents print. Every print path (sheet, page plan, preview, PDF) passes the settings through
  * generalPrintSettings, so a General company prints in English with its own tax name, and a company with no tax prints no tax
- * column, no tax total and no tax number unless Invoice Design shows them on purpose. UAE and India settings pass unchanged.
+ * column and no tax total, and no tax number unless Invoice Design shows it on purpose. UAE and India settings pass unchanged.
  */
 import { parseGeneralTax } from "./tax/packs/gen/profile.ts";
 import type { Setting } from "./types.ts";
 import { formatGenDate, joinFooter, parseGeneralPrint, parseIssueSnapshot, profileFooterText } from "./general-print-profile.ts";
 import { parsePageExtras } from "./page-extras.ts";
 
-const NO_TAX_HIDDEN = ["colVat", "colVatPct", "showVatTotal", "showTaxable", "trn"] as const;
+// CE Fix 6: always hidden without tax. A new company, and every save of Invoice Design, stores these as "on", so a stored "on" is no choice.
+const NO_TAX_HIDDEN = ["colVat", "colVatPct", "showVatTotal", "showTaxable"] as const;
 
 export function isGeneralBooks(settings: Pick<Setting, "tax_regime"> | null | undefined): boolean {
   return String(settings?.tax_regime || "").toUpperCase() === "GEN";
@@ -72,7 +73,13 @@ export function generalPrintSettings<T extends Setting>(settings: T, doc?: { vat
   }
   if (!setup.taxOn && !docHasTax(doc)) {
     const opts = readOpts(out.invoice_print_opts);
-    for (const key of NO_TAX_HIDDEN) if (typeof opts[key] !== "boolean") opts[key] = false;
+    for (const key of NO_TAX_HIDDEN) opts[key] = false;
+    if (typeof opts.trn !== "boolean") opts.trn = false;
+    // without tax NET and GROSS are the same figure: one column, headed Amount unless the company named it
+    if (opts.colAmount !== false) opts.colTotalAmount = false;
+    const labels = (opts.headerLabels && typeof opts.headerLabels === "object" ? opts.headerLabels : {}) as Record<string, { en?: string; ar?: string } | undefined>;
+    const col = opts.colAmount !== false ? "amount" : "totalAmount";
+    opts.headerLabels = { ...labels, [col]: { en: labels[col]?.en || "Amount", ar: labels[col]?.ar || "المبلغ" } };
     out.invoice_print_opts = JSON.stringify(opts);
     const title = String(settings.invoice_title_en || "").trim().toUpperCase();
     if (!title || title === "TAX INVOICE") out.invoice_title_en = "INVOICE";
