@@ -10,7 +10,7 @@ Create invoices, receive payments, track stock and reconcile accounts offline. K
 
 **[Download for Windows at sjmrsoft.com/community](https://sjmrsoft.com/community)**. Windows 10 or 11, 64-bit. Free, no account and no activation.
 
-The page shows the version, date, size and SHA-256 of the setup file, and links to the exact source code it was built from. If it says "Coming soon", no version is published yet.
+The page shows the version, date, size and SHA-256 of the setup file, and links to the exact source code it was built from.
 
 The setup file is not signed with a paid certificate, so Windows may show **Windows protected your PC** (SmartScreen). Run `Get-FileHash -Algorithm SHA256 .\NAME.exe` in PowerShell with the real file name and compare the whole result with the page. When it matches, choose **More info → Run anyway**. If it does not match, delete the file.
 
@@ -23,7 +23,7 @@ The setup file is not signed with a paid certificate, so Windows may show **Wind
 | Operations | Inventory, payroll and local backup and restore |
 | Regional support | UAE VAT, India GST, or your own tax for any other country: rates, levies, withholding tax and a tax return with your own boxes |
 
-See the [full edition comparison](FREE-EDITION.md) for restrictions. One main PC holds the books; up to 5 other office PCs or phones (the Android app included) use them over the office LAN, and a main PC keeps up to 5 companies. For access from outside the office, install Tailscale yourself on the main PC and the client devices. A built-in VPN, WhatsApp, cloud backup and bill scanning are outside its scope.
+See the [full edition comparison](FREE-EDITION.md) for restrictions. One main PC holds the books; up to 5 other office PCs or phones (the Android app included) use them over the office LAN, and a main PC keeps up to 5 companies. To share the books, turn on **Settings › PC & backup › Network & internet › LAN**; the page then shows the address for the other devices, for example `http://192.168.1.20:18765`. For access from outside the office, install Tailscale yourself on the main PC and the client devices. A built-in VPN, WhatsApp, cloud backup and bill scanning are outside its scope.
 
 ## Windows install and update
 
@@ -32,7 +32,7 @@ See [desktop/README.txt](desktop/README.txt).
 - For a fresh install, run the verified setup file and select a local folder.
 - For updates, back up your books first. Run the newer setup into the **same** folder. `books\pgdata` is kept.
 - Uninstall keeps books by default. The option to delete all data is permanent.
-- Create an administrator password (8 or more characters) and confirm a Hi-Sec PIN (4 to 10 digits). To replace a forgotten PIN, go to Users & access → Sign-in → Forgot Hi-Sec PIN? and verify your administrator password.
+- Create an administrator password (8 or more characters) and confirm a Hi-Sec PIN (4 to 10 digits). To replace a forgotten PIN, go to Users & access → Sign-in & PIN → Forgot Hi-Sec PIN? and verify your administrator password.
 
 <details>
 <summary>View the Community edition sign-in screen</summary>
@@ -61,6 +61,8 @@ See [security reporting](SECURITY.md), [Noto font licensing](NOTO-OFL.txt) and [
 
 ## Development
 
+For people who want to change the code. To use the program, take the Windows setup above.
+
 Read the [architecture guide](ARCHITECTURE.md) and [contribution guide](CONTRIBUTING.md). Use fictional data in a separate browser profile.
 
 ```bash
@@ -68,7 +70,7 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:8080. First startup prepares a local browser database. Sign in with `admin` / `admin`; the first opening can take a minute or two. This preview is separate from your Windows books.
+The command prints a local address: open it in a browser on the same PC. First startup prepares a local browser database. Sign in with `admin` / `admin`; the first opening can take a minute or two. This preview is separate from the installed program: it has its own address and its own sample database, and never opens your Windows books.
 
 ## Build from source
 

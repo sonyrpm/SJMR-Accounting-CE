@@ -27,7 +27,7 @@ Requires the Node packages, Chromium for Playwright, Python 3 with pypdf, and Po
 
 ## Checked against the Community Edition
 
-- Standard (PGlite): 6 active staff per company, 5 companies. PostgreSQL: 50 active staff per company, 20 companies. These are software ceilings, not a simultaneous-user benchmark.
+- Up to 5 companies with either database. Active staff per company: 6 with Standard (PGlite), 50 with PostgreSQL. These are software ceilings, not a simultaneous-user benchmark.
 - No licence screen: the first start goes to the database choice and the first company. The PostgreSQL package comes with setup.
-- Create an administrator password (8 or more characters) and confirm a Hi-Sec PIN (4 to 10 digits). To replace a forgotten PIN, go to Users & access → Sign-in → Forgot Hi-Sec PIN? and verify your administrator password.
+- Create an administrator password (8 or more characters) and confirm a Hi-Sec PIN (4 to 10 digits). To replace a forgotten PIN, go to Users & access → Sign-in & PIN → Forgot Hi-Sec PIN? and verify your administrator password.
 - Updates are installed by running a newer setup into the same folder.

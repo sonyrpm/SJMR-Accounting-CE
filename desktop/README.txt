@@ -19,7 +19,8 @@ Install
    with the SJ hex icon.
 5. Set your administrator password and Hi-Sec PIN during setup.
    Sign in as admin with your chosen password.
-   Forgot the PIN? In Users & access > Sign-in, select Forgot Hi-Sec PIN?
+   Forgot the PIN? In Users & access > Sign-in & PIN, select
+   Forgot Hi-Sec PIN?
    Verify your administrator password to replace it.
 
 The books database lives in the install folder:
@@ -63,8 +64,9 @@ Windows Settings → Apps → SJMR Accounting → Uninstall
 (or Apps & Features on Windows 10)
 
 The program and shortcuts are removed. The books\pgdata folder is
-NEVER deleted. Reinstall to the same folder to continue with the
-same invoices.
+kept, so you can reinstall to the same folder and continue with the
+same invoices. Only if you tick "Also remove my databases, books, ..."
+and confirm it, everything is deleted for good.
 
 If the window says the books could not start
 ----------------------------------------------
@@ -75,7 +77,7 @@ Your books folder, security file and settings are not deleted.
 Run the setup file again into the SAME folder to replace
 the program files. Do not choose a different folder.
 
-Export a books file from Settings first if you want a backup copy.
+Keep your backup files until the program opens again.
 
 Start without the shortcut
 --------------------------
@@ -89,7 +91,7 @@ the same page before you keep backups outside this PC.
 
 Included
 --------
-- UAE VAT, India GST or general tax invoices, proformas, credit notes, debit notes
+- Invoices with UAE VAT, India GST or your own tax, proformas, credit notes, debit notes
 - Cash / credit / bank posting, COGS and average or FIFO stock cost
 - Employees, timesheets, advances, payroll, salary payments
 - Invoice designer (layouts, Arabic labels, dirham mark, bank details)
@@ -103,7 +105,8 @@ Windows 10 or 11 (64-bit)
 
 SJMR Accounting Community runs in its own desktop window. One main PC holds the books;
 up to 5 other office PCs or phones can use them over the office LAN (Settings >
-Network & internet > LAN).
+PC & backup > Network & internet > LAN). The page shows the address, for example
+http://192.168.1.20:18765
 The office LAN connection is not encrypted (plain http). Turn it on only in a
 network you trust.
 
