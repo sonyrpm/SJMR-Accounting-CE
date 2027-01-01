@@ -184,7 +184,7 @@ export function TemplatePrinter() {
   const loadPrinters = useCallback(async () => {
     setPrintersNote("");
     try {
-      const { printers: list } = await chequeTemplatePrinters();
+      const { printers: list, note } = await chequeTemplatePrinters();
       setPrinters(list);
       setPrinter((old) =>
         list.some((p) => p.name === old)
@@ -192,7 +192,7 @@ export function TemplatePrinter() {
           : (list.find((p) => p.is_default)?.name ?? list[0]?.name ?? ""),
       );
       if (!list.length)
-        setPrintersNote("No Windows printer was found. A4 and Custom paper still work for PDF.");
+        setPrintersNote(note || "No Windows printer was found. A4 and Custom paper still work for PDF.");
     } catch (e) {
       setPrintersNote(`Could not read the printers: ${errorText(e)}`);
     }

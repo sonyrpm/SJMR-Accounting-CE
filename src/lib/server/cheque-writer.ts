@@ -123,7 +123,7 @@ export const chequeWriterPrinters = createServerFn({
   .handler(async ({ context }) => {
     const sql = await appSql();
     await requireModule(sql, context.userId, "chequePrint", "view");
-    return (await engine()("printers")) as { printers: EnginePrinter[]; source: string };
+    return (await engine()("printers")) as { printers: EnginePrinter[]; source: string; note?: string };
   });
 export const renderChequeWriter = createServerFn({
   method: "POST",
@@ -296,7 +296,7 @@ export const chequeTemplatePrinters = createServerFn({
   .handler(async ({ context }) => {
     const sql = await appSql();
     await requireModule(sql, context.userId, "chequePrint", "view");
-    return (await engine()("template-printers")) as { printers: TemplatePrinterInfo[] };
+    return (await engine()("template-printers")) as { printers: TemplatePrinterInfo[]; note?: string };
   });
 export const chequeTemplatePrint = createServerFn({
   method: "POST",

@@ -35,7 +35,7 @@ import {
   type EnginePreview,
 } from "@/lib/cheque-writer-model";
 
-import { suggestArabic } from "@/lib/arabic-names";
+import { keepArabicName, suggestArabic } from "@/lib/arabic-names";
 
 const GROUP_IDS = [
   "cw-cheque",
@@ -158,9 +158,20 @@ export function ChequeWriter({ paymentId }: { paymentId?: string } = {}) {
     [notice, setNotice] = useState("");
   const running = useRef(false);
   const [lang, setLang] = useState<"en" | "ar">("en"),
-    [payeeAr, setPayeeAr] = useState(""),
+    [payeeAr, setPayeeArText] = useState(""),
     [hover, setHover] = useState<{ key: string; single: boolean } | null>(null),
     [dragging, setDragging] = useState("");
+  // The English name the Arabic text on screen belongs to: another payee never keeps it, or the cheque would be
+  // printed to the earlier payee.
+  const arabicFor = useRef("");
+  const setPayeeAr = (text: string, name: string) => {
+    setPayeeArText(text);
+    arabicFor.current = text.trim() ? name.trim() : "";
+  };
+  const payeeChanged = (name: string, picked = false) => {
+    setValues((old) => ({ ...old, payee: name }));
+    if (!keepArabicName(arabicFor.current, name, picked)) setPayeeAr("", "");
+  };
   const [nameKind, setNameKind] = useState("all"),
     [nameQuery, setNameQuery] = useState("");
   // Layout settings are locked every time the screen opens. Unlock to change them; one Save stores them all.
@@ -278,6 +289,7 @@ export function ChequeWriter({ paymentId }: { paymentId?: string } = {}) {
       desk.data.banks.find((row) => data.payment && row.code === data.payment.cashAccount);
     if (account) selectBank(account.id, desk.data.config);
     setNameKind("typed");
+    if (!keepArabicName(arabicFor.current, data.values.payee, true)) setPayeeAr("", "");
     setValues((old) => ({
       ...old,
       number: data.values.chequeNo || old.number,
@@ -292,6 +304,23 @@ export function ChequeWriter({ paymentId }: { paymentId?: string } = {}) {
     );
   // eslint-disable-next-line react-hooks/exhaustive-deps -- selectBank is rebuilt every render; this must fill once per payment, when its data loads
   }, [payment.data, paymentId, desk.data]);
+  // A screen that stays open over midnight: a date that was still "today" moves to the new day; a chosen date stays.
+  const openedDay = useRef(localDate());
+  useEffect(() => {
+    const look = () => {
+      const before = openedDay.current,
+        now = localDate();
+      if (now === before) return;
+      openedDay.current = now;
+      setValues((old) => (old.date === before ? { ...old, date: now } : old));
+    };
+    const timer = window.setInterval(look, 30000);
+    window.addEventListener("focus", look);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("focus", look);
+    };
+  }, []);
   // The name that is printed: the English payee, or the Arabic name when the cheque is in Arabic.
   const printedPayee = lang === "ar" ? payeeAr : values.payee;
   const payload = useMemo(
@@ -448,7 +477,7 @@ export function ChequeWriter({ paymentId }: { paymentId?: string } = {}) {
         !document.querySelector('[role="dialog"]')
       ) {
         e.preventDefault();
-        void outputRef.current("direct");
+        if (!e.repeat) void outputRef.current("direct"); // keys held down print once
       }
     };
     window.addEventListener("keydown", keys);
@@ -855,7 +884,7 @@ export function ChequeWriter({ paymentId }: { paymentId?: string } = {}) {
                   <Input
                     aria-label="Payee name"
                     value={values.payee}
-                    onChange={(e) => setValue("payee", e.target.value)}
+                    onChange={(e) => payeeChanged(e.target.value)}
                   />
                 ) : nameKind === "custom" ? (
                   <SearchSelect
@@ -865,9 +894,9 @@ export function ChequeWriter({ paymentId }: { paymentId?: string } = {}) {
                     preserveTextUntilPick
                     autoAdvance={false}
                     getLabel={(row) => row.name}
-                    onQueryChange={(v) => setValue("payee", v)}
+                    onQueryChange={(v) => payeeChanged(v)}
                     onChange={(_id, row) => {
-                      if (row) setValue("payee", row.name);
+                      if (row) payeeChanged(row.name, true);
                     }}
                   />
                 ) : (
@@ -881,12 +910,12 @@ export function ChequeWriter({ paymentId }: { paymentId?: string } = {}) {
                     getCode={(row) => row.code}
                     getHint={(row) => row.hint}
                     singleLineHint
-                    onQueryChange={(v) => setValue("payee", v)}
+                    onQueryChange={(v) => payeeChanged(v)}
                     onSearch={setNameQuery}
                     searching={names.isFetching}
                     searchError={names.error ? message(names.error) : ""}
                     onChange={(_id, row) => {
-                      if (row) setValue("payee", row.name);
+                      if (row) payeeChanged(row.name, true);
                     }}
                   />
                 )}
@@ -901,13 +930,13 @@ export function ChequeWriter({ paymentId }: { paymentId?: string } = {}) {
                       maxLength={500}
                       placeholder="اكتب اسم المستفيد"
                       value={payeeAr}
-                      onChange={(e) => setPayeeAr(e.target.value)}
+                      onChange={(e) => setPayeeAr(e.target.value, values.payee)}
                     />
                     <Button
                       variant="secondary"
                       disabled={!values.payee.trim()}
                       title="Suggests an Arabic spelling of the name. Check it before printing."
-                      onClick={() => setPayeeAr(suggestArabic(values.payee))}
+                      onClick={() => setPayeeAr(suggestArabic(values.payee), values.payee)}
                     >
                       Suggest
                     </Button>
@@ -1149,9 +1178,9 @@ export function ChequeWriter({ paymentId }: { paymentId?: string } = {}) {
               locked={locked}
               summary={cal.printer || "Windows default"}
             >
-              {printers.error && (
+              {(printers.error || (printers.data?.note && !printers.data.printers.length)) && (
                 <Alert tone="warn">
-                  {message(printers.error)}{" "}
+                  {printers.error ? message(printers.error) : printers.data?.note}{" "}
                   <Button variant="secondary" onClick={() => void printers.refetch()}>
                     Refresh printers
                   </Button>

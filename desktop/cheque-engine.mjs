@@ -74,10 +74,11 @@ export function createChequeEngine({
     if (platform !== "win32") return { printers: [], source: SOURCE };
     try {
       const result = await helper(["-Action", "list"], 45000);
+      if (result.code !== 0) throw new Error(result.err || `The printing helper ended with code ${result.code}.`);
       const list = JSON.parse(withoutBom(result.out) || "[]");
       return { printers: Array.isArray(list) ? list : [], source: SOURCE };
-    } catch {
-      return { printers: [], source: SOURCE };
+    } catch (error) {
+      return { printers: [], note: `The printers could not be read: ${error.message}`, source: SOURCE };
     }
   }
 
@@ -87,10 +88,11 @@ export function createChequeEngine({
     if (platform !== "win32") return { printers: [] };
     try {
       const result = await helper(["-Action", "list"], 45000, { template: true });
+      if (result.code !== 0) throw new Error(result.err || `The printing helper ended with code ${result.code}.`);
       const list = JSON.parse(withoutBom(result.out) || "[]");
       return { printers: Array.isArray(list) ? list : [] };
-    } catch {
-      return { printers: [] };
+    } catch (error) {
+      return { printers: [], note: `The printers could not be read: ${error.message}` };
     }
   }
 

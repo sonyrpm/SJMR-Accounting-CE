@@ -70,3 +70,15 @@ export function suggestArabic(name: string): string {
   const first = joined.filter((w) => w === "شركة" || w === "مؤسسة");
   return [...first, ...joined.filter((w) => w !== "شركة" && w !== "مؤسسة")].join(" ").trim();
 }
+
+/**
+ * May the Arabic name on screen stay when the English payee changes? `belongsTo` is the English name it was typed or
+ * filled for ("" = typed before any English name). While a name is still being typed it may stay; another payee never
+ * keeps it, or the cheque would be printed to the earlier payee.
+ */
+export function keepArabicName(belongsTo: string, name: string, picked = false): boolean {
+  const a = belongsTo.trim().toLowerCase();
+  const b = name.trim().toLowerCase();
+  if (!a || a === b) return true;
+  return !picked && (a.startsWith(b) || b.startsWith(a));
+}

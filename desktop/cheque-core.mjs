@@ -53,7 +53,11 @@ const HELVETICA = [
   722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 500, 556, 556, 556, 556, 278, 278, 278, 278,
   556, 556, 556, 556, 556, 556, 556, 584, 611, 556, 556, 556, 556, 500, 556, 500,
 ];
-const latin1 = (text) => Array.from(String(text), (c) => (c.codePointAt(0) < 256 ? c : "?")).join("");
+// The PDF fonts use the Windows Latin set (WinAnsi): these letters have their own place in it.
+const WIN_ANSI = new Map([..."€\u0081‚ƒ„…†‡ˆ‰Š‹Œ\u008dŽ\u008f\u0090‘’“”•–—˜™š›œ\u009džŸ"].map((c, i) => [c, String.fromCharCode(0x80 + i)]).filter(([c]) => c.codePointAt(0) > 255));
+const latin1 = (text) => Array.from(String(text), (c) => WIN_ANSI.get(c) ?? (c.codePointAt(0) < 256 ? c : "?")).join("");
+/** Letters the PDF fonts do not have (neither Latin nor Arabic), each once. */
+export const pdfMissing = (text) => [...new Set(Array.from(String(text ?? "")))].filter((c) => c.codePointAt(0) > 255 && !WIN_ANSI.has(c) && !isArabic(c)).join("");
 function latinUnits(value) {
   let sum = 0;
   for (const ch of latin1(value)) sum += HELVETICA[ch.charCodeAt(0)];
@@ -257,9 +261,11 @@ export function accountOptions(account, templateId) {
   const saved = JSON.parse(account.CCAC_FIELD_LAYOUT || "{}");
   return validateOptions(saved?.[templateId]?.text_options);
 }
-export function amountText(amount, options) {
+/** Figures of the amount: 2 decimals, or 3 when the currency has 3 (KWD, BHD, OMR) and the third one is used. */
+export function amountText(amount, options, currency = "AED") {
   const whole = Math.abs(amount - pyRoundInt(amount)) < 1e-6;
-  const body = options.no_trailing_zeros && whole ? commas(pyRoundInt(amount), 0) : commas(amount, 2);
+  const places = CURRENCIES[String(currency).toUpperCase()]?.decimals === 3 && Math.round(amount * 1000) % 10 !== 0 ? 3 : 2;
+  const body = options.no_trailing_zeros && whole ? commas(pyRoundInt(amount), 0) : commas(amount, places);
   return options.amount_prefix + body + options.amount_suffix;
 }
 function pyRoundInt(x) {
@@ -694,7 +700,7 @@ export function renderChequeFields(canvas, template, data, ox = 0, oy = 0, shift
   if (amount > 0) {
     const f = fields.mmAmount || { left_mm: 122, top_mm: 45.5 };
     canvas.tag = "mmAmount";
-    canvas.draw_text(num(f.left_mm) * sf + ox, num(f.top_mm) * sf + oy, amountText(amount, options), "F1", fPt);
+    canvas.draw_text(num(f.left_mm) * sf + ox, num(f.top_mm) * sf + oy, amountText(amount, options, data.CCT_CURRENCY || "AED"), "F1", fPt);
     canvas.tag = "";
   }
 
@@ -915,9 +921,9 @@ export function prepare(request) {
   if (account.CCAC_WRAP_CHARS !== Math.trunc(account.CCAC_WRAP_CHARS)) throw new Error("Words line length must be a whole number.");
   const data = { ...request.cheque };
   const amount = money(data.CCT_AMOUNT ?? "0", data.CCT_CURRENCY ?? "AED", request.action !== "preview");
-  const dec = parseDecimal(amount);
-  if (!/^0*$/.test(dec.frac.slice(2)))
-    throw new Error("The original printing engine supports two-decimal output. Correct the amount before printing.");
+  const places = CURRENCIES[String(data.CCT_CURRENCY ?? "AED").trim().toUpperCase()]?.decimals ?? 2;
+  if (!/^0*$/.test(parseDecimal(amount).frac.slice(places)))
+    throw new Error(`This currency has ${places} decimals. Correct the amount before printing.`);
   data.CCT_AMOUNT = amount;
   data.CCT_DATE = isoDate(data.CCT_DATE, data.CCT_DATE === null || data.CCT_DATE === undefined);
   const style = data.CCT_WORDING_STYLE ?? "spelled_fils";
@@ -930,6 +936,10 @@ export function prepare(request) {
     throw new Error("Enter payee and cheque number.");
   if (![1, 2, 3, 4].includes(data.CCT_CROSSING_OPTION)) throw new Error("Choose a crossing option.");
   const options = accountOptions(account, template.id);
+  if (request.action === "pdf") {
+    const missing = pdfMissing([data.CCT_PAYEE, data.CCT_WORDING, options.payee_prefix, options.payee_suffix, options.amount_prefix, options.amount_suffix, options.words_prefix, options.words_suffix].join(""));
+    if (missing) throw new Error(`The cheque PDF cannot show these letters: ${Array.from(missing).slice(0, 12).join(" ")}. Use English or Arabic letters, or print the cheque directly and check it.`);
+  }
   const payee = template.fields.mmPayee;
   const width = (num(payee.width_mm ?? 133) * account.CCAC_SCALE_PCT) / 100;
   const overflow =
