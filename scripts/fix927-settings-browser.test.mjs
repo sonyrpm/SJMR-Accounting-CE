@@ -11,7 +11,7 @@ import { settingsRouterStub } from './settings-router-stub.mjs';
 
 const require = createRequire(import.meta.url), root = path.resolve(import.meta.dirname, '..');
 const SHOTS = process.env.SJMR_SHOTS, CSS = process.env.SJMR_CSS ? fs.readFileSync(process.env.SJMR_CSS, 'utf8') : ''; // SJMR_CSS = the built stylesheet, only for pictures
-const REAL = new Set(['start-number-box', 'ui', 'auto-save', 'setting-row', 'settings-workspace', 'number-box', 'currency-fields', 'currency-mark', 'money', 'round-off-panel', 'adjust-defaults-card', 'report-design-settings', 'small-balance-card', 'scope-card', 'display-settings', 'backup-folder-card', 'phone-list', 'staff-benefit-settings'].map((n) => '@/components/' + n));
+const REAL = new Set(['start-number-box', 'ui', 'auto-save', 'setting-row', 'settings-workspace', 'number-box', 'currency-fields', 'currency-mark', 'money', 'round-off-panel', 'adjust-defaults-card', 'report-design-settings', 'small-balance-card', 'scope-card', 'display-settings', 'load-limit-card', 'backup-folder-card', 'phone-list', 'staff-benefit-settings'].map((n) => '@/components/' + n));
 const log = `const say=async(name,d,ms=30)=>{(window.__calls=window.__calls||[]).push([name,JSON.parse(JSON.stringify(d))]);await new Promise((r)=>setTimeout(r,window.__slow||ms));if(window.__down)throw new Error('The main PC did not answer.');};`;
 const own = {
   '@/lib/use-app': `import {useCallback,useEffect,useState} from 'react';const all=new Set();export function useApp(){const[s,set]=useState({...window.__db});useEffect(()=>{all.add(set);return()=>all.delete(set);},[]);const refresh=useCallback(async()=>{for(const f of all)f({...window.__db});return {isError:false,data:{settings:{...window.__db}}};},[]);return {settings:s,staff:{role:'ADMIN',name:'Admin'},loading:false,can:()=>true,refresh};}`,
@@ -327,6 +327,16 @@ createRoot(document.getElementById('app')).render(<QueryClientProvider client={n
       await page.getByRole('switch', { name: 'Open documents in a new window, whole company' }).first().click();
       await page.saved('settings', 1);
       assert.deepEqual(await page.calls('settings'), [{ ui_new_window_browser: true }]);
+      // The limits before a report starts are a choice of this computer, saved at once.
+      const memory = page.getByLabel('Memory limit for reports and PDF', { exact: true });
+      assert.equal(await memory.inputValue(), '95');
+      await memory.selectOption('0');
+      await page.getByText('Saved on this computer.').waitFor();
+      assert.equal(await page.evaluate(() => localStorage.getItem('sjmr.load-limits')), '{"memory":0}');
+      await memory.selectOption('95');
+      assert.equal(await page.evaluate(() => localStorage.getItem('sjmr.load-limits')), null);
+      await page.getByRole('button', { name: 'Check now' }).click();
+      await page.getByText('This device cannot be measured').waitFor();
       await shot(page, '928-display.png');
       await page.close_();
     });

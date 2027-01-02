@@ -2,6 +2,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { SaveBar, SaveMark, useAutoSave } from "@/components/auto-save";
 import { FormLayoutCard } from "@/components/form-layout-card";
+import { LoadLimitCard } from "@/components/load-limit-card";
 import { NavFontCard } from "@/components/nav-font-card";
 import { NumberBox } from "@/components/number-box";
 import { ScopeCard } from "@/components/scope-card";
@@ -88,6 +89,7 @@ export function DisplaySettings({ company, form, set, mark, canView, canSave }: 
         <NavFontCard />
         <StartMaximizedSetting />
         <FormLayoutCard />
+        <LoadLimitCard />
       </ScopeCard>
       <MyChoice company={company} />
       {canView ? (

@@ -13,12 +13,12 @@ test("Fix 164: the full audit has no Print / PDF button, only the Excel export, 
   assert.ok(desk.indexOf("heavyJobBlocked()") < desk.indexOf('downloadExcel("SJMR-Auditor-Full-Check"'), "guard runs before the Excel export");
 });
 
-test("Fix 164: a heavy job is refused above 80 % memory or processor, allowed when the numbers are unknown", () => {
+test("Fix 164: a heavy job is refused above the limits, allowed when the numbers are unknown", () => {
   assert.equal(loadVerdict({ memoryPct: 55, cpuPct: 40 }), "");
-  assert.equal(loadVerdict({ memoryPct: 80, cpuPct: 80 }), "", "exactly 80 is still allowed");
-  assert.match(loadVerdict({ memoryPct: 81, cpuPct: 10 }), /memory 81%.*Nothing was started/);
-  assert.match(loadVerdict({ memoryPct: 10, cpuPct: 93 }), /processor 93%/);
-  assert.match(loadVerdict({ heapPct: 88 }), /program memory 88%/);
+  assert.equal(loadVerdict({ memoryPct: 95, cpuPct: 80 }), "", "exactly the limit is still allowed");
+  assert.match(loadVerdict({ memoryPct: 96, cpuPct: 10 }), /memory 96%, limit 95%.*Nothing was started/);
+  assert.match(loadVerdict({ memoryPct: 10, cpuPct: 93 }), /processor 93%, limit 80%/);
+  assert.match(loadVerdict({ heapPct: 88 }), /SJMR window is nearly full.*88%/);
   assert.equal(loadVerdict({}), "", "unknown numbers never block work");
   assert.equal(loadVerdict({ memoryPct: Number.NaN }), "");
 });

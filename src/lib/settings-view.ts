@@ -67,6 +67,7 @@ const SETTING_RESULTS: readonly (SettingResult & { href?: string; desktop?: bool
   { section: "pdf", label: "PDF folder", anchor: "pdf-root-folder", words: "pdf folder storage download export root" },
   { section: "backup", label: "Backup folder", anchor: "backup-folder", words: "backup folder location copies directory google drive onedrive dropbox cloud", desktop: true },
   { section: "ui", label: "Side menu size", anchor: "display-pc", words: "side menu size width text font line height" },
+  { section: "ui", label: "Memory limit for reports and PDF", anchor: "display-pc", words: "memory limit processor cpu ram report pdf excel busy computer 80 95 percent" },
   { section: "ui", label: "My windows, scroll bars and save delay", anchor: "display-mine", words: "own personal my preferences new window scroll bar confirmation save delay seconds" },
   { section: "users", label: "Hi-Sec PIN and sign-in rules", href: "/users?tab=signin", words: "hi-sec pin delete pin sign in sign out auto one login" },
   { section: "users", label: "Company switches", href: "/users?tab=switches", words: "admin settings company switches smart name lists own signature" },
